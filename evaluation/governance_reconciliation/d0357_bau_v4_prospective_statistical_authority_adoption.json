@@ -1,0 +1,66 @@
+{
+  "artifact_id": "SVF-D0357-BAU-V4-PROSPECTIVE-STATISTICAL-AUTHORITY-ADOPTION-V1",
+  "authority_being_adopted": {
+    "independent_rereview_decision": "APPROVE_V4_FOR_PROSPECTIVE_REPOSITORY_ADOPTION",
+    "meaning": "UNKNOWN-penalized balanced accuracy",
+    "primary_metric": "BA-U",
+    "remaining_semantic_correction_count": 0,
+    "repository_adoption_authorized_by_validated_return": true,
+    "v4_candidate_sha256": "64d8fa03f81e765336cbf424020085b8cdcd260e5a0672144b4188412ba07baf",
+    "v4_complete_authority_sha256": "cd93734bb40a46452125ad36b7e2662cec2c219b5f45557501c124687a46ad23",
+    "v4_human_rereview_return_sha256": "ed7b356362dc2d3c2fd3f7f83c25522d2e6673382e2c2c1a6234a08db3ba511e",
+    "v4_independent_rereview_package_sha256": "4a150c022499571b5959e978c6d99c642a18969ce55265767d348c5bbe18700c",
+    "v4_return_validation_sha256": "b764cb7d3f9adadb6b8fe38001245df83e17487639f9611daaabb1688db0fd77"
+  },
+  "decision": "D0357",
+  "effectivity": {
+    "final_ba_u_authority_established_now": false,
+    "repository_adoption_effective_now": false,
+    "required_before_effective": [
+      "TRACK_D0357_DECISION_AND_GOVERNANCE_RECORD_IN_A_NEW_REPOSITORY_COMMIT",
+      "POSTCOMMIT_VERIFY_EXACT_D0357_CONTENT_AND_HISTORICAL_F1_IMMUTABILITY"
+    ]
+  },
+  "explicit_non_authorization": {
+    "ablation_execution": false,
+    "analyzer_execution": false,
+    "annotation_packet_release": false,
+    "baseline_execution": false,
+    "gold_annotation": false,
+    "human_heldout_driver_source_inspection": false,
+    "manuscript_work_inside_repository": false,
+    "new_api_generation": false,
+    "power_execution": false,
+    "repair": false,
+    "statistical_execution": false
+  },
+  "historical_f1_registration": {
+    "deleted": false,
+    "path": "config/statistical_analysis_registration.json",
+    "preserved_unchanged": true,
+    "rewritten": false,
+    "role_after_effective_adoption": "HISTORICAL_REGISTRATION_PRESERVED_AS_PROVENANCE",
+    "sha256": "c7537ce5d082de904cc7aef4d617c9ff6612b30fdb4740b0667c9eb84ca5b2d4"
+  },
+  "next_required_step": "READ_ONLY_VALIDATE_D0357_AUTHOR_CANDIDATE_BEFORE_TRACKED_COMMIT",
+  "prospective_statistical_effect": {
+    "effective_primary_metric_after_tracked_adoption": "BA-U",
+    "f1_disposition": "SECONDARY_SUPPORTING_METRIC_UNDER_APPROVED_V4_AUTHORITY",
+    "historical_f1_file_remains_immutable": true,
+    "outcome_dependent_metric_selection_allowed": false
+  },
+  "schema": "svf/governance/bau-v4-prospective-statistical-authority-adoption/v1",
+  "scope_preservation": {
+    "fifth_rq_created": false,
+    "repair_excluded": true,
+    "rq1_rq2_rq3_results_established": false,
+    "rq4_comparative_effectiveness_reporting_authorized": false,
+    "rq4_quantitative_effectiveness_reporting_authorized": false,
+    "rq4_status": "COMPLETE_LIMITATION_AWARE_QUALITATIVE_ONLY"
+  },
+  "source_checkpoint": {
+    "head": "eec8616cc723877099e3f065cc2b06b465324bae",
+    "origin_main": "eec8616cc723877099e3f065cc2b06b465324bae"
+  },
+  "status": "AUTHOR_CANDIDATE_PENDING_TRACKED_REPOSITORY_ADOPTION"
+}
