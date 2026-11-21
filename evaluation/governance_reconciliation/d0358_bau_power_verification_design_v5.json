@@ -1,0 +1,550 @@
+{
+  "chronology_and_bindings": {
+    "d0357_postcommit_effectivity_sha256": "7d0e61d69a85e7bd08aadc4cd4933b98084cfca16beb08e078be86b5310ad658",
+    "d0358_v2_candidate_sha256": "235cc210c8a6a97f0024dd08d466251e39639301f5dbe8eafb3aac150aa43101",
+    "d0358_v2_rereview_correction_ledger_sha256": "493a197a75673dca1864ee81635c99a5b63eeacf105a20c043aa62595322b67e",
+    "d0358_v2_rereview_package_sha256": "50dc1e387b3ff8a9f3db63022cd330e1664e246dfe9b23200bbc6a3d9209c212",
+    "d0358_v2_rereview_validation_sha256": "951729d315e536e8a6c8576b1bf132906e61a6b66e669c75bda11d46ecf47123",
+    "d0358_v3_candidate_sha256": "863b2ca0552ed9a852ea59a0159d08daad27112a4b44552e0605b87e40301fe4",
+    "d0358_v3_rereview_correction_ledger_sha256": "81ca7bf6f119b146b7a95ee20278a00f4f68cfddcdc3c72271c57e4aec839141",
+    "d0358_v3_rereview_package_sha256": "c2fe0da7f902d3eba1a6285076dcf7afb7194997ec8440109d92fa8f636a91b4",
+    "d0358_v3_rereview_validation_sha256": "cb0df463b86ce8445fcd7824d639a2e4732226e5f1dd062cf1bda3f5a1494d09",
+    "d0358_v4_candidate_sha256": "6f8e340d0d885c10c0f80f61471374442768d1e0be429bd8cb757636a704c40a",
+    "d0358_v4_rereview_correction_ledger_sha256": "642cfcede6b4f72c4f05b36996d829462882f6a1f14a215776345482eb0c21a0",
+    "d0358_v4_rereview_package_sha256": "e6f1f97be364488558523d22b0fcd17a4b1cbf01b106c099da2a2daa50e4459f",
+    "d0358_v4_rereview_validation_sha256": "a711590449e0c031ba0bf7567742290b2d57ef48ed88bb2be4de95051630b626",
+    "historical_predecessors_preserved": true,
+    "repository_head": "98c528813165d52af9f7924d8af76038ea39b7f9",
+    "v4_complete_statistical_authority_sha256": "cd93734bb40a46452125ad36b7e2662cec2c219b5f45557501c124687a46ad23",
+    "validated_v2_open_finding_count": 6,
+    "validated_v3_open_finding_count": 1,
+    "validated_v4_blocking_defect_count": 2
+  },
+  "design_id": "D0358-BAU-POWER-VERIFICATION-CORRECTIVE-SUCCESSOR-V5",
+  "deterministic_rng_and_serialization_contract": {
+    "aggregate_record": "same canonical JSON rules; scenarios and outer replicates in frozen order; each outer record binds the SHA-256 of its complete sufficient-statistic record",
+    "bootstrap_call_authority": "exact_functions.bootstrap_indices is the sole authoritative bootstrap integer-call definition; n_h is the frozen size of the current canonical model-library stratum; no global n_drivers call exists or may be inferred",
+    "bootstrap_call_count_derivation": "2000 bootstrap replicates * 18 model-library strata",
+    "bootstrap_call_count_per_outer_replicate": 36000,
+    "bootstrap_draw_order": "for bootstrap_replicate_index 0..1999, iterate the 18 canonical model-library strata and make exactly one Generator.integers(low=0,high=n_h,size=n_h,dtype=numpy.int64,endpoint=False) call per stratum; no other inner-stream draws",
+    "byte_identity_requirement": "two clean executions under the locked runtime must produce byte-identical per-replicate sufficient-statistic and aggregate records",
+    "driver_draw_order": [
+      "one obligation-count uniform",
+      "one theta_d beta draw",
+      "for each obligation: one gold uniform, one coverage-pair uniform, then zero or one correctness uniform as dictated by coverage"
+    ],
+    "exact_functions": {
+      "beta": "Generator.beta(a, b)",
+      "bootstrap_indices": "Generator.integers(low=0, high=n_h, size=n_h, dtype=numpy.int64, endpoint=False)",
+      "uniform": "Generator.random(dtype=numpy.float64)"
+    },
+    "indices": "scenario_index and outer_replicate_index are zero-based integers in frozen scenario order",
+    "inner_seed_sequence": "numpy.random.SeedSequence([2026080601, scenario_index, outer_replicate_index, 2])",
+    "inner_stream_reset_rule": "one inner Generator is constructed for each outer dataset from its frozen inner SeedSequence and is consumed continuously in bootstrap-replicate then stratum order",
+    "mismatch_disposition": "fatal; no result may be adopted",
+    "no_vectorization_reordering": true,
+    "numeric_dtypes": {
+      "counts_and_indices": "numpy.int64",
+      "random_floats": "numpy.float64"
+    },
+    "outer_loop_order": [
+      "scenario_index",
+      "outer_replicate_index",
+      "library_id",
+      "model_id",
+      "generation_scenario_id",
+      "within_cell_driver_ordinal",
+      "obligation_ordinal"
+    ],
+    "outer_seed_sequence": "numpy.random.SeedSequence([202611170358, scenario_index, outer_replicate_index, 1])",
+    "prng": "numpy.random.Generator(numpy.random.PCG64DXSM(seed_sequence))",
+    "runtime_lock": {
+      "numpy": "2.1.3",
+      "python": "3.12.7",
+      "scipy": "1.14.1"
+    },
+    "sufficient_statistic_record": {
+      "bootstrap_array": "length 2000 in bootstrap_replicate_index order",
+      "bootstrap_record": "object containing bootstrap_replicate_index, 18 stratum records in canonical order, paired effect, guards, and estimability",
+      "canonical_json": "UTF-8, sorted keys, separators comma/colon, ensure_ascii=False, allow_nan=False, final newline",
+      "computed_floats": "IEEE-754 binary64 encoded with Python float.hex(); no decimal rounding",
+      "driver_id_representation": "every frozen or selected driver ID is the exact four-element JSON array defined by stratified_bootstrap_contract.driver_identifier_contract; arrays are embedded directly, not stringified",
+      "outer_integer_counts": "for each library, variant, gold class, and CORRECT/INCORRECT/UNKNOWN outcome in canonical order",
+      "quantiles": "lower and upper endpoints encoded with float.hex()",
+      "record_hash": "SHA-256 of the complete record's canonical UTF-8 JSON bytes using sorted keys, separators comma/colon, ensure_ascii=False, allow_nan=False, and one final LF; embedded driver IDs remain JSON arrays",
+      "stratum_record": "stratum_id, n_h, frozen ordered driver-ID arrays, selected_local_indices in returned draw order, and selected driver-ID arrays in that same order",
+      "weights": "source driver frozen weights encoded with Python float.hex(); duplicate occurrences repeated rather than collapsed"
+    }
+  },
+  "firewall": {
+    "ablation_execution": false,
+    "analyzer_execution": false,
+    "baseline_execution": false,
+    "gold_access": false,
+    "heldout_driver_inspection": false,
+    "manuscript_access": false,
+    "power_simulation_execution": false,
+    "scientific_statistics_execution": false,
+    "simulator_implementation": false
+  },
+  "frozen_scenarios": {
+    "above_margin_sensitivity_cartesian_grid": [
+      {
+        "id": "G01_ADVERSE_DELTA_010",
+        "profile": "ADVERSE",
+        "sample": 108,
+        "true_delta_BA_U": "0.10"
+      },
+      {
+        "id": "G02_ADVERSE_DELTA_012",
+        "profile": "ADVERSE",
+        "sample": 108,
+        "true_delta_BA_U": "0.12"
+      },
+      {
+        "id": "G03_ADVERSE_DELTA_016",
+        "profile": "ADVERSE",
+        "sample": 108,
+        "true_delta_BA_U": "0.16"
+      },
+      {
+        "id": "G04_CENTRAL_DELTA_010",
+        "profile": "CENTRAL",
+        "sample": 108,
+        "true_delta_BA_U": "0.10"
+      },
+      {
+        "id": "G05_CENTRAL_DELTA_012",
+        "profile": "CENTRAL",
+        "sample": 108,
+        "true_delta_BA_U": "0.12"
+      },
+      {
+        "id": "G06_CENTRAL_DELTA_016",
+        "profile": "CENTRAL",
+        "sample": 108,
+        "true_delta_BA_U": "0.16"
+      },
+      {
+        "id": "G07_FAVORABLE_DELTA_010",
+        "profile": "FAVORABLE",
+        "sample": 108,
+        "true_delta_BA_U": "0.10"
+      },
+      {
+        "id": "G08_FAVORABLE_DELTA_012",
+        "profile": "FAVORABLE",
+        "sample": 108,
+        "true_delta_BA_U": "0.12"
+      },
+      {
+        "id": "G09_FAVORABLE_DELTA_016",
+        "profile": "FAVORABLE",
+        "sample": 108,
+        "true_delta_BA_U": "0.16"
+      }
+    ],
+    "grid_semantics": "explicit Cartesian product of all 3 profiles and deltas 0.10, 0.12, 0.16; these are not aligned pairs",
+    "null_calibration": [
+      {
+        "id": "N01_ADVERSE_DELTA_000",
+        "profile": "ADVERSE",
+        "sample": 108,
+        "true_delta_BA_U": "0.00"
+      },
+      {
+        "id": "N02_CENTRAL_DELTA_000",
+        "profile": "CENTRAL",
+        "sample": 108,
+        "true_delta_BA_U": "0.00"
+      },
+      {
+        "id": "N03_FAVORABLE_DELTA_000",
+        "profile": "FAVORABLE",
+        "sample": 108,
+        "true_delta_BA_U": "0.00"
+      }
+    ],
+    "posthoc_expansion": "PROHIBITED",
+    "primary_alternatives": [
+      {
+        "id": "A01_ADVERSE_DELTA_008",
+        "profile": "ADVERSE",
+        "sample": 108,
+        "true_delta_BA_U": "0.08"
+      },
+      {
+        "id": "A02_CENTRAL_DELTA_008",
+        "profile": "CENTRAL",
+        "sample": 108,
+        "true_delta_BA_U": "0.08"
+      },
+      {
+        "id": "A03_FAVORABLE_DELTA_008",
+        "profile": "FAVORABLE",
+        "sample": 108,
+        "true_delta_BA_U": "0.08"
+      }
+    ],
+    "scenario_order": "A scenarios by listed order, N by listed order, G by listed order, then U_ copies in the same order",
+    "upper_bound_140_scenarios": "exact copies of every A, N, and G scenario with sample=140 and id prefix U_; descriptive only"
+  },
+  "governance_decision_rule": {
+    "equality_at_mc_tolerance_006": "PASS",
+    "equality_at_nominal_alpha_005": "PASS",
+    "equality_at_power_080": "PASS",
+    "failure_disposition": "superiority/sensitivity claims are exploratory/descriptive; no redraw, tuning, new data, new library, replacement scenario, or posthoc expansion",
+    "fatal_conditions": [
+      "invalid probability",
+      "non-estimable controlling scenario",
+      "determinism mismatch",
+      "any primary lower bound below 0.80",
+      "any null point estimate above 0.05",
+      "any null total-rejection upper bound above 0.06"
+    ],
+    "null_calibration_pass": "for every N01-N03, total two-sided rejection point estimate <= 0.05 AND its one-sided 95% Wilson upper bound <= 0.06",
+    "overall_pass": "primary_power_pass AND null_calibration_pass",
+    "pass_limitation": "conditional paired-effect component power only; all real-analysis guards and preregistered multiplicity controls remain independently required",
+    "primary_power_pass": "for every A01-A03, one-sided 95% Wilson lower bound for primary_component_success >= 0.80"
+  },
+  "monte_carlo_uncertainty": {
+    "null_controlling_bound": "one-sided 95% Wilson upper bound with z=1.6448536269514722",
+    "power_controlling_bound": "one-sided 95% Wilson lower bound with z=1.6448536269514722",
+    "probability_intervals": "two-sided 95% Wilson, no continuity correction",
+    "replicate_count": 10000,
+    "zero_and_one": "use same Wilson formulas; never zero-width substitution"
+  },
+  "null_calibration": {
+    "controlling_event": "total two-sided rejection",
+    "directional_counts": "reported for diagnosis; neither is substituted for total two-sided rejection",
+    "monte_carlo_implementation_tolerance": "one-sided 95% Wilson upper bound for total rejection <= 0.06",
+    "nominal_alpha": "0.05 two-sided",
+    "nominal_point_requirement": "total two-sided rejection proportion <= 0.05",
+    "null_pass": "both nominal_point_requirement and monte_carlo_implementation_tolerance pass for every N01-N03 scenario",
+    "required_reports_per_null_scenario": [
+      "positive rejection count/proportion",
+      "negative rejection count/proportion",
+      "total two-sided rejection count/proportion",
+      "two-sided 95% Wilson interval for each proportion",
+      "one-sided 95% Wilson upper bound for total rejection"
+    ],
+    "tolerance_interpretation": "0.06 is a Monte Carlo implementation tolerance only; it is not the nominal alpha and does not replace the 0.05 point requirement"
+  },
+  "paired_clustered_dgm": {
+    "cluster_unit": "driver",
+    "correctness_given_coverage": {
+      "baseline_marginal": "r_baseline=q_baseline/coverage",
+      "both_covered_cell_probabilities": [
+        "1-r_baseline-r_full+r11",
+        "r_full-r11",
+        "r_baseline-r11",
+        "r11"
+      ],
+      "both_covered_draw": "one uniform, inverse CDF in stated order",
+      "both_covered_joint_correlation": "0.25",
+      "both_covered_joint_success": "r11=r_baseline*r_full+0.25*sqrt(r_baseline*(1-r_baseline)*r_full*(1-r_full))",
+      "both_covered_ordered_cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "frechet_validation": "validate max(0,r_baseline+r_full-1) <= r11 <= min(r_baseline,r_full); failure is fatal",
+      "full_marginal": "r_full=q_full/coverage",
+      "neither_covered": "no correctness draw; both outcomes UNKNOWN",
+      "only_baseline_covered": "one uniform; correct iff U < r_baseline",
+      "only_full_covered": "one uniform; correct iff U < r_full"
+    },
+    "coverage_pair": {
+      "cell_probabilities": [
+        "1-2*c+p11",
+        "c-p11",
+        "c-p11",
+        "p11"
+      ],
+      "correlation": "0.70",
+      "draw": "one uniform, inverse CDF in the stated ordered-cell order",
+      "joint_success": "p11=c*c+0.70*c*(1-c)",
+      "marginals": "P(C_baseline=1)=P(C_full=1)=coverage",
+      "ordered_cells": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ]
+    },
+    "gold_process": {
+      "driver_prevalence": "theta_d ~ Beta(mu_l*(1-rho_gold)/rho_gold, (1-mu_l)*(1-rho_gold)/rho_gold)",
+      "library_prevalence_vectors": {
+        "ADVERSE": [
+          "0.05",
+          "0.08",
+          "0.10",
+          "0.12",
+          "0.15",
+          "0.20"
+        ],
+        "CENTRAL": [
+          "0.15",
+          "0.20",
+          "0.25",
+          "0.30",
+          "0.35",
+          "0.40"
+        ],
+        "FAVORABLE": [
+          "0.30",
+          "0.35",
+          "0.40",
+          "0.45",
+          "0.50",
+          "0.55"
+        ]
+      },
+      "obligation_gold": "Y_dj = 1 iff U_gold < theta_d"
+    },
+    "model_and_generation_scenario_effects": "fixed zero; cells preserve allocation and weighting only",
+    "obligations_per_driver": {
+      "method": "one uniform and left-closed/right-open inverse CDF; final interval includes 1 by construction",
+      "probabilities": [
+        "0.10",
+        "0.20",
+        "0.40",
+        "0.20",
+        "0.10"
+      ],
+      "values": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "within_driver_dependence_freeze": {
+      "conditional_independence": "conditional on theta_d, profile, library offset, delta, gold class, and fixed DGM parameters, obligation-level gold, coverage-pair, and correctness-pair draws are independent across obligations",
+      "coverage_correctness_relation": "coverage pair is drawn first; correctness is conditionally drawn only for covered variants using the frozen conditional marginals",
+      "driver_clustering_only": "gold outcomes share theta_d; no additional detector-level or driver-level random effect exists",
+      "pair_dependence_only": "full/baseline dependence occurs only through the stated coverage and correctness joint distributions"
+    }
+  },
+  "paired_estimator_and_test": {
+    "driver_cluster_bootstrap": "paired driver-cluster bootstrap stratified by the 18 model-library strata under stratified_bootstrap_contract; identical selected driver occurrences and all obligations are applied to full and baseline",
+    "eligible_library": "P>0 and N>0 under the adopted V4 BA-U authority",
+    "interval": "two-sided 95% percentile interval using NumPy quantile method='linear' at probabilities 0.025 and 0.975",
+    "minimum_eligible_libraries": 5,
+    "minimum_positive_libraries": 5,
+    "minimum_positive_obligations": 30,
+    "negative_rejection": "upper endpoint < 0",
+    "observed_margin_guard": "point estimate >= 0.08, reported separately from primary component power",
+    "positive_rejection": "lower endpoint > 0",
+    "primary_component_success": "all estimability guards pass AND positive_rejection",
+    "stratified_bootstrap_contract": {
+      "authority": "adopted V4 RQ3_matched_effects interval authority",
+      "call_for_stratum_h": "Generator.integers(low=0, high=n_h, size=n_h, dtype=numpy.int64, endpoint=False)",
+      "canonical_stratum_order": [
+        "L01|M01",
+        "L01|M02",
+        "L01|M03",
+        "L02|M01",
+        "L02|M02",
+        "L02|M03",
+        "L03|M01",
+        "L03|M02",
+        "L03|M03",
+        "L04|M01",
+        "L04|M02",
+        "L04|M03",
+        "L05|M01",
+        "L05|M02",
+        "L05|M03",
+        "L06|M01",
+        "L06|M02",
+        "L06|M03"
+      ],
+      "concatenation_order": "concatenate selected driver occurrences in canonical stratum order, preserving returned order within each stratum",
+      "driver_identifier_contract": {
+        "alternative_encodings": "PROHIBITED, including delimiter strings, padded ordinals, objects, tuple repr, and locale-dependent text",
+        "canonical_encoding": "json.dumps(value, ensure_ascii=False, separators=(',',':'), allow_nan=False).encode('utf-8')",
+        "example_canonical_utf8_text": "[\"L01\",\"M01\",\"S01\",1]",
+        "example_logical_value": [
+          "L01",
+          "M01",
+          "S01",
+          1
+        ],
+        "logical_fields": [
+          {
+            "allowed_values": [
+              "L01",
+              "L02",
+              "L03",
+              "L04",
+              "L05",
+              "L06"
+            ],
+            "name": "library_id",
+            "position": 0,
+            "type": "JSON string"
+          },
+          {
+            "allowed_values": [
+              "M01",
+              "M02",
+              "M03"
+            ],
+            "name": "model_id",
+            "position": 1,
+            "type": "JSON string"
+          },
+          {
+            "allowed_values": [
+              "S01",
+              "S02"
+            ],
+            "name": "generation_scenario_id",
+            "position": 2,
+            "type": "JSON string"
+          },
+          {
+            "allowed_values": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "base": 1,
+            "name": "within_cell_driver_ordinal",
+            "position": 3,
+            "type": "JSON integer",
+            "zero_padding": "NOT_APPLICABLE_TO_JSON_INTEGER"
+          }
+        ],
+        "ordering": "library_id, then model_id, then generation_scenario_id by unsigned UTF-8 byte order, then ordinal by ascending integer",
+        "record_representation": "a four-element JSON array in the exact field order [library_id,model_id,generation_scenario_id,within_cell_driver_ordinal]; never a string or object",
+        "use_sites": "the identical four-element JSON array representation is used in frozen driver arrays, selected-driver arrays, sufficient-statistic records, and any driver-ID byte/hash binding",
+        "validation": "array length exactly 4; first three fields exactly match their allowed strings; ordinal is a Python int but not bool and is within the cell's frozen 1-based range"
+      },
+      "empty_stratum_rule": "impossible under frozen allocations; any observed empty or size-mismatched stratum is fatal",
+      "local_index_interpretation": "each returned integer indexes the frozen within-stratum driver array; retain returned order and duplicates; do not sort or deduplicate",
+      "paired_application": "compute full and baseline estimates from the same concatenated resample; never make a variant-specific draw",
+      "pairing": "the identical selected driver occurrences, multiplicities, obligations, and frozen weights are applied to full and baseline",
+      "per_bootstrap_replicate_calls": "exactly 18 sequential Generator.integers calls, one per canonical stratum",
+      "primary_108_stratum_sizes": "all 18 strata contain 6 drivers (3 in S01 and 3 in S02)",
+      "stratification": "exactly the 18 model-library strata; generation scenario is not a bootstrap stratum",
+      "unit": "driver cluster; every selected occurrence carries all obligations",
+      "upper_bound_140_stratum_sizes": "strata 0-15 in canonical order contain 8 drivers (4+4); strata 16-17 contain 6 drivers (3+3)",
+      "weight_aggregation": "use multiplicity times inherited frozen weight in every weighted numerator and denominator; no extra pre-estimator normalization or post-resample reweighting",
+      "weight_for_selected_occurrence": "inherit the selected source driver's frozen design weight 1/(36*n_cell); each duplicate is a separate occurrence with the same inherited weight",
+      "weight_invariance": "for n=108 every occurrence weight is 1/108; for n=140 strata 0-15 use 1/144 and strata 16-17 use 1/108, so every resampled model-library stratum retains total raw weight 1/18",
+      "within_stratum_driver_order": "order the exact four-element driver-ID arrays by generation_scenario_id S01 then S02, then ascending JSON-integer within_cell_driver_ordinal; library and model are fixed within the stratum"
+    },
+    "two_sided_rejection": "positive_rejection OR negative_rejection",
+    "zero_endpoint_rule": "an endpoint exactly equal to zero is not a rejection"
+  },
+  "predecessor_design_id": "D0358-BAU-POWER-VERIFICATION-CORRECTIVE-SUCCESSOR-V4",
+  "review_and_adoption": {
+    "independent_rereview_required": true,
+    "power_execution_authorized_now": false,
+    "repository_adoption_required_after_approval": true,
+    "simulator_implementation_authorized_now": false
+  },
+  "schema_version": "5.0",
+  "scope": {
+    "analysis_type": "CONDITIONAL_PAIRED_EFFECT_COMPONENT_POWER",
+    "broader_inference_prohibited": true,
+    "inner_driver_cluster_bootstrap_replicates": 2000,
+    "nominal_two_sided_alpha": "0.05",
+    "not_overall_confirmatory_claim_power": true,
+    "not_six_ablation_holm_family_power": true,
+    "outer_monte_carlo_replicates_per_scenario": 10000,
+    "paired_improvement_margin": "0.08",
+    "primary_metric": "BA-U",
+    "target_power": "0.80"
+  },
+  "status": "AUTHOR_CANDIDATE_DESIGN_ONLY_NOT_EFFECTIVE_PENDING_INDEPENDENT_REREVIEW",
+  "synthetic_planning_population": {
+    "canonical_cell_order": "unsigned UTF-8 byte order on (library_id, model_id, generation_scenario_id)",
+    "cell_count": 36,
+    "descriptive_upper_bound_allocation": "140 drivers: 4 in cells 1-32 and 3 in cells 33-36",
+    "driver_weight": "1/(36*n_cell) within each cell, normalized to sum to 1",
+    "generation_scenario_ids": [
+      "S01",
+      "S02"
+    ],
+    "generation_scenario_macro_weight": "1/2",
+    "library_accuracy_offsets": [
+      "-0.030",
+      "-0.018",
+      "-0.006",
+      "0.006",
+      "0.018",
+      "0.030"
+    ],
+    "library_ids": [
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06"
+    ],
+    "library_macro_weight": "1/6",
+    "model_ids": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "model_macro_weight": "1/3",
+    "primary_allocation": "108 drivers: exactly 3 per canonical cell",
+    "profile_parameter_validation": "enumerate every profile, delta, class, and library offset before execution; any q outside [0,coverage] is fatal",
+    "profiles": {
+      "ADVERSE": {
+        "baseline_unconditional_TNR": "0.55",
+        "baseline_unconditional_TPR": "0.48",
+        "coverage": "0.80",
+        "rho_gold": "0.15"
+      },
+      "CENTRAL": {
+        "baseline_unconditional_TNR": "0.65",
+        "baseline_unconditional_TPR": "0.58",
+        "coverage": "0.90",
+        "rho_gold": "0.10"
+      },
+      "FAVORABLE": {
+        "baseline_unconditional_TNR": "0.72",
+        "baseline_unconditional_TPR": "0.66",
+        "coverage": "0.95",
+        "rho_gold": "0.05"
+      }
+    },
+    "real_heldout_or_gold_content_used": false
+  },
+  "transportability_boundary": {
+    "allocation_match_alone_is_sufficient": false,
+    "automatic_inheritance": "PROHIBITED",
+    "default": "NON_TRANSPORTABLE_SYNTHETIC_PLANNING_EVIDENCE",
+    "required_for_any_future_transport": "a separate prospective independent review must establish exact match of allocation and every DGM parameter, dependence assumption, estimator, test, runtime, and decision rule before real outcomes are accessed",
+    "until_separate_match_review": "result remains synthetic and non-transportable; no real superiority or sensitivity claim inherits it"
+  },
+  "unknown_penalized_ba_u_estimand": {
+    "BA_U": "0.5 * (unconditional_TPR + unconditional_TNR)",
+    "baseline_correct_probability": "q_baseline,class,library = profile baseline unconditional class-correct probability + fixed library offset",
+    "class_specific_correct_decision_probability": "P(correct class decision), with UNKNOWN and incorrect both receiving zero credit",
+    "coverage_is_not_a_denominator": true,
+    "exact_design_implication": "for every valid library and both gold classes, unconditional BA-U_full minus unconditional BA-U_baseline equals true_delta_BA_U",
+    "full_correct_probability": "q_full,class,library = q_baseline,class,library + true_delta_BA_U",
+    "outcome_marginals_for_each_variant": {
+      "CORRECT": "q_variant,class,library",
+      "INCORRECT": "coverage - q_variant,class,library",
+      "UNKNOWN": "1 - coverage"
+    },
+    "paired_effect": "BA_U_full - BA_U_baseline",
+    "unknown_is_never_dropped": true,
+    "validity_constraints": [
+      "0 <= q_baseline <= coverage",
+      "0 <= q_full <= coverage",
+      "all categorical and joint probabilities are finite and in [0,1]"
+    ]
+  }
+}

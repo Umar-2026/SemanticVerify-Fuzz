@@ -1,0 +1,45 @@
+{
+  "authority_chain": {
+    "finding_closure_sha256": "45b72646300fe68ee8b7e410f8f3fa8a3aa17cddf5c54372816798a35883ee81",
+    "independent_rereview_validation_sha256": "e04874cd37180209cf0daff112cdc3394aec4c2249c0f5a47edbcf1c3f1f5952",
+    "repository_adoption_decision_sha256": "6460977f36b427d0f33bd5cc4b0d9fec443bee2d268401082d402f30f85821fa"
+  },
+  "authorized_by_this_checkpoint": {
+    "fast_forward_publication": true,
+    "postcommit_verification": true,
+    "tracked_adoption": true
+  },
+  "canonical_design": {
+    "byte_identical_to_approved_v5_candidate": true,
+    "path": "evaluation/governance_reconciliation/d0358_bau_power_verification_design_v5.json",
+    "sha256": "765c5f1ec95aaf04001544ee669de6f6deff8ced362288c4d4b03611ef0a0e07"
+  },
+  "effectivity": {
+    "fast_forward_remote_publication_required": true,
+    "local_commit_required": true,
+    "postcommit_identity_verification_required": true,
+    "repository_effective_now": false
+  },
+  "next_required_step": "POSTCOMMIT_VERIFY_EXACT_D0358_V5_THREE_FILE_ADOPTION_AND_FAST_FORWARD_PUBLISH",
+  "not_authorized_by_this_checkpoint": {
+    "ablation_execution": true,
+    "analyzer_execution": true,
+    "baseline_execution": true,
+    "gold_data_access": true,
+    "heldout_data_access": true,
+    "power_simulation": true,
+    "simulator_implementation": true
+  },
+  "open_finding_count": 0,
+  "parent_commit": "98c528813165d52af9f7924d8af76038ea39b7f9",
+  "record_id": "D0358-V5-BAU-POWER-VERIFICATION-TRACKED-ADOPTION-V1",
+  "required_correction_count": 0,
+  "review_status": "APPROVED_15_PASS_0_FAIL",
+  "schema_version": "1.0",
+  "status": "LOCAL_TRACKED_ADOPTION_CHECKPOINT_PENDING_POSTCOMMIT_VERIFICATION_AND_PUBLICATION",
+  "tracked_scope": [
+    "evaluation/governance_reconciliation/d0358_bau_power_verification_design_v5.json",
+    "documentation/decisions/0358-adopt-approved-v5-bau-power-verification-design.md",
+    "evaluation/governance_reconciliation/d0358_v5_bau_power_verification_adoption.json"
+  ]
+}
