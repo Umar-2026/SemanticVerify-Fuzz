@@ -1,0 +1,141 @@
+{
+  "stage": "libvpx_schema_v2_representation_successor_mapping",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "migration_type": "REPRESENTATION_ONLY",
+  "predecessor": {
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.candidate",
+    "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "schema_version": "1.0.0"
+  },
+  "successor": {
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+    "file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+    "schema_version": "2.0.0"
+  },
+  "historical_scope": {
+    "adopted": [
+      "initialization",
+      "decode_D1",
+      "decode_D3",
+      "destroy_D4",
+      "function_exit_cleanup_D5"
+    ],
+    "excluded": [
+      "D2_after_failed_initialization",
+      "get_frame_enforcement",
+      "heldout_effectiveness",
+      "broader_libvpx_lifecycle_claims"
+    ]
+  },
+  "transition_mapping": [
+    {
+      "legacy_transition_id": "T01_INIT_SUCCESS",
+      "successor_rule_id": "LIBVPX-S2-T01_INIT_SUCCESS",
+      "from_states": [
+        "UNINITIALIZED"
+      ],
+      "to_states": [
+        "DECODER_LIVE"
+      ],
+      "return_predicate": "return == VPX_CODEC_OK",
+      "ownership_effect": "ACQUIRE",
+      "successor_verdict_on_unmodeled_mismatch": "UNKNOWN"
+    },
+    {
+      "legacy_transition_id": "T02_INIT_FAILURE",
+      "successor_rule_id": "LIBVPX-S2-T02_INIT_FAILURE",
+      "from_states": [
+        "UNINITIALIZED"
+      ],
+      "to_states": [
+        "INIT_FAILED"
+      ],
+      "return_predicate": "return != VPX_CODEC_OK",
+      "ownership_effect": "NONE",
+      "successor_verdict_on_unmodeled_mismatch": "UNKNOWN"
+    },
+    {
+      "legacy_transition_id": "T03_DECODE_SUCCESS",
+      "successor_rule_id": "LIBVPX-S2-T03_DECODE_SUCCESS",
+      "from_states": [
+        "DECODER_LIVE"
+      ],
+      "to_states": [
+        "DECODER_LIVE"
+      ],
+      "return_predicate": "return == VPX_CODEC_OK",
+      "ownership_effect": "NONE",
+      "successor_verdict_on_unmodeled_mismatch": "UNKNOWN"
+    },
+    {
+      "legacy_transition_id": "T04_DECODE_NONOK",
+      "successor_rule_id": "LIBVPX-S2-T04_DECODE_NONOK",
+      "from_states": [
+        "DECODER_LIVE"
+      ],
+      "to_states": [
+        "DECODER_LIVE"
+      ],
+      "return_predicate": "return != VPX_CODEC_OK",
+      "ownership_effect": "NONE",
+      "successor_verdict_on_unmodeled_mismatch": "UNKNOWN"
+    },
+    {
+      "legacy_transition_id": "T05_DESTROY",
+      "successor_rule_id": "LIBVPX-S2-T05_DESTROY",
+      "from_states": [
+        "DECODER_LIVE"
+      ],
+      "to_states": [
+        "RELEASED"
+      ],
+      "return_predicate": "return == VPX_CODEC_OK",
+      "ownership_effect": "RELEASE",
+      "successor_verdict_on_unmodeled_mismatch": "UNKNOWN"
+    }
+  ],
+  "obligation_mapping": [
+    {
+      "legacy_rule_id": "LIBVPX-V2-R01",
+      "defect_category": "D1",
+      "successor_carrier": "LIBVPX-V2-R01",
+      "partition": "UNINITIALIZED only; INIT_FAILED is deliberately excluded from D1 because historical D2_after_failed_initialization is excluded."
+    },
+    {
+      "legacy_rule_id": "LIBVPX-V2-R02",
+      "defect_category": "D3",
+      "successor_carrier": "LIBVPX-V2-R02",
+      "partition": "RELEASED decode only."
+    },
+    {
+      "legacy_rule_id": "LIBVPX-V2-R03",
+      "defect_category": "D4",
+      "successor_carrier": "LIBVPX-V2-R03",
+      "partition": "RELEASED destroy only (double cleanup)."
+    },
+    {
+      "legacy_rule_id": "LIBVPX-V2-R04",
+      "defect_category": "D5",
+      "successor_carrier": "LIBVPX-V2-X01",
+      "partition": "DECODER_LIVE at DRIVER_FUNCTION_EXIT requires RELEASED."
+    }
+  ],
+  "mechanical_additions": [
+    "Schema V2 resource identity fields required by the active schema.",
+    "Return-class objects mechanically encoding the five legacy return predicates.",
+    "DRIVER_FUNCTION_EXIT event mechanically representing the legacy FUNCTION_EXIT obligation.",
+    "Schema V2 semantic policy copied from an already canonical Schema V2 specification.",
+    "Semantic accounting required by Schema V2."
+  ],
+  "forbidden_expansion_verified": {
+    "D2_after_failed_initialization": true,
+    "get_frame_enforcement": true,
+    "encoder_semantics": true,
+    "broader_libvpx_lifecycle_claims": true,
+    "heldout_effectiveness": true
+  },
+  "canonical_replacement_performed": false,
+  "analyzer_execution": false
+}

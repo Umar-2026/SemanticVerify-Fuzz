@@ -1,0 +1,23 @@
+{
+  "stage": "libvpx_schema_v2_representation_successor_review_package_v1",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "candidate": {
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+    "file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+    "schema_version": "2.0.0"
+  },
+  "predecessor": {
+    "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "schema_version": "1.0.0"
+  },
+  "migration_type": "REPRESENTATION_ONLY",
+  "package_entry_count_excluding_manifest": 25,
+  "canonical_libvpx_written": false,
+  "legacy_canonical_modified": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "INDEPENDENT_HUMAN_REREVIEW",
+  "package_entry_count_excluding_sha256sums": 25
+}

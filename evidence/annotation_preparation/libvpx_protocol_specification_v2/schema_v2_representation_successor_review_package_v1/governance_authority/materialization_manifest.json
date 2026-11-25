@@ -1,0 +1,21 @@
+{
+  "adoption_decision_sha256": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac",
+  "analyzer_execution_authorized": false,
+  "artifact_id": "GATE5-LIBVPX-SUCCESSOR-V2-REPOSITORY-MATERIALIZATION-V2",
+  "byte_identical_copy": true,
+  "candidate_v2_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+  "canonical_content_identity": "PASS_BY_INDEPENDENT_REVIEW_AND_EXACT_AUTHORITY_BINDING",
+  "commit_performed": false,
+  "created_at_utc": "2026-11-12T09:30:25+00:00",
+  "files_staged": false,
+  "heldout_access_authorized": false,
+  "next_required_step": "SEPARATE_LIBVPX_SEVERITY_REGISTRATION",
+  "push_performed": false,
+  "repository_head_before_materialization": "bbadf72e3c44cd13273126541296d1f94b57597f",
+  "schema_validation": "PASS_LEGACY_PROTOCOL_SPECIFICATION_STRUCTURE_AND_CROSS_REFERENCES",
+  "severity_registration_status": "PENDING_SEPARATE_REGISTRATION",
+  "target_file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+  "target_mode": "0444",
+  "target_repository_path": "config/protocol_specifications/libvpx.json",
+  "target_tracked": false
+}

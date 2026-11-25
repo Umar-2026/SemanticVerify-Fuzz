@@ -1,0 +1,31 @@
+{
+  "stage": "libvpx_schema_v2_representation_successor_v1_ready_lock",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "migration_type": "REPRESENTATION_ONLY",
+  "review_target": {
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+    "candidate_file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "candidate_content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+    "review_zip_sha256": "5f0fb7968f9c9ee40c618fed623f54cdd6ba9c4c3f5328c740c8daca6ede7067",
+    "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+    "legacy_file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "legacy_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "preflight_sha256": "f67926ee0f1d653bcdc568ec39f2d6ca5ffcb91b92d4d05f86726d983af28a2b",
+    "mapping_probe_sha256": "ab6f853eb152490876cebbf09d8721ef697de02c65c6463a1a3d5f4130710baa"
+  },
+  "scope_guards": {
+    "D2_after_failed_initialization": "EXCLUDED",
+    "get_frame_enforcement": "EXCLUDED",
+    "encoder_semantics": "EXCLUDED",
+    "image_lifecycle": "EXCLUDED",
+    "broader_libvpx_lifecycle_claims": "EXCLUDED"
+  },
+  "canonical_materialization_authorized": false,
+  "legacy_canonical_modified": false,
+  "generated_driver_content_read": false,
+  "gold_labels_read": false,
+  "analyzer_output_read": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "SEND_REVIEW_ZIP_TO_INDEPENDENT_HUMAN_REVIEWER"
+}

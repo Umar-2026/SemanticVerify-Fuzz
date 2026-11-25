@@ -1,0 +1,336 @@
+{
+  "library": "lcms",
+  "scenario_manifest_sha256": "a7ab361e6e2d41d9051e48bc7626f0be37c1df9ec35f788a9a019b010054a2db",
+  "scenario_count": 10,
+  "coverage": [
+    {
+      "scenario_id": "S01",
+      "task_slug": "open_profile_from_memory",
+      "required_feature_symbols": [
+        "cmsOpenProfileFromMem"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsOpenProfileFromMem",
+          "event_ids": [
+            "LCMS_OPEN_PROFILE_MEM"
+          ],
+          "rule_ids": [
+            "LCMS-R02-MEM-OPEN-FAILURE",
+            "LCMS-R02-MEM-OPEN-SUCCESS"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "task_slug": "configured_color_transform",
+      "required_feature_symbols": [
+        "cmsCreateTransform",
+        "cmsDoTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsCreateTransform",
+          "event_ids": [
+            "LCMS_CREATE_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL"
+          ]
+        },
+        {
+          "symbol": "cmsDoTransform",
+          "event_ids": [
+            "LCMS_DO_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R07-DO-TRANSFORM"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform",
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "task_slug": "conditional_profile_acquisition",
+      "required_feature_symbols": [
+        "cmsOpenProfileFromMem"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsOpenProfileFromMem",
+          "event_ids": [
+            "LCMS_OPEN_PROFILE_MEM"
+          ],
+          "rule_ids": [
+            "LCMS-R02-MEM-OPEN-FAILURE",
+            "LCMS-R02-MEM-OPEN-SUCCESS"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "task_slug": "repeated_transform_use",
+      "required_feature_symbols": [
+        "cmsCreateTransform",
+        "cmsDoTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsCreateTransform",
+          "event_ids": [
+            "LCMS_CREATE_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL"
+          ]
+        },
+        {
+          "symbol": "cmsDoTransform",
+          "event_ids": [
+            "LCMS_DO_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R07-DO-TRANSFORM"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform",
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "task_slug": "two_transform_operations",
+      "required_feature_symbols": [
+        "cmsDoTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsDoTransform",
+          "event_ids": [
+            "LCMS_DO_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R07-DO-TRANSFORM"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform",
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "task_slug": "profile_with_tone_curve",
+      "required_feature_symbols": [
+        "cmsBuildGamma"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsBuildGamma",
+          "event_ids": [
+            "LCMS_BUILD_GAMMA"
+          ],
+          "rule_ids": [
+            "LCMS-R10-BUILD-GAMMA-FAILURE",
+            "LCMS-R10-BUILD-GAMMA-SUCCESS"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsFreeToneCurve",
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "task_slug": "two_profiles",
+      "required_feature_symbols": [
+        "cmsOpenProfileFromMem",
+        "cmsCreate_sRGBProfile"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsOpenProfileFromMem",
+          "event_ids": [
+            "LCMS_OPEN_PROFILE_MEM"
+          ],
+          "rule_ids": [
+            "LCMS-R02-MEM-OPEN-FAILURE",
+            "LCMS-R02-MEM-OPEN-SUCCESS"
+          ]
+        },
+        {
+          "symbol": "cmsCreate_sRGBProfile",
+          "event_ids": [
+            "LCMS_CREATE_SRGB_PROFILE"
+          ],
+          "rule_ids": [
+            "LCMS-R03-SRGB-CREATE-FAILURE",
+            "LCMS-R03-SRGB-CREATE-SUCCESS"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsCloseProfile on created/opened profiles"
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "task_slug": "profiles_to_transform_graph",
+      "required_feature_symbols": [
+        "cmsCreateTransform",
+        "cmsDoTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsCreateTransform",
+          "event_ids": [
+            "LCMS_CREATE_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL"
+          ]
+        },
+        {
+          "symbol": "cmsDoTransform",
+          "event_ids": [
+            "LCMS_DO_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R07-DO-TRANSFORM"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform",
+        "cmsCloseProfile"
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "task_slug": "lcms_multi_exit",
+      "required_feature_symbols": [
+        "cmsOpenProfileFromMem",
+        "cmsCreateTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsOpenProfileFromMem",
+          "event_ids": [
+            "LCMS_OPEN_PROFILE_MEM"
+          ],
+          "rule_ids": [
+            "LCMS-R02-MEM-OPEN-FAILURE",
+            "LCMS-R02-MEM-OPEN-SUCCESS"
+          ]
+        },
+        {
+          "symbol": "cmsCreateTransform",
+          "event_ids": [
+            "LCMS_CREATE_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform when created",
+        "cmsCloseProfile when created"
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "task_slug": "icc_transform_pipeline",
+      "required_feature_symbols": [
+        "cmsOpenProfileFromMem",
+        "cmsCreate_sRGBProfile",
+        "cmsCreateTransform",
+        "cmsDoTransform"
+      ],
+      "symbol_event_rule_mappings": [
+        {
+          "symbol": "cmsOpenProfileFromMem",
+          "event_ids": [
+            "LCMS_OPEN_PROFILE_MEM"
+          ],
+          "rule_ids": [
+            "LCMS-R02-MEM-OPEN-FAILURE",
+            "LCMS-R02-MEM-OPEN-SUCCESS"
+          ]
+        },
+        {
+          "symbol": "cmsCreate_sRGBProfile",
+          "event_ids": [
+            "LCMS_CREATE_SRGB_PROFILE"
+          ],
+          "rule_ids": [
+            "LCMS-R03-SRGB-CREATE-FAILURE",
+            "LCMS-R03-SRGB-CREATE-SUCCESS"
+          ]
+        },
+        {
+          "symbol": "cmsCreateTransform",
+          "event_ids": [
+            "LCMS_CREATE_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+            "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL"
+          ]
+        },
+        {
+          "symbol": "cmsDoTransform",
+          "event_ids": [
+            "LCMS_DO_TRANSFORM"
+          ],
+          "rule_ids": [
+            "LCMS-R07-DO-TRANSFORM"
+          ]
+        }
+      ],
+      "cleanup_candidates": [
+        "cmsDeleteTransform",
+        "cmsCloseProfile"
+      ]
+    }
+  ],
+  "all_required_symbols_mapped": true,
+  "generated_driver_content_used": false,
+  "gold_labels_used": false,
+  "analyzer_output_used": false
+}

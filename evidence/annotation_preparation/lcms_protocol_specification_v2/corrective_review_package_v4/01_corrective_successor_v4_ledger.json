@@ -1,0 +1,38 @@
+{
+  "stage": "lcms_corrective_successor_v4_authoring",
+  "created_at_utc": "2026-11-25T19:36:40.135299+00:00",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "specification_id": "lcms.profile-transform-lifecycle.v2.corrective3",
+  "candidate_file_sha256": "fa9ffc6d2c939b7b959c692df122a5d18bf0c684db58b4927b9a94589f330006",
+  "candidate_content_sha256": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+  "predecessor": {
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective2",
+    "candidate_file_sha256": "4528ccb4f3599a0c2609a03b50ecb516b5b39c58dcae6182f4b2cefa6e8285fb",
+    "candidate_content_sha256": "a8ed69cfeb50698db265b8ca9b0d7d12551e7af659ec0b7c5b39dac9a8b634d7",
+    "review_zip_sha256": "e0f49cd5fe5d87dd7adf7b8eeae1192b8dc75d5f71ec0161f69c8b426b7226fa",
+    "human_rereview_lock_sha256": "227d1acb75bc5a117fd5a97bfb8ea33f5c339f6351bbb429b18e3d51e2ad0eec"
+  },
+  "scope_freeze_sha256": "f11a694b0a30661f22923b93b2145e54c16ef0b2dfa714c1bd44eb4e47765492",
+  "schema_probe_sha256": "805a087736c223569313e41830310acdd5f58083cdc5cc1de8cfd56f413c3ca0",
+  "coverage": {
+    "sha256": "41c0bb22e529acd7ea7fccb1e9e7cb92c0314b42d18454966dc4f177aebafc56",
+    "byte_identical_to_v3": true,
+    "rule_id_independent": true
+  },
+  "correction": {
+    "LC04_NULL": "Explicit NULL branch; FALSE return; UNACQUIRED remains UNACQUIRED; ownership NONE.",
+    "LC04_NONNULL": "Existing release rule guarded by non-NULL branch.",
+    "LC04_FALSE_AFTER_CLEANUP": "Existing release rule has no cmsBool return condition, so non-NULL LIVE profile releases on both TRUE and FALSE outcomes."
+  },
+  "counts": {
+    "resources": 3,
+    "relations": 0,
+    "events": 18,
+    "rules": 25,
+    "exit_obligations": 3,
+    "provenance": 9
+  },
+  "canonical_materialization": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+}

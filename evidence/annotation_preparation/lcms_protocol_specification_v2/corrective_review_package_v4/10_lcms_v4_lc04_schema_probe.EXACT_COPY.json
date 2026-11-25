@@ -1,0 +1,4762 @@
+{
+  "status": "READ_ONLY_PROBE_PASS",
+  "candidate": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/corrective_review_package_v3/03_lcms_protocol_specification_v2.CORRECTIVE_REVIEW_CANDIDATE.json",
+    "sha256": "4528ccb4f3599a0c2609a03b50ecb516b5b39c58dcae6182f4b2cefa6e8285fb",
+    "content_sha256": "a8ed69cfeb50698db265b8ca9b0d7d12551e7af659ec0b7c5b39dac9a8b634d7",
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective2"
+  },
+  "profile_resource": {
+    "resource_type_id": "LCMS_PROFILE",
+    "resource_kind": "CMS_PROFILE_HANDLE",
+    "identity_model": "SYMBOLIC_HANDLE",
+    "states": [
+      "UNACQUIRED",
+      "LIVE",
+      "RELEASED"
+    ],
+    "initial_states": [
+      "UNACQUIRED"
+    ],
+    "permitted_exit_states": [
+      "UNACQUIRED",
+      "RELEASED"
+    ],
+    "ownership_tracking": "TRACKED",
+    "description": "A cmsHPROFILE acquired by profile open/create APIs and released by cmsCloseProfile."
+  },
+  "close_profile_event": [
+    {
+      "event_id": "LCMS_CLOSE_PROFILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsCloseProfile",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    }
+  ],
+  "close_profile_rule": [
+    {
+      "rule_id": "LCMS-R04-CLOSE-PROFILE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "LCMS_CLOSE_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "cmsCloseProfile terminates the modeled cmsHPROFILE lifetime."
+    }
+  ],
+  "interesting_events": [
+    {
+      "event_id": "LCMS_OPEN_PROFILE_FILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsOpenProfileFromFile",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "PROFILE_FILE_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "PROFILE_FILE_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_OPEN_PROFILE_MEM",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsOpenProfileFromMem",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "PROFILE_MEM_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "PROFILE_MEM_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_CREATE_SRGB_PROFILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsCreate_sRGBProfile",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "SRGB_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "SRGB_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_CLOSE_PROFILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsCloseProfile",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_CREATE_TRANSFORM",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsCreateTransform",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "TRANSFORM_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "TRANSFORM_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsCreateProofingTransform",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "PROOF_TRANSFORM_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "PROOF_TRANSFORM_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_DELETE_TRANSFORM",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsDeleteTransform",
+      "affected_resource_type_ids": [
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_DO_TRANSFORM",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsDoTransform",
+      "affected_resource_type_ids": [
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_DO_TRANSFORM_STRIDE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsDoTransformStride",
+      "affected_resource_type_ids": [
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "DRIVER_FUNCTION_EXIT",
+      "event_kind": "FUNCTION_EXIT",
+      "symbol_or_condition": "driver function exit",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_BUILD_GAMMA",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsBuildGamma",
+      "affected_resource_type_ids": [
+        "LCMS_TONE_CURVE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "TONE_CURVE_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "TONE_CURVE_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "LCMS_FREE_TONE_CURVE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "cmsFreeToneCurve",
+      "affected_resource_type_ids": [
+        "LCMS_TONE_CURVE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "dwFlags contains cmsFLAGS_NULLTRANSFORM",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_OUTPUT_PROFILE_NULL",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "Output/OutputProfile argument is NULL",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "dwFlags contains cmsFLAGS_SOFTPROOFING or cmsFLAGS_GAMUTCHECK",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_TONE_CURVE_ARGUMENT_NON_NULL",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "cmsFreeToneCurve Curve argument is non-NULL",
+      "affected_resource_type_ids": [
+        "LCMS_TONE_CURVE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "LCMS_INPUT_PROFILE_NULL",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "Input/InputProfile argument is NULL",
+      "affected_resource_type_ids": [
+        "LCMS_PROFILE",
+        "LCMS_TRANSFORM"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    }
+  ],
+  "interesting_rules": [
+    {
+      "rule_id": "LCMS-R01-FILE-OPEN-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_FILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_FILE",
+            "allowed_return_class_ids": [
+              "PROFILE_FILE_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R02-MEM-OPEN-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_MEM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_MEM",
+            "allowed_return_class_ids": [
+              "PROFILE_MEM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R03-SRGB-CREATE-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_SRGB_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_SRGB_PROFILE",
+            "allowed_return_class_ids": [
+              "SRGB_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R01-FILE-OPEN-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_FILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_FILE",
+            "allowed_return_class_ids": [
+              "PROFILE_FILE_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R02-MEM-OPEN-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_MEM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_MEM",
+            "allowed_return_class_ids": [
+              "PROFILE_MEM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R03-SRGB-CREATE-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_SRGB_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_SRGB_PROFILE",
+            "allowed_return_class_ids": [
+              "SRGB_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R04-CLOSE-PROFILE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "LCMS_CLOSE_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "cmsCloseProfile terminates the modeled cmsHPROFILE lifetime."
+    },
+    {
+      "rule_id": "LCMS-R07-DO-TRANSFORM",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "LCMS_DO_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R08-DO-TRANSFORM-STRIDE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "LCMS_DO_TRANSFORM_STRIDE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R09-DELETE-TRANSFORM",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "LCMS_DELETE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "cmsDeleteTransform terminates the modeled cmsHTRANSFORM lifetime."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-ACTIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "proof_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-TRANSFORM-FAILURE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R10-BUILD-GAMMA-SUCCESS",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_BUILD_GAMMA"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_BUILD_GAMMA",
+            "allowed_return_class_ids": [
+              "TONE_CURVE_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "curve",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ],
+      "cleanup_responsibility": "Successful cmsBuildGamma result requires cmsFreeToneCurve."
+    },
+    {
+      "rule_id": "LCMS-R10-BUILD-GAMMA-FAILURE",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_BUILD_GAMMA"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_BUILD_GAMMA",
+            "allowed_return_class_ids": [
+              "TONE_CURVE_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R11-FREE-TONE-CURVE",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "LCMS_FREE_TONE_CURVE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "TONE_CURVE_ARGUMENT_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_TONE_CURVE_ARGUMENT_NON_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "curve",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ]
+    }
+  ],
+  "rules_with_path_conditions": [
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-ACTIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "proof_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R11-FREE-TONE-CURVE",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "LCMS_FREE_TONE_CURVE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "TONE_CURVE_ARGUMENT_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_TONE_CURVE_ARGUMENT_NON_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "curve",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ]
+    }
+  ],
+  "rules_with_return_conditions": [
+    {
+      "rule_id": "LCMS-R01-FILE-OPEN-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_FILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_FILE",
+            "allowed_return_class_ids": [
+              "PROFILE_FILE_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R02-MEM-OPEN-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_MEM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_MEM",
+            "allowed_return_class_ids": [
+              "PROFILE_MEM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R03-SRGB-CREATE-SUCCESS",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_SRGB_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_SRGB_PROFILE",
+            "allowed_return_class_ids": [
+              "SRGB_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "Successfully created/opened cmsHPROFILE requires cmsCloseProfile."
+    },
+    {
+      "rule_id": "LCMS-R01-FILE-OPEN-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_FILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_FILE",
+            "allowed_return_class_ids": [
+              "PROFILE_FILE_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R02-MEM-OPEN-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_OPEN_PROFILE_MEM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_OPEN_PROFILE_MEM",
+            "allowed_return_class_ids": [
+              "PROFILE_MEM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R03-SRGB-CREATE-FAILURE",
+      "semantic_container": "lcms.profile.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_SRGB_PROFILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_SRGB_PROFILE",
+            "allowed_return_class_ids": [
+              "SRGB_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "profile",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "profile",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-SUCCESS-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R05-CREATE-TRANSFORM-FAILURE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_TRANSFORM",
+            "allowed_return_class_ids": [
+              "TRANSFORM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-NULLTRANSFORM-INPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": true
+          },
+          {
+            "condition_id": "INPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_INPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-NULL",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-DELEGATED-OUTPUT-LIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "OUTPUT_PROFILE_IS_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_OUTPUT_PROFILE_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-SUCCESS-ACTIVE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "input_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "SOURCE",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "output_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "TARGET",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "proof_profile",
+          "resource_type_id": "LCMS_PROFILE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "input_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NULLTRANSFORM_INACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_NULLTRANSFORM_FLAG_ACTIVE",
+            "polarity": false
+          },
+          {
+            "condition_id": "PROOF_FLAGS_ACTIVE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "LCMS_PROOFING_FLAGS_ACTIVE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "input_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "output_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "proof_profile",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "transform",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "Successful proofing transform requires cmsDeleteTransform."
+    },
+    {
+      "rule_id": "LCMS-R06-CREATE-PROOFING-TRANSFORM-FAILURE",
+      "semantic_container": "lcms.transform.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_CREATE_PROOFING_TRANSFORM"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "transform",
+          "resource_type_id": "LCMS_TRANSFORM",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_CREATE_PROOFING_TRANSFORM",
+            "allowed_return_class_ids": [
+              "PROOF_TRANSFORM_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "transform",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "transform",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ]
+    },
+    {
+      "rule_id": "LCMS-R10-BUILD-GAMMA-SUCCESS",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_BUILD_GAMMA"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_BUILD_GAMMA",
+            "allowed_return_class_ids": [
+              "TONE_CURVE_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "curve",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ],
+      "cleanup_responsibility": "Successful cmsBuildGamma result requires cmsFreeToneCurve."
+    },
+    {
+      "rule_id": "LCMS-R10-BUILD-GAMMA-FAILURE",
+      "semantic_container": "lcms.tone_curve.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "LCMS_BUILD_GAMMA"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "curve",
+          "resource_type_id": "LCMS_TONE_CURVE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "curve",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "LCMS_BUILD_GAMMA",
+            "allowed_return_class_ids": [
+              "TONE_CURVE_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "curve",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ]
+    }
+  ],
+  "schema_relevant_enums": [
+    {
+      "path": "$/properties/events/items/properties/event_kind",
+      "enum": [
+        "API_CALL",
+        "BRANCH",
+        "FUNCTION_EXIT"
+      ]
+    },
+    {
+      "path": "$/properties/events/items/properties/return_classes/items/properties/operator",
+      "enum": [
+        "EQ",
+        "NE",
+        "LT",
+        "LE",
+        "GT",
+        "GE",
+        "IN",
+        "NOT_IN",
+        "BITMASK_ALL",
+        "BITMASK_ANY",
+        "IS_NULL",
+        "IS_NON_NULL",
+        "BOOLEAN_TRUE",
+        "BOOLEAN_FALSE"
+      ]
+    },
+    {
+      "path": "$/properties/exit_obligations/items/properties/preconditions/properties/path_conditions/items/properties/condition_kind",
+      "enum": [
+        "EVENT_REACHED",
+        "EVENT_NOT_REACHED",
+        "BRANCH_TAKEN",
+        "BRANCH_NOT_TAKEN",
+        "FUNCTION_EXIT_REACHED"
+      ]
+    },
+    {
+      "path": "$/properties/semantic_rules/items/properties/effects/properties/ownership_updates/items/properties/effect",
+      "enum": [
+        "ACQUIRE",
+        "RELEASE",
+        "TRANSFER",
+        "RETAIN",
+        "NONE"
+      ]
+    },
+    {
+      "path": "$/properties/semantic_rules/items/properties/preconditions/properties/path_conditions/items/properties/condition_kind",
+      "enum": [
+        "EVENT_REACHED",
+        "EVENT_NOT_REACHED",
+        "BRANCH_TAKEN",
+        "BRANCH_NOT_TAKEN",
+        "FUNCTION_EXIT_REACHED"
+      ]
+    },
+    {
+      "path": "$/properties/semantic_rules/items/properties/rule_kind",
+      "enum": [
+        "STATE_PRECONDITION",
+        "STATE_TRANSITION",
+        "OWNERSHIP",
+        "ORDERING",
+        "RELATION",
+        "RETURN_DEPENDENT",
+        "CLEANUP",
+        "CROSS_RESOURCE"
+      ]
+    }
+  ],
+  "coverage": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/corrective_review_package_v3/05_frozen_scenario_coverage_matrix.json",
+    "sha256": "41c0bb22e529acd7ea7fccb1e9e7cb92c0314b42d18454966dc4f177aebafc56",
+    "top_level_keys": [
+      "library",
+      "scenario_manifest_sha256",
+      "scenario_count",
+      "coverage",
+      "all_required_symbols_mapped",
+      "generated_driver_content_used",
+      "gold_labels_used",
+      "analyzer_output_used"
+    ],
+    "checks": {
+      "contains_LCMS_R04_CLOSE_PROFILE": false,
+      "contains_LCMS_CLOSE_PROFILE": false,
+      "contains_cmsCloseProfile": true,
+      "contains_v3_spec_id": false,
+      "contains_v3_candidate_sha": false,
+      "contains_v3_content_sha": false
+    },
+    "lcms_related_fragments": []
+  },
+  "cmsio0_close_profile_source": [
+    {
+      "path": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/corrective_review_package_v3/source_evidence/cmsio0.c",
+      "sha256": "5b1d6d970cdcf04d132cc0c288dbd7bfe6ac2addcb884c9d0f5e7e79448154c6",
+      "snippet": " CMSEXPORT cmsSetProfileVersion(cmsHPROFILE hProfile, cmsFloat64Number Version)\n{\n    _cmsICCPROFILE*  Icc = (_cmsICCPROFILE*) hProfile;\n\n    // 4.2 -> 0x4200000\n\n    Icc -> Version = BaseToBase((cmsUInt32Number) floor(Version * 100.0 + 0.5), 10, 16) << 16;\n}\n\ncmsFloat64Number CMSEXPORT cmsGetProfileVersion(cmsHPROFILE hProfile)\n{\n    _cmsICCPROFILE*  Icc = (_cmsICCPROFILE*) hProfile;\n    cmsUInt32Number n = Icc -> Version >> 16;\n\n    return BaseToBase(n, 16, 10) / 100.0;\n}\n// --------------------------------------------------------------------------------------------------------------\n\n\n// Create profile from IOhandler\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromIOhandlerTHR(cmsContext ContextID, cmsIOHANDLER* io)\n{\n    _cmsICCPROFILE* NewIcc;\n    cmsHPROFILE hEmpty = cmsCreateProfilePlaceholder(ContextID);\n\n    if (hEmpty == NULL) return NULL;\n\n    NewIcc = (_cmsICCPROFILE*) hEmpty;\n\n    NewIcc ->IOhandler = io;\n    if (!_cmsReadHeader(NewIcc)) goto Error;\n    return hEmpty;\n\nError:\n    cmsCloseProfile(hEmpty);\n    return NULL;\n}\n\n// Create profile from IOhandler\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromIOhandler2THR(cmsContext ContextID, cmsIOHANDLER* io, cmsBool write)\n{\n    _cmsICCPROFILE* NewIcc;\n    cmsHPROFILE hEmpty = cmsCreateProfilePlaceholder(ContextID);\n\n    if (hEmpty == NULL) return NULL;\n\n    NewIcc = (_cmsICCPROFILE*) hEmpty;\n\n    NewIcc ->IOhandler = io;\n    if (write) {\n\n        NewIcc -> IsWrite = TRUE;\n        return hEmpty;\n    }\n\n    if (!_cmsReadHeader(NewIcc)) goto Error;\n    return hEmpty;\n\nError:\n    cmsCloseProfile(hEmpty);\n    return NULL;\n}\n\n// Create profile from disk file\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromFileTHR(cmsContext ContextID, const char *lpFileName, const char *sAccess)\n{\n    _cmsICCPROFILE* NewIcc;\n    cmsHPROFILE hEmpty = cmsCreateProfilePlaceholder(ContextID);\n\n    if (hEmpty == NULL) return NULL;\n\n    NewIcc = (_cmsICCPROFILE*) hEmpty;\n\n    NewIcc ->IOhandler = cmsOpenIOhandlerFromFile(ContextID, lpFileName, sAccess);\n    if (NewIcc ->IOhandler == NULL) goto Error;\n\n    if (*sAccess == 'W' || *sAccess == 'w') {\n\n        NewIcc -> IsWrite = TRUE;\n\n        return hEmpty;\n    }\n\n    if (!_cmsReadHeader(NewIcc)) goto Error;\n    return hEmpty;\n\nError:\n    cmsCloseProfile(hEmpty);\n    return NULL;\n}\n\n\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromFile(const char *ICCProfile, const char *sAccess)\n{\n    return cmsOpenProfileFromFileTHR(NULL, ICCProfile, sAccess);\n}\n\n\ncmsHPROFILE  CMSEXPORT cmsOpenProfileFromStreamTHR(cmsContext ContextID, FILE* ICCProfile, const char *sAccess)\n{\n    _cmsICCPROFILE* NewIcc;\n    cmsHPROFILE hEmpty = cmsCreateProfilePlaceholder(ContextID);\n\n    if (hEmpty == NULL) return NULL;\n\n    NewIcc = (_cmsICCPROFILE*) hEmpty;\n\n    NewIcc ->IOhandler = cmsOpenIOhandlerFromStream(ContextID, ICCProfile);\n    if (NewIcc ->IOhandler == NULL) goto Error;\n\n    if (*sAccess == 'w') {\n\n        NewIcc -> IsWrite = TRUE;\n        return hEmpty;\n    }\n\n    if (!_cmsReadHeader(NewIcc)) goto Error;\n    return hEmpty;\n\nError:\n    cmsCloseProfile(hEmpty);\n    return NULL;\n\n}\n\ncmsHPROFILE  CMSEXPORT cmsOpenProfileFromStream(FILE* ICCProfile, const char *sAccess)\n{\n    return cmsOpenProfileFromStreamTHR(NULL, ICCProfile, sAccess);\n}\n\n// Open from memory block\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromMemTHR(cmsContext ContextID, const void* MemPtr, cmsUInt32Number dwSize)\n{\n    _cmsICCPROFILE* NewIcc;\n    cmsHPROFILE hEmpty;\n\n    hEmpty = cmsCreateProfilePlaceholder(ContextID);\n    if (hEmpty == NULL) return NULL;\n\n    NewIcc = (_cmsICCPROFILE*) hEmpty;\n\n    // Ok, in this case const void* is casted to void* just because open IO handler\n    // shares read and writing modes. Don't abuse this feature!\n    NewIcc ->IOhandler = cmsOpenIOhandlerFromMem(ContextID, (void*) MemPtr, dwSize, \"r\");\n    if (NewIcc ->IOhandler == NULL) goto Error;\n\n    if (!_cmsReadHeader(NewIcc)) goto Error;\n\n    return hEmpty;\n\nError:\n    cmsCloseProfile(hEmpty);\n    return NULL;\n}\n\ncmsHPROFILE CMSEXPORT cmsOpenProfileFromMem(const void* MemPtr, cmsUInt32Number dwSize)\n{\n    return cmsOpenProfileFromMemTHR(NULL, MemPtr, dwSize);\n}\n\n\n\n// Dump tag contents. If the profile is being modified, untouched tags are copied from FileOrig\nstatic\ncmsBool SaveTags(_cmsICCPROFILE* Icc, _cmsICCPROFILE* FileOrig)\n{\n    cmsUInt8Number* Data;\n    cmsUInt32Number i;\n    cmsUInt32Number Begin;\n    cmsIOHANDLER* io = Icc ->IOhandler;\n    cmsTagDescriptor* TagDescriptor;\n    cmsTagTypeSignature TypeBase;\n    cmsTagTypeSignature Type;\n"
+    }
+  ],
+  "mutation_performed": false,
+  "canonical_written": false,
+  "analyzer_execution": false
+}

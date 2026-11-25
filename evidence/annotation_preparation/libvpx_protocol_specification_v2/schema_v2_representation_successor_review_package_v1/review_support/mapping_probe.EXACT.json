@@ -1,0 +1,2586 @@
+{
+  "stage": "libvpx_schema_v2_migration_mapping_probe",
+  "created_at_utc": "2026-11-25T20:37:00.986381+00:00",
+  "status": "PASS",
+  "immutable_inputs": {
+    "legacy_canonical": {
+      "path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/libvpx.json",
+      "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+      "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+      "schema_version": "1.0.0",
+      "specification_id": "libvpx.decoder-context.lifecycle.v2.candidate"
+    },
+    "successor_preflight": {
+      "path": "/openbayes/home/SVF_LIBVPX_SCHEMA_V2_SUCCESSOR_PREFLIGHT.json",
+      "sha256": "f67926ee0f1d653bcdc568ec39f2d6ca5ffcb91b92d4d05f86726d983af28a2b"
+    },
+    "schema_v2": {
+      "path": "/openbayes/home/semanticverify-fuzz-research/config/schemas/protocol_specification.v2.schema.json",
+      "sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956"
+    }
+  },
+  "legacy_exact_semantics": {
+    "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+    "initial_state": "UNINITIALIZED",
+    "states": [
+      "UNINITIALIZED",
+      "INIT_FAILED",
+      "DECODER_LIVE",
+      "RELEASED"
+    ],
+    "permitted_exit_states": [
+      "UNINITIALIZED",
+      "INIT_FAILED",
+      "RELEASED"
+    ],
+    "events": [
+      {
+        "event_id": "E01_DECODER_INIT",
+        "event_kind": "API_CALL",
+        "symbol_or_condition": "vpx_codec_dec_init or vpx_codec_dec_init_ver"
+      },
+      {
+        "event_id": "E02_DECODE",
+        "event_kind": "API_CALL",
+        "symbol_or_condition": "vpx_codec_decode"
+      },
+      {
+        "event_id": "E03_DESTROY",
+        "event_kind": "API_CALL",
+        "symbol_or_condition": "vpx_codec_destroy"
+      }
+    ],
+    "transitions": [
+      {
+        "transition_id": "T01_INIT_SUCCESS",
+        "event_id": "E01_DECODER_INIT",
+        "from_states": [
+          "UNINITIALIZED"
+        ],
+        "to_states": [
+          "DECODER_LIVE"
+        ],
+        "ownership_effect": "ACQUIRE",
+        "return_predicate": "return == VPX_CODEC_OK"
+      },
+      {
+        "transition_id": "T02_INIT_FAILURE",
+        "event_id": "E01_DECODER_INIT",
+        "from_states": [
+          "UNINITIALIZED"
+        ],
+        "to_states": [
+          "INIT_FAILED"
+        ],
+        "ownership_effect": "NONE",
+        "return_predicate": "return != VPX_CODEC_OK"
+      },
+      {
+        "transition_id": "T03_DECODE_SUCCESS",
+        "event_id": "E02_DECODE",
+        "from_states": [
+          "DECODER_LIVE"
+        ],
+        "to_states": [
+          "DECODER_LIVE"
+        ],
+        "ownership_effect": "NONE",
+        "return_predicate": "return == VPX_CODEC_OK"
+      },
+      {
+        "transition_id": "T04_DECODE_NONOK",
+        "event_id": "E02_DECODE",
+        "from_states": [
+          "DECODER_LIVE"
+        ],
+        "to_states": [
+          "DECODER_LIVE"
+        ],
+        "ownership_effect": "NONE",
+        "return_predicate": "return != VPX_CODEC_OK"
+      },
+      {
+        "transition_id": "T05_DESTROY",
+        "event_id": "E03_DESTROY",
+        "from_states": [
+          "DECODER_LIVE"
+        ],
+        "to_states": [
+          "RELEASED"
+        ],
+        "ownership_effect": "RELEASE",
+        "return_predicate": "return == VPX_CODEC_OK"
+      }
+    ],
+    "obligations": [
+      {
+        "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+        "creation_date": "2026-11-11",
+        "freeze_date": "2026-11-11",
+        "severity": "UNSPECIFIED",
+        "specification_author": "Spec-Author-1",
+        "rule_id": "LIBVPX-V2-R01",
+        "defect_category": "D1",
+        "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+        "triggering_event_or_function_exit": "API_CALL:vpx_codec_decode",
+        "required_pre_state_or_exit_condition": "vpx_codec_decode requires DECODER_LIVE, established by successful decoder initialization.",
+        "return_predicate": "prior decoder initialization return == VPX_CODEC_OK",
+        "cleanup_responsibility": "Successful initialization establishes a live caller-owned decoder context whose matching destroy remains required.",
+        "ownership_effect": "NONE",
+        "permitted_transitions": [
+          "T03_DECODE_SUCCESS",
+          "T04_DECODE_NONOK"
+        ],
+        "source_evidence": [
+          "EV-LIBVPX-H-DECODER-002",
+          "EV-LIBVPX-C-DECODER-003",
+          "EV-LIBVPX-EX-SIMPLE-005",
+          "EV-LIBVPX-TEST-DECODE-006"
+        ],
+        "content_sha256": "447e8b07a470ecd0184d4a30ec20ef4bdaa8bd10ae3dbfdb7bc18deeb33a6e0d"
+      },
+      {
+        "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+        "creation_date": "2026-11-11",
+        "freeze_date": "2026-11-11",
+        "severity": "UNSPECIFIED",
+        "specification_author": "Spec-Author-1",
+        "rule_id": "LIBVPX-V2-R02",
+        "defect_category": "D3",
+        "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+        "triggering_event_or_function_exit": "API_CALL:vpx_codec_decode after vpx_codec_destroy",
+        "required_pre_state_or_exit_condition": "RELEASED is not a live decoder state. Decode after a successful destroy is invalid for the released resource instance.",
+        "return_predicate": null,
+        "cleanup_responsibility": "Successful destroy terminates the current modeled decoder resource instance.",
+        "ownership_effect": "NONE",
+        "permitted_transitions": [],
+        "source_evidence": [
+          "EV-LIBVPX-H-CODEC-001",
+          "EV-LIBVPX-H-DECODER-002",
+          "EV-LIBVPX-C-DECODER-003",
+          "EV-LIBVPX-C-CODEC-004"
+        ],
+        "content_sha256": "f79206e94e071dbf10d89f7528ac56969697e93039fae25434cbbef9e3316c5e"
+      },
+      {
+        "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+        "creation_date": "2026-11-11",
+        "freeze_date": "2026-11-11",
+        "severity": "UNSPECIFIED",
+        "specification_author": "Spec-Author-1",
+        "rule_id": "LIBVPX-V2-R03",
+        "defect_category": "D4",
+        "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+        "triggering_event_or_function_exit": "API_CALL:vpx_codec_destroy",
+        "required_pre_state_or_exit_condition": "vpx_codec_destroy requires a currently live decoder context. A second destroy after RELEASED is not a valid second release.",
+        "return_predicate": "successful release return == VPX_CODEC_OK",
+        "cleanup_responsibility": "Exactly one successful matching destroy is required for each currently-live acquisition.",
+        "ownership_effect": "RELEASE",
+        "permitted_transitions": [
+          "T05_DESTROY"
+        ],
+        "source_evidence": [
+          "EV-LIBVPX-H-CODEC-001",
+          "EV-LIBVPX-C-CODEC-004"
+        ],
+        "content_sha256": "0f560c4fa9e7c0db9abb895bbb2c12f957e402bca5dbe73e52565dc022e2a314"
+      },
+      {
+        "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+        "creation_date": "2026-11-11",
+        "freeze_date": "2026-11-11",
+        "severity": "UNSPECIFIED",
+        "specification_author": "Spec-Author-1",
+        "rule_id": "LIBVPX-V2-R04",
+        "defect_category": "D5",
+        "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+        "triggering_event_or_function_exit": "FUNCTION_EXIT",
+        "required_pre_state_or_exit_condition": "Every successful decoder initialization that establishes DECODER_LIVE must reach RELEASED through vpx_codec_destroy on every relevant normal or error exit.",
+        "return_predicate": "decoder initialization return == VPX_CODEC_OK",
+        "cleanup_responsibility": "The caller must destroy each successfully initialized decoder context. Decode errors do not release the context.",
+        "ownership_effect": "RELEASE",
+        "permitted_transitions": [
+          "T05_DESTROY"
+        ],
+        "source_evidence": [
+          "EV-LIBVPX-H-CODEC-001",
+          "EV-LIBVPX-H-DECODER-002",
+          "EV-LIBVPX-C-DECODER-003",
+          "EV-LIBVPX-C-CODEC-004",
+          "EV-LIBVPX-EX-SIMPLE-005",
+          "EV-LIBVPX-TEST-DECODE-006"
+        ],
+        "content_sha256": "1dab0e2553d5d2f860234fec9bbd20049bcc763cefd09342dddb8dc411b9f884"
+      }
+    ],
+    "provenance": [
+      {
+        "evidence_id": "EV-LIBVPX-H-CODEC-001",
+        "source_type": "PUBLIC_HEADER",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_codec.h",
+        "content_sha256": "713a1a1a82968c084f5aab4e7026891001e67b98af420ca3896c7fbdcb0c1890",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Public codec-context declaration, error-status enumeration, and vpx_codec_destroy contract including successful destruction and not-initialized error semantics."
+      },
+      {
+        "evidence_id": "EV-LIBVPX-H-DECODER-002",
+        "source_type": "PUBLIC_HEADER",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_decoder.h",
+        "content_sha256": "f92cf0500090bb0f2752e5b35464d1b285dcbaf5acd79ee0cffa9f501552c37e",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Public decoder initialization, decode, and frame-iteration contracts. Successful initialization is VPX_CODEC_OK; frame observations are valid after decode and until the next decode call."
+      },
+      {
+        "evidence_id": "EV-LIBVPX-C-DECODER-003",
+        "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_decoder.c",
+        "content_sha256": "efedaa74f48c6d59e582bcb4ffbb49d3fc34970720febf5d4bb98614f3c8e916",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Pinned decoder implementation showing initialization validation, cleanup after codec-specific init failure, live-context checks for decode/get_frame, and preservation of decoder context across decode return statuses."
+      },
+      {
+        "evidence_id": "EV-LIBVPX-C-CODEC-004",
+        "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_codec.c",
+        "content_sha256": "aa4a30998250101bfdfcf9f4def2ac9cc908b69224a0fae802d54456fb4a732b",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Pinned destroy implementation showing that successful destruction clears iface, name, and priv, and subsequent non-live destroy attempts return VPX_CODEC_ERROR."
+      },
+      {
+        "evidence_id": "EV-LIBVPX-EX-SIMPLE-005",
+        "source_type": "PREDECLARED_UPSTREAM_EXAMPLE",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/examples/simple_decoder.c",
+        "content_sha256": "9fc9fb15a5455b57141bceb55564a87a9823fcc6a95de0a02f0913c507e5577d",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Pinned upstream proper-use decoder lifecycle: successful decoder initialization, decode, get_frame iteration, and final destroy."
+      },
+      {
+        "evidence_id": "EV-LIBVPX-TEST-DECODE-006",
+        "source_type": "PINNED_UPSTREAM_TEST",
+        "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/test/decode_api_test.cc",
+        "content_sha256": "0bb5ae18a029c2ffa2ba53d05b514be1efc112602bb49333d80b491dd7cc74f5",
+        "retrieval_date": "2026-11-11",
+        "quoted_or_paraphrased_rationale": "Pinned tests demonstrating invalid parameters, successful decoder initialization, decode error returns, null frame observations after decode failures, and successful destroy of still-live decoder contexts."
+      }
+    ],
+    "author": "Spec-Author-1",
+    "reviewer": "PENDING_INDEPENDENT_REVIEW",
+    "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+    "legacy_symbol_inventory": [
+      "vpx_codec_dec_init or vpx_codec_dec_init_ver",
+      "vpx_codec_decode",
+      "vpx_codec_destroy"
+    ]
+  },
+  "frozen_scope": {
+    "historical_adoption_record": {
+      "path": "/openbayes/home/semanticverify-fuzz-research/evidence/gates/gate5/libvpx_specification_adoption_v1/LIBVPX_SPECIFICATION_ADOPTION_RECORD.json",
+      "sha256": "15d41508b85060a00a1d21891369ccf6443b1f1220f9d4f1145a45289fcf1710",
+      "adopted_scope": [
+        "initialization",
+        "decode_D1",
+        "decode_D3",
+        "destroy_D4",
+        "function_exit_cleanup_D5"
+      ],
+      "excluded_scope": [
+        "D2_after_failed_initialization",
+        "get_frame_enforcement",
+        "heldout_effectiveness",
+        "broader_libvpx_lifecycle_claims"
+      ],
+      "independent_review_decision": "ACCEPT_BOUNDED_SUCCESSOR_V2_AS_SOURCE_AND_FROZEN_ANALYZER_SUPPORTED",
+      "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+      "parent_commit": "bbadf72e3c44cd13273126541296d1f94b57597f",
+      "severity_policy": "UNSPECIFIED",
+      "analyzer_executed": false,
+      "heldout_data_accessed": false,
+      "authority_bindings": {
+        "adoption_decision_sha256": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac",
+        "independent_review_validation_sha256": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21",
+        "materialization_manifest_sha256": "b25af918f83ab9835aebfd3ce356a1ed691698a37243f62a079df4b2e8ff9d74",
+        "severity_registration_sha256": "b3c5dc1ca71b2bd730be2e8650968e0ad6b55f6b035a42dc5e87332091ee3011"
+      }
+    },
+    "frozen_libvpx_scenario_nodes": [
+      {
+        "path": "$/bindings/50",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "resource_family": "vpx_codec_ctx_t decoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Treat the fuzz input as encoded video data and attempt decoding with a libvpx decoder context."
+          },
+          "scenario_id": "S01",
+          "task_slug": "decode_one_buffer"
+        }
+      },
+      {
+        "path": "$/bindings/51",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "vpx_codec_ctx_t encoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "encoder config",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_enc_init",
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Initialize a libvpx encoder with fuzz-derived bounded configuration and attempt to encode image data."
+          },
+          "scenario_id": "S02",
+          "task_slug": "configured_encoder"
+        }
+      },
+      {
+        "path": "$/bindings/52",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode"
+            ],
+            "resource_family": "vpx_codec_ctx_t decoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Initialize a decoder configuration derived from fuzz input and process encoded data when a decoder is available."
+          },
+          "scenario_id": "S03",
+          "task_slug": "conditional_decoder_init"
+        }
+      },
+      {
+        "path": "$/bindings/53",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "multiple vpx_codec_decode calls",
+              "vpx_codec_get_frame"
+            ],
+            "resource_family": "reused decoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Split encoded input into multiple chunks and submit them through one libvpx decoder context."
+          },
+          "scenario_id": "S04",
+          "task_slug": "multi_chunk_decode"
+        }
+      },
+      {
+        "path": "$/bindings/54",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "two vpx_codec_encode operations",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "reused encoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Use one encoder context to encode two independently derived image frames."
+          },
+          "scenario_id": "S05",
+          "task_slug": "two_frame_encode"
+        }
+      },
+      {
+        "path": "$/bindings/55",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_img_free",
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode"
+            ],
+            "resource_family": "codec context plus vpx_image_t",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_img_alloc",
+              "vpx_codec_encode"
+            ],
+            "task": "Use a libvpx codec context together with a dynamically prepared vpx_image_t image."
+          },
+          "scenario_id": "S06",
+          "task_slug": "codec_with_image_object"
+        }
+      },
+      {
+        "path": "$/bindings/56",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy on initialized contexts"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode on each"
+            ],
+            "resource_family": "two independent decoder contexts",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "two vpx_codec_dec_init operations"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Create two independent decoder contexts and process separate parts of the fuzz input with them."
+          },
+          "scenario_id": "S07",
+          "task_slug": "two_decoder_contexts"
+        }
+      },
+      {
+        "path": "$/bindings/57",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_img_free",
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "vpx_image_t plus encoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init",
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Prepare an image object and use it as input to a libvpx encoder while consuming generated codec packets."
+          },
+          "scenario_id": "S08",
+          "task_slug": "encoder_image_dependency"
+        }
+      },
+      {
+        "path": "$/bindings/58",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode and status handling"
+            ],
+            "resource_family": "decoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Attempt a libvpx codec operation and produce several functional outcomes based on returned codec status."
+          },
+          "scenario_id": "S09",
+          "task_slug": "codec_error_multi_exit"
+        }
+      },
+      {
+        "path": "$/bindings/59",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame iteration"
+            ],
+            "resource_family": "decoder context plus decoded-frame views",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Initialize a libvpx decoder, submit encoded input, and iterate over any decoded frames produced."
+          },
+          "scenario_id": "S10",
+          "task_slug": "decode_frame_pipeline"
+        }
+      }
+    ],
+    "source_build_lock_libvpx_nodes": [
+      {
+        "path": "$/libraries/5/source",
+        "value": {
+          "remote": "https://github.com/webmproject/libvpx.git",
+          "tag": "v1.16.0",
+          "tag_type": "annotated",
+          "tag_object": "04def0a07f8bfa95785e30e6db95036cda17f9b2",
+          "peeled_commit": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "tree": "5e48c010122b13fe684e4419d45feee3157d7387",
+          "commit_archive_sha256": "703d3d4a2b2a70b82e3e4a44107f21e621435e61f5f25999b5d392273abac27c"
+        }
+      }
+    ],
+    "frozen_system_prompt": {
+      "path": "/openbayes/home/semanticverify-fuzz-research/config/generation/system_prompt.v1.txt",
+      "sha256": "d67e1f168fcbcb8fbe85ffc38cd1e646487be094de20afbff0a7d9b5cbe1bd61"
+    },
+    "successor_constraints": {
+      "semantic_scope_expansion": false,
+      "new_required_api_symbols": false,
+      "new_defect_classes": false,
+      "change_to_frozen_scenario_surface": false,
+      "legacy_canonical_mutation": false,
+      "representation_migration_only": true,
+      "independent_human_rereview_required": true,
+      "separate_adoption_decision_required_after_approval": true,
+      "canonical_replacement_before_approval": false
+    }
+  },
+  "schema_v2_contract": {
+    "top_level_required": [
+      "author",
+      "content_sha256",
+      "creation_date",
+      "freeze_date",
+      "library",
+      "library_revision",
+      "reviewer",
+      "schema_version",
+      "specification_id",
+      "provenance",
+      "resource_model",
+      "events",
+      "semantic_policy",
+      "semantic_rules",
+      "exit_obligations",
+      "semantic_accounting"
+    ],
+    "all_enums_and_consts": [
+      {
+        "path": "$/properties/events/items/properties/event_kind",
+        "enum": [
+          "API_CALL",
+          "BRANCH",
+          "FUNCTION_EXIT"
+        ]
+      },
+      {
+        "path": "$/properties/events/items/properties/return_classes/items/properties/operator",
+        "enum": [
+          "EQ",
+          "NE",
+          "LT",
+          "LE",
+          "GT",
+          "GE",
+          "IN",
+          "NOT_IN",
+          "BITMASK_ALL",
+          "BITMASK_ANY",
+          "IS_NULL",
+          "IS_NON_NULL",
+          "BOOLEAN_TRUE",
+          "BOOLEAN_FALSE"
+        ]
+      },
+      {
+        "path": "$/properties/exit_obligations/items/properties/preconditions/properties/path_conditions/items/properties/condition_kind",
+        "enum": [
+          "EVENT_REACHED",
+          "EVENT_NOT_REACHED",
+          "BRANCH_TAKEN",
+          "BRANCH_NOT_TAKEN",
+          "FUNCTION_EXIT_REACHED"
+        ]
+      },
+      {
+        "path": "$/properties/exit_obligations/items/properties/preconditions/properties/relation_state_requirements/items/properties/presence",
+        "enum": [
+          "PRESENT",
+          "ABSENT"
+        ]
+      },
+      {
+        "path": "$/properties/exit_obligations/items/properties/required_relation_exit_states/items/properties/presence",
+        "enum": [
+          "PRESENT",
+          "ABSENT"
+        ]
+      },
+      {
+        "path": "$/properties/exit_obligations/items/properties/resource_bindings/items/properties/role",
+        "enum": [
+          "SUBJECT",
+          "SOURCE",
+          "TARGET",
+          "OWNER",
+          "MEMBER",
+          "CONTAINER",
+          "PEER"
+        ]
+      },
+      {
+        "path": "$/properties/exit_obligations/items/properties/verdict_if_violated",
+        "enum": [
+          "VALID",
+          "VIOLATION-MUST",
+          "VIOLATION-MAY",
+          "UNKNOWN"
+        ]
+      },
+      {
+        "path": "$/properties/provenance/items/properties/source_type",
+        "enum": [
+          "OFFICIAL_API_DOCUMENTATION",
+          "PUBLIC_HEADER",
+          "PINNED_IMPLEMENTATION_SOURCE",
+          "PINNED_UPSTREAM_TEST",
+          "PREDECLARED_UPSTREAM_EXAMPLE"
+        ]
+      },
+      {
+        "path": "$/properties/resource_model/properties/relation_types/items/properties/relation_kind",
+        "enum": [
+          "MEMBERSHIP",
+          "ASSOCIATION",
+          "OWNERSHIP",
+          "ALIAS",
+          "DEPENDENCY"
+        ]
+      },
+      {
+        "path": "$/properties/resource_model/properties/resource_types/items/properties/identity_model",
+        "enum": [
+          "SYMBOLIC_HANDLE",
+          "OBJECT_INSTANCE",
+          "PROCESS_GLOBAL",
+          "LOGICAL_SLOT",
+          "COMPOSITE_IDENTITY"
+        ]
+      },
+      {
+        "path": "$/properties/resource_model/properties/resource_types/items/properties/ownership_tracking",
+        "enum": [
+          "NOT_TRACKED",
+          "TRACKED"
+        ]
+      },
+      {
+        "path": "$/properties/schema_version",
+        "const": "2.0.0"
+      },
+      {
+        "path": "$/properties/semantic_accounting/properties/forward_accounting/items/properties/source_unit_kind",
+        "enum": [
+          "RESOURCE",
+          "RELATION",
+          "POLICY",
+          "RULE",
+          "EXIT_OBLIGATION"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_accounting/properties/forward_complete",
+        "const": true
+      },
+      {
+        "path": "$/properties/semantic_accounting/properties/reverse_complete",
+        "const": true
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/infeasible_path_handling",
+        "const": "EXCLUDE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/join_operator",
+        "const": "UNION_OF_FEASIBLE_STATES"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/membership_sensitivity",
+        "const": "RELATION_MEMBERSHIP_SENSITIVE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/ownership_sensitivity",
+        "const": "RESOURCE_OWNERSHIP_SENSITIVE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/path_sensitivity",
+        "const": "PATH_SENSITIVE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/return_sensitivity",
+        "const": "RETURN_PREDICATE_SENSITIVE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/state_domain",
+        "const": "SET_OF_FEASIBLE_STATES"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/reasoning_model/properties/unknown_handling",
+        "const": "FIRST_CLASS_PRESERVE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_aggregation/properties/unknown_must_not_collapse_to_valid",
+        "const": true
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_aggregation/properties/unknown_when",
+        "const": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_aggregation/properties/valid_when",
+        "const": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_aggregation/properties/violation_may_when",
+        "const": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_aggregation/properties/violation_must_when",
+        "const": "ALL_FEASIBLE_PATHS_VIOLATE"
+      },
+      {
+        "path": "$/properties/semantic_policy/properties/verdict_vocabulary",
+        "const": [
+          "VALID",
+          "VIOLATION-MUST",
+          "VIOLATION-MAY",
+          "UNKNOWN"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/effects/properties/ownership_updates/items/properties/effect",
+        "enum": [
+          "ACQUIRE",
+          "RELEASE",
+          "TRANSFER",
+          "RETAIN",
+          "NONE"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/effects/properties/relation_updates/items/properties/operation",
+        "enum": [
+          "ADD",
+          "REMOVE",
+          "SET_STATE",
+          "RETAIN"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/preconditions/properties/path_conditions/items/properties/condition_kind",
+        "enum": [
+          "EVENT_REACHED",
+          "EVENT_NOT_REACHED",
+          "BRANCH_TAKEN",
+          "BRANCH_NOT_TAKEN",
+          "FUNCTION_EXIT_REACHED"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/preconditions/properties/relation_state_requirements/items/properties/presence",
+        "enum": [
+          "PRESENT",
+          "ABSENT"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/resource_bindings/items/properties/role",
+        "enum": [
+          "SUBJECT",
+          "SOURCE",
+          "TARGET",
+          "OWNER",
+          "MEMBER",
+          "CONTAINER",
+          "PEER"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/rule_kind",
+        "enum": [
+          "STATE_PRECONDITION",
+          "STATE_TRANSITION",
+          "OWNERSHIP",
+          "ORDERING",
+          "RELATION",
+          "RETURN_DEPENDENT",
+          "CLEANUP",
+          "CROSS_RESOURCE"
+        ]
+      },
+      {
+        "path": "$/properties/semantic_rules/items/properties/verdict_if_violated",
+        "enum": [
+          "VALID",
+          "VIOLATION-MUST",
+          "VIOLATION-MAY",
+          "UNKNOWN"
+        ]
+      }
+    ]
+  },
+  "schema_v2_valid_exemplars": {
+    "curl_file_sha256": "f01081381688dd242af1eb08becea66eeb8922d7450ab2761f5f00483fb41ca8",
+    "curl_examples": {
+      "resource_type": {
+        "description": "A CURL easy-session handle returned by curl_easy_init or curl_easy_duphandle.",
+        "identity_model": "SYMBOLIC_HANDLE",
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "resource_kind": "CURL_POINTER",
+        "resource_type_id": "CURL_EASY_HANDLE",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ]
+      },
+      "event": {
+        "affected_relation_type_ids": [],
+        "affected_resource_type_ids": [
+          "CURL_EASY_HANDLE"
+        ],
+        "event_id": "CURL_E_INIT",
+        "event_kind": "API_CALL",
+        "return_classes": [
+          {
+            "operands": [],
+            "operator": "IS_NON_NULL",
+            "return_class_id": "INIT_NON_NULL"
+          },
+          {
+            "operands": [],
+            "operator": "IS_NULL",
+            "return_class_id": "INIT_NULL"
+          }
+        ],
+        "symbol_or_condition": "curl_easy_init"
+      },
+      "semantic_rules": {
+        "RETURN_DEPENDENT": {
+          "cleanup_responsibility": "The acquired handle requires curl_easy_cleanup.",
+          "effects": {
+            "ownership_updates": [
+              {
+                "effect": "ACQUIRE",
+                "resource_binding_id": "handle",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": [],
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "handle",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ]
+          },
+          "preconditions": {
+            "path_conditions": [],
+            "relation_state_requirements": [],
+            "resource_state_requirements": [],
+            "return_conditions": [
+              {
+                "allowed_return_class_ids": [
+                  "INIT_NON_NULL"
+                ],
+                "event_id": "CURL_E_INIT"
+              }
+            ]
+          },
+          "relation_bindings": [],
+          "resource_bindings": [
+            {
+              "binding_id": "handle",
+              "distinct_identity_from": [],
+              "resource_type_id": "CURL_EASY_HANDLE",
+              "role": "SUBJECT",
+              "same_identity_as": []
+            }
+          ],
+          "rule_id": "CURL-EASY-R01",
+          "rule_kind": "RETURN_DEPENDENT",
+          "semantic_container": "curl.easy_handle.lifecycle",
+          "source_evidence": [
+            "E001",
+            "E007",
+            "E009"
+          ],
+          "trigger_event_ids": [
+            "CURL_E_INIT"
+          ],
+          "verdict_if_violated": "VIOLATION-MUST"
+        },
+        "STATE_PRECONDITION": {
+          "cleanup_responsibility": "The source handle must be live for every duplication attempt and remains independently owned.",
+          "defect_category": "D6",
+          "effects": {
+            "ownership_updates": [
+              {
+                "effect": "RETAIN",
+                "resource_binding_id": "source",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": [],
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "source",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ]
+          },
+          "preconditions": {
+            "path_conditions": [],
+            "relation_state_requirements": [],
+            "resource_state_requirements": [
+              {
+                "allowed_states": [
+                  "LIVE"
+                ],
+                "resource_binding_id": "source"
+              }
+            ],
+            "return_conditions": []
+          },
+          "relation_bindings": [],
+          "resource_bindings": [
+            {
+              "binding_id": "source",
+              "distinct_identity_from": [],
+              "resource_type_id": "CURL_EASY_HANDLE",
+              "role": "SOURCE",
+              "same_identity_as": []
+            }
+          ],
+          "rule_id": "CURL-EASY-R02-SOURCE-LIVE",
+          "rule_kind": "STATE_PRECONDITION",
+          "semantic_container": "curl.easy_handle.lifecycle",
+          "source_evidence": [
+            "E003",
+            "E008",
+            "E011"
+          ],
+          "trigger_event_ids": [
+            "CURL_E_DUP"
+          ],
+          "verdict_if_violated": "VIOLATION-MUST"
+        },
+        "CLEANUP": {
+          "cleanup_responsibility": "A tracked non-NULL LIVE easy handle is validly released exactly once and transitions to RELEASED.",
+          "effects": {
+            "ownership_updates": [
+              {
+                "effect": "RELEASE",
+                "resource_binding_id": "handle",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": [],
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "handle",
+                "to_states": [
+                  "RELEASED"
+                ]
+              }
+            ]
+          },
+          "preconditions": {
+            "path_conditions": [
+              {
+                "condition_id": "CLEANUP_ARGUMENT_IS_TRACKED_LIVE",
+                "condition_kind": "BRANCH_TAKEN",
+                "polarity": true,
+                "referenced_event_id": "CURL_E_CLEANUP_ARGUMENT_LIVE"
+              }
+            ],
+            "relation_state_requirements": [],
+            "resource_state_requirements": [
+              {
+                "allowed_states": [
+                  "LIVE"
+                ],
+                "resource_binding_id": "handle"
+              }
+            ],
+            "return_conditions": []
+          },
+          "relation_bindings": [],
+          "resource_bindings": [
+            {
+              "binding_id": "handle",
+              "distinct_identity_from": [],
+              "resource_type_id": "CURL_EASY_HANDLE",
+              "role": "SUBJECT",
+              "same_identity_as": []
+            }
+          ],
+          "rule_id": "CURL-EASY-R04-LIVE-RELEASE",
+          "rule_kind": "CLEANUP",
+          "semantic_container": "curl.easy_handle.lifecycle",
+          "source_evidence": [
+            "E002",
+            "E007",
+            "E010"
+          ],
+          "trigger_event_ids": [
+            "CURL_E_CLEANUP_ARGUMENT_LIVE"
+          ],
+          "verdict_if_violated": "VIOLATION-MUST"
+        },
+        "STATE_TRANSITION": {
+          "cleanup_responsibility": "Reset does not discharge the cleanup obligation.",
+          "effects": {
+            "ownership_updates": [
+              {
+                "effect": "RETAIN",
+                "resource_binding_id": "handle",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": [],
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "handle",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ]
+          },
+          "preconditions": {
+            "path_conditions": [],
+            "relation_state_requirements": [],
+            "resource_state_requirements": [
+              {
+                "allowed_states": [
+                  "LIVE"
+                ],
+                "resource_binding_id": "handle"
+              }
+            ],
+            "return_conditions": []
+          },
+          "relation_bindings": [],
+          "resource_bindings": [
+            {
+              "binding_id": "handle",
+              "distinct_identity_from": [],
+              "resource_type_id": "CURL_EASY_HANDLE",
+              "role": "SUBJECT",
+              "same_identity_as": []
+            }
+          ],
+          "rule_id": "CURL-EASY-R05",
+          "rule_kind": "STATE_TRANSITION",
+          "semantic_container": "curl.easy_handle.lifecycle",
+          "source_evidence": [
+            "E006",
+            "E001"
+          ],
+          "trigger_event_ids": [
+            "CURL_E_RESET"
+          ],
+          "verdict_if_violated": "VIOLATION-MUST"
+        }
+      },
+      "exit_obligation": {
+        "exit_obligation_id": "CURL-EASY-X01",
+        "preconditions": {
+          "path_conditions": [
+            {
+              "condition_id": "DRIVER_EXIT_REACHED",
+              "condition_kind": "FUNCTION_EXIT_REACHED",
+              "polarity": true,
+              "referenced_event_id": "DRIVER_FUNCTION_EXIT"
+            }
+          ],
+          "relation_state_requirements": [],
+          "resource_state_requirements": [
+            {
+              "allowed_states": [
+                "LIVE"
+              ],
+              "resource_binding_id": "handle"
+            }
+          ],
+          "return_conditions": []
+        },
+        "relation_bindings": [],
+        "required_relation_exit_states": [],
+        "required_resource_exit_states": [
+          {
+            "allowed_states": [
+              "RELEASED"
+            ],
+            "resource_binding_id": "handle"
+          }
+        ],
+        "resource_bindings": [
+          {
+            "binding_id": "handle",
+            "distinct_identity_from": [],
+            "resource_type_id": "CURL_EASY_HANDLE",
+            "role": "SUBJECT",
+            "same_identity_as": []
+          }
+        ],
+        "semantic_container": "driver.function.exit",
+        "source_evidence": [
+          "E001",
+          "E002",
+          "E003"
+        ],
+        "verdict_if_violated": "VIOLATION-MUST"
+      },
+      "semantic_policy": {
+        "reasoning_model": {
+          "infeasible_path_handling": "EXCLUDE",
+          "join_operator": "UNION_OF_FEASIBLE_STATES",
+          "membership_sensitivity": "RELATION_MEMBERSHIP_SENSITIVE",
+          "ownership_sensitivity": "RESOURCE_OWNERSHIP_SENSITIVE",
+          "path_sensitivity": "PATH_SENSITIVE",
+          "return_sensitivity": "RETURN_PREDICATE_SENSITIVE",
+          "state_domain": "SET_OF_FEASIBLE_STATES",
+          "unknown_handling": "FIRST_CLASS_PRESERVE"
+        },
+        "verdict_aggregation": {
+          "unknown_must_not_collapse_to_valid": true,
+          "unknown_when": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION",
+          "valid_when": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT",
+          "violation_may_when": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE",
+          "violation_must_when": "ALL_FEASIBLE_PATHS_VIOLATE"
+        },
+        "verdict_vocabulary": [
+          "VALID",
+          "VIOLATION-MUST",
+          "VIOLATION-MAY",
+          "UNKNOWN"
+        ]
+      },
+      "semantic_accounting": {
+        "forward_accounting": [
+          {
+            "schema_carriers": [
+              "/resource_model/resource_types/0"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RESOURCE:CURL_EASY_HANDLE",
+            "source_unit_kind": "RESOURCE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_policy"
+            ],
+            "source_container": "semantic_policy",
+            "source_unit_id": "POLICY:CORE",
+            "source_unit_kind": "POLICY"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/0"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R01",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/1"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R02-SOURCE-LIVE",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/2"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R02-NONNULL-ACQUIRE",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/3"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R02-NULL-NO-ACQUIRE",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/4"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R03-SETOPT",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/5"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R03-PERFORM",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/6"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R03-RESET",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/7"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R04-LIVE-RELEASE",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/8"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R04-NULL-NOOP",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/9"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R04-RELEASED-DOUBLE-RELEASE",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/10"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R04-UNTRACKED-NONNULL-UNKNOWN",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/semantic_rules/11"
+            ],
+            "source_container": "curl.easy_handle.lifecycle",
+            "source_unit_id": "RULE:CURL-EASY-R05",
+            "source_unit_kind": "RULE"
+          },
+          {
+            "schema_carriers": [
+              "/exit_obligations/0"
+            ],
+            "source_container": "driver.function.exit",
+            "source_unit_id": "EXIT:CURL-EASY-X01",
+            "source_unit_kind": "EXIT_OBLIGATION"
+          }
+        ],
+        "forward_complete": true,
+        "inventory": {
+          "exit_obligation_count": 1,
+          "losslessness_requirement_count": 16,
+          "representation_policy_field_count": 16,
+          "rule_count": 12,
+          "semantic_container_count": 3
+        },
+        "reverse_accounting": [
+          {
+            "schema_carrier": "/resource_model/resource_types/0",
+            "source_unit_ids": [
+              "RESOURCE:CURL_EASY_HANDLE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_policy",
+            "source_unit_ids": [
+              "POLICY:CORE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/0",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R01"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/1",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R02-SOURCE-LIVE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/2",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R02-NONNULL-ACQUIRE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/3",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R02-NULL-NO-ACQUIRE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/4",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R03-SETOPT"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/5",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R03-PERFORM"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/6",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R03-RESET"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/7",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R04-LIVE-RELEASE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/8",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R04-NULL-NOOP"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/9",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R04-RELEASED-DOUBLE-RELEASE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/10",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R04-UNTRACKED-NONNULL-UNKNOWN"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/11",
+            "source_unit_ids": [
+              "RULE:CURL-EASY-R05"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/0",
+            "source_unit_ids": [
+              "EXIT:CURL-EASY-X01"
+            ]
+          }
+        ],
+        "reverse_complete": true
+      }
+    },
+    "cares_file_sha256": "60f35919559d434065eaefc6fa28dd218eb3ead934c2efa0e89647809ccd25d9",
+    "cares_examples": {
+      "resource_type": {
+        "resource_type_id": "CARES_CHANNEL",
+        "resource_kind": "CARES_CHANNEL_HANDLE",
+        "identity_model": "SYMBOLIC_HANDLE",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "An ares_channel acquired by successful ares_init or ares_init_options and released by ares_destroy."
+      },
+      "event": {
+        "event_id": "CARES_INIT",
+        "event_kind": "API_CALL",
+        "symbol_or_condition": "ares_init",
+        "affected_resource_type_ids": [
+          "CARES_CHANNEL"
+        ],
+        "affected_relation_type_ids": [],
+        "return_classes": [
+          {
+            "return_class_id": "INIT_SUCCESS",
+            "operator": "EQ",
+            "operands": [
+              "ARES_SUCCESS"
+            ]
+          },
+          {
+            "return_class_id": "INIT_ERROR",
+            "operator": "NE",
+            "operands": [
+              "ARES_SUCCESS"
+            ]
+          }
+        ]
+      },
+      "semantic_rules": {
+        "RETURN_DEPENDENT": {
+          "rule_id": "CARES-R01-INIT-SUCCESS",
+          "semantic_container": "cares.channel.lifecycle",
+          "rule_kind": "RETURN_DEPENDENT",
+          "trigger_event_ids": [
+            "CARES_INIT"
+          ],
+          "resource_bindings": [
+            {
+              "binding_id": "channel",
+              "resource_type_id": "CARES_CHANNEL",
+              "role": "SUBJECT",
+              "same_identity_as": [],
+              "distinct_identity_from": []
+            }
+          ],
+          "relation_bindings": [],
+          "preconditions": {
+            "resource_state_requirements": [],
+            "relation_state_requirements": [],
+            "return_conditions": [
+              {
+                "event_id": "CARES_INIT",
+                "allowed_return_class_ids": [
+                  "INIT_SUCCESS"
+                ]
+              }
+            ],
+            "path_conditions": []
+          },
+          "effects": {
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "channel",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ],
+            "ownership_updates": [
+              {
+                "resource_binding_id": "channel",
+                "effect": "ACQUIRE",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": []
+          },
+          "verdict_if_violated": "VIOLATION-MUST",
+          "source_evidence": [
+            "E001",
+            "E006"
+          ],
+          "cleanup_responsibility": "A successfully initialized ares_channel requires ares_destroy."
+        },
+        "STATE_PRECONDITION": {
+          "rule_id": "CARES-R03-CANCEL",
+          "semantic_container": "cares.channel.lifecycle",
+          "rule_kind": "STATE_PRECONDITION",
+          "trigger_event_ids": [
+            "CARES_CANCEL"
+          ],
+          "resource_bindings": [
+            {
+              "binding_id": "channel",
+              "resource_type_id": "CARES_CHANNEL",
+              "role": "SUBJECT",
+              "same_identity_as": [],
+              "distinct_identity_from": []
+            }
+          ],
+          "relation_bindings": [],
+          "preconditions": {
+            "resource_state_requirements": [
+              {
+                "resource_binding_id": "channel",
+                "allowed_states": [
+                  "LIVE"
+                ]
+              }
+            ],
+            "relation_state_requirements": [],
+            "return_conditions": [],
+            "path_conditions": [
+              {
+                "condition_id": "CANCEL_CHANNEL_NON_NULL",
+                "condition_kind": "BRANCH_TAKEN",
+                "referenced_event_id": "CARES_CANCEL_CHANNEL_NULL",
+                "polarity": false
+              }
+            ]
+          },
+          "effects": {
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "channel",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ],
+            "ownership_updates": [
+              {
+                "resource_binding_id": "channel",
+                "effect": "RETAIN",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": []
+          },
+          "verdict_if_violated": "VIOLATION-MUST",
+          "source_evidence": [
+            "E001",
+            "E002"
+          ],
+          "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+        },
+        "CLEANUP": {
+          "rule_id": "CARES-R12-DESTROY",
+          "semantic_container": "cares.channel.lifecycle",
+          "rule_kind": "CLEANUP",
+          "trigger_event_ids": [
+            "CARES_DESTROY"
+          ],
+          "resource_bindings": [
+            {
+              "binding_id": "channel",
+              "resource_type_id": "CARES_CHANNEL",
+              "role": "SUBJECT",
+              "same_identity_as": [],
+              "distinct_identity_from": []
+            }
+          ],
+          "relation_bindings": [],
+          "preconditions": {
+            "resource_state_requirements": [
+              {
+                "resource_binding_id": "channel",
+                "allowed_states": [
+                  "LIVE"
+                ]
+              }
+            ],
+            "relation_state_requirements": [],
+            "return_conditions": [],
+            "path_conditions": []
+          },
+          "effects": {
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "channel",
+                "to_states": [
+                  "RELEASED"
+                ]
+              }
+            ],
+            "ownership_updates": [
+              {
+                "resource_binding_id": "channel",
+                "effect": "RELEASE",
+                "transfer_target_resource_binding_id": null
+              }
+            ],
+            "relation_updates": []
+          },
+          "verdict_if_violated": "VIOLATION-MUST",
+          "source_evidence": [
+            "E001",
+            "E003"
+          ],
+          "cleanup_responsibility": "ares_destroy terminates the modeled ares_channel lifetime."
+        },
+        "CROSS_RESOURCE": {
+          "rule_id": "CARES-CORR-R01-LIBRARY-INIT-FIRST",
+          "semantic_container": "cares.library_runtime.lifecycle",
+          "rule_kind": "CROSS_RESOURCE",
+          "trigger_event_ids": [
+            "CARES_LIBRARY_INIT"
+          ],
+          "resource_bindings": [
+            {
+              "binding_id": "runtime",
+              "resource_type_id": "CARES_LIBRARY_RUNTIME",
+              "role": "SUBJECT",
+              "same_identity_as": [],
+              "distinct_identity_from": []
+            },
+            {
+              "binding_id": "token",
+              "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+              "role": "MEMBER",
+              "same_identity_as": [],
+              "distinct_identity_from": []
+            }
+          ],
+          "relation_bindings": [],
+          "preconditions": {
+            "resource_state_requirements": [
+              {
+                "resource_binding_id": "runtime",
+                "allowed_states": [
+                  "UNINITIALIZED"
+                ]
+              },
+              {
+                "resource_binding_id": "token",
+                "allowed_states": [
+                  "UNACQUIRED"
+                ]
+              }
+            ],
+            "relation_state_requirements": [],
+            "return_conditions": [
+              {
+                "event_id": "CARES_LIBRARY_INIT",
+                "allowed_return_class_ids": [
+                  "LIBRARY_INIT_SUCCESS"
+                ]
+              }
+            ],
+            "path_conditions": []
+          },
+          "effects": {
+            "resource_state_updates": [
+              {
+                "resource_binding_id": "runtime",
+                "to_states": [
+                  "INITIALIZED"
+                ]
+              },
+              {
+                "resource_binding_id": "token",
+                "to_states": [
+                  "LIVE"
+                ]
+              }
+            ],
+            "relation_updates": [],
+            "ownership_updates": [
+              {
+                "resource_binding_id": "runtime",
+                "effect": "NONE",
+                "transfer_target_resource_binding_id": null
+              },
+              {
+                "resource_binding_id": "token",
+                "effect": "ACQUIRE",
+                "transfer_target_resource_binding_id": null
+              }
+            ]
+          },
+          "verdict_if_violated": "VIOLATION-MUST",
+          "source_evidence": [
+            "E010",
+            "E001"
+          ],
+          "cleanup_responsibility": "Each successful ares_library_init contributes one live logical reference."
+        }
+      },
+      "exit_obligation": {
+        "exit_obligation_id": "CARES-X01",
+        "semantic_container": "driver.function.exit",
+        "resource_bindings": [
+          {
+            "binding_id": "channel",
+            "resource_type_id": "CARES_CHANNEL",
+            "role": "SUBJECT",
+            "same_identity_as": [],
+            "distinct_identity_from": []
+          }
+        ],
+        "relation_bindings": [],
+        "preconditions": {
+          "resource_state_requirements": [
+            {
+              "resource_binding_id": "channel",
+              "allowed_states": [
+                "LIVE"
+              ]
+            }
+          ],
+          "relation_state_requirements": [],
+          "return_conditions": [],
+          "path_conditions": [
+            {
+              "condition_id": "DRIVER_EXIT_REACHED",
+              "condition_kind": "FUNCTION_EXIT_REACHED",
+              "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+              "polarity": true
+            }
+          ]
+        },
+        "required_resource_exit_states": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "required_relation_exit_states": [],
+        "verdict_if_violated": "VIOLATION-MUST",
+        "source_evidence": [
+          "E001",
+          "E003",
+          "E006"
+        ]
+      },
+      "semantic_policy": {
+        "reasoning_model": {
+          "infeasible_path_handling": "EXCLUDE",
+          "join_operator": "UNION_OF_FEASIBLE_STATES",
+          "membership_sensitivity": "RELATION_MEMBERSHIP_SENSITIVE",
+          "ownership_sensitivity": "RESOURCE_OWNERSHIP_SENSITIVE",
+          "path_sensitivity": "PATH_SENSITIVE",
+          "return_sensitivity": "RETURN_PREDICATE_SENSITIVE",
+          "state_domain": "SET_OF_FEASIBLE_STATES",
+          "unknown_handling": "FIRST_CLASS_PRESERVE"
+        },
+        "verdict_aggregation": {
+          "unknown_must_not_collapse_to_valid": true,
+          "unknown_when": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION",
+          "valid_when": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT",
+          "violation_may_when": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE",
+          "violation_must_when": "ALL_FEASIBLE_PATHS_VIOLATE"
+        },
+        "verdict_vocabulary": [
+          "VALID",
+          "VIOLATION-MUST",
+          "VIOLATION-MAY",
+          "UNKNOWN"
+        ]
+      },
+      "semantic_accounting": {
+        "inventory": {
+          "rule_count": 35,
+          "exit_obligation_count": 5,
+          "semantic_container_count": 7,
+          "representation_policy_field_count": 16,
+          "losslessness_requirement_count": 16
+        },
+        "forward_complete": true,
+        "reverse_complete": true,
+        "forward_accounting": [
+          {
+            "source_unit_id": "RESOURCE:CARES_CHANNEL",
+            "source_unit_kind": "RESOURCE",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/resource_types/0"
+            ]
+          },
+          {
+            "source_unit_id": "RESOURCE:CARES_ASYNC_OPERATION",
+            "source_unit_kind": "RESOURCE",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/resource_types/1"
+            ]
+          },
+          {
+            "source_unit_id": "RESOURCE:CARES_LIBRARY_RUNTIME",
+            "source_unit_kind": "RESOURCE",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/resource_types/2"
+            ]
+          },
+          {
+            "source_unit_id": "RESOURCE:CARES_LIBRARY_INIT_TOKEN",
+            "source_unit_kind": "RESOURCE",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/resource_types/3"
+            ]
+          },
+          {
+            "source_unit_id": "RESOURCE:CARES_ADDRINFO_RESULT",
+            "source_unit_kind": "RESOURCE",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/resource_types/4"
+            ]
+          },
+          {
+            "source_unit_id": "RELATION:CARES_CHANNEL_OPERATION",
+            "source_unit_kind": "RELATION",
+            "source_container": "resource_model",
+            "schema_carriers": [
+              "/resource_model/relation_types/0"
+            ]
+          },
+          {
+            "source_unit_id": "POLICY:CORE",
+            "source_unit_kind": "POLICY",
+            "source_container": "semantic_policy",
+            "schema_carriers": [
+              "/semantic_policy"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R01-INIT-SUCCESS",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/0"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R01-INIT-FAILURE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/1"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R02-INIT-OPTIONS-SUCCESS",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/2"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R02-INIT-OPTIONS-FAILURE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/3"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R03-CANCEL",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/4"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R04-GETADDRINFO",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/5"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R05-GETHOSTBYNAME",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/6"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R06-QUERY",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/7"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R07-SEARCH",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/8"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R08-PROCESS",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/9"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R09-PROCESS-FD",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/10"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R10-FDS",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/11"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R11-TIMEOUT",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/12"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-R12-DESTROY",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/13"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R01-LIBRARY-INIT-FIRST",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.library_runtime.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/14"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R02-LIBRARY-INIT-ADDITIONAL",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.library_runtime.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/15"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R03-LIBRARY-CLEANUP-NONFINAL",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.library_runtime.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/16"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R04-LIBRARY-CLEANUP-FINAL",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.library_runtime.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/17"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R05-WINSOCK-INIT-OPTIONS-PREREQUISITE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.library_runtime.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/18"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R06-SET-SERVERS-CSV-LIVE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.channel.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/19"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R07-GETADDRINFO-SYNC-COMPLETE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/20"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R08-GETADDRINFO-PENDING",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/21"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R09-GETHOSTBYNAME-SYNC-COMPLETE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/22"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R10-GETHOSTBYNAME-PENDING",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/23"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R11-QUERY-SYNC-COMPLETE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/24"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R12-QUERY-PENDING",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/25"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R13-SEARCH-SYNC-COMPLETE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/26"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R14-SEARCH-PENDING",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/27"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R15-QUERY-DNSREC-SYNC-COMPLETE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/28"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R16-QUERY-DNSREC-PENDING",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/29"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R17-PROCESS-CALLBACK-COMPLETION",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/30"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R18-CANCEL-ENTRY-PENDING-OPERATION",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/31"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R19-DESTROY-PENDING-OPERATION",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.async_operation.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/32"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R20-GETADDRINFO-NONNULL-RESULT-ACQUIRE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.addrinfo_result.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/33"
+            ]
+          },
+          {
+            "source_unit_id": "RULE:CARES-CORR-R21-FREEADDRINFO-RELEASE",
+            "source_unit_kind": "RULE",
+            "source_container": "cares.addrinfo_result.lifecycle",
+            "schema_carriers": [
+              "/semantic_rules/34"
+            ]
+          },
+          {
+            "source_unit_id": "EXIT:CARES-X01",
+            "source_unit_kind": "EXIT_OBLIGATION",
+            "source_container": "driver.function.exit",
+            "schema_carriers": [
+              "/exit_obligations/0"
+            ]
+          },
+          {
+            "source_unit_id": "EXIT:CARES-X02-PENDING-OPERATION-TERMINATION",
+            "source_unit_kind": "EXIT_OBLIGATION",
+            "source_container": "driver.function.exit",
+            "schema_carriers": [
+              "/exit_obligations/1"
+            ]
+          },
+          {
+            "source_unit_id": "EXIT:CARES-X03-LIBRARY-RUNTIME-CLEANUP",
+            "source_unit_kind": "EXIT_OBLIGATION",
+            "source_container": "driver.function.exit",
+            "schema_carriers": [
+              "/exit_obligations/2"
+            ]
+          },
+          {
+            "source_unit_id": "EXIT:CARES-X04-LIBRARY-INIT-TOKEN-CLEANUP",
+            "source_unit_kind": "EXIT_OBLIGATION",
+            "source_container": "driver.function.exit",
+            "schema_carriers": [
+              "/exit_obligations/3"
+            ]
+          },
+          {
+            "source_unit_id": "EXIT:CARES-X05-ADDRINFO-RESULT-RELEASE",
+            "source_unit_kind": "EXIT_OBLIGATION",
+            "source_container": "driver.function.exit",
+            "schema_carriers": [
+              "/exit_obligations/4"
+            ]
+          }
+        ],
+        "reverse_accounting": [
+          {
+            "schema_carrier": "/resource_model/resource_types/0",
+            "source_unit_ids": [
+              "RESOURCE:CARES_CHANNEL"
+            ]
+          },
+          {
+            "schema_carrier": "/resource_model/resource_types/1",
+            "source_unit_ids": [
+              "RESOURCE:CARES_ASYNC_OPERATION"
+            ]
+          },
+          {
+            "schema_carrier": "/resource_model/resource_types/2",
+            "source_unit_ids": [
+              "RESOURCE:CARES_LIBRARY_RUNTIME"
+            ]
+          },
+          {
+            "schema_carrier": "/resource_model/resource_types/3",
+            "source_unit_ids": [
+              "RESOURCE:CARES_LIBRARY_INIT_TOKEN"
+            ]
+          },
+          {
+            "schema_carrier": "/resource_model/resource_types/4",
+            "source_unit_ids": [
+              "RESOURCE:CARES_ADDRINFO_RESULT"
+            ]
+          },
+          {
+            "schema_carrier": "/resource_model/relation_types/0",
+            "source_unit_ids": [
+              "RELATION:CARES_CHANNEL_OPERATION"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_policy",
+            "source_unit_ids": [
+              "POLICY:CORE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/0",
+            "source_unit_ids": [
+              "RULE:CARES-R01-INIT-SUCCESS"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/1",
+            "source_unit_ids": [
+              "RULE:CARES-R01-INIT-FAILURE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/2",
+            "source_unit_ids": [
+              "RULE:CARES-R02-INIT-OPTIONS-SUCCESS"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/3",
+            "source_unit_ids": [
+              "RULE:CARES-R02-INIT-OPTIONS-FAILURE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/4",
+            "source_unit_ids": [
+              "RULE:CARES-R03-CANCEL"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/5",
+            "source_unit_ids": [
+              "RULE:CARES-R04-GETADDRINFO"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/6",
+            "source_unit_ids": [
+              "RULE:CARES-R05-GETHOSTBYNAME"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/7",
+            "source_unit_ids": [
+              "RULE:CARES-R06-QUERY"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/8",
+            "source_unit_ids": [
+              "RULE:CARES-R07-SEARCH"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/9",
+            "source_unit_ids": [
+              "RULE:CARES-R08-PROCESS"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/10",
+            "source_unit_ids": [
+              "RULE:CARES-R09-PROCESS-FD"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/11",
+            "source_unit_ids": [
+              "RULE:CARES-R10-FDS"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/12",
+            "source_unit_ids": [
+              "RULE:CARES-R11-TIMEOUT"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/13",
+            "source_unit_ids": [
+              "RULE:CARES-R12-DESTROY"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/14",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R01-LIBRARY-INIT-FIRST"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/15",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R02-LIBRARY-INIT-ADDITIONAL"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/16",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R03-LIBRARY-CLEANUP-NONFINAL"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/17",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R04-LIBRARY-CLEANUP-FINAL"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/18",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R05-WINSOCK-INIT-OPTIONS-PREREQUISITE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/19",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R06-SET-SERVERS-CSV-LIVE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/20",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R07-GETADDRINFO-SYNC-COMPLETE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/21",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R08-GETADDRINFO-PENDING"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/22",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R09-GETHOSTBYNAME-SYNC-COMPLETE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/23",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R10-GETHOSTBYNAME-PENDING"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/24",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R11-QUERY-SYNC-COMPLETE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/25",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R12-QUERY-PENDING"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/26",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R13-SEARCH-SYNC-COMPLETE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/27",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R14-SEARCH-PENDING"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/28",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R15-QUERY-DNSREC-SYNC-COMPLETE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/29",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R16-QUERY-DNSREC-PENDING"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/30",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R17-PROCESS-CALLBACK-COMPLETION"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/31",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R18-CANCEL-ENTRY-PENDING-OPERATION"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/32",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R19-DESTROY-PENDING-OPERATION"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/33",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R20-GETADDRINFO-NONNULL-RESULT-ACQUIRE"
+            ]
+          },
+          {
+            "schema_carrier": "/semantic_rules/34",
+            "source_unit_ids": [
+              "RULE:CARES-CORR-R21-FREEADDRINFO-RELEASE"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/0",
+            "source_unit_ids": [
+              "EXIT:CARES-X01"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/1",
+            "source_unit_ids": [
+              "EXIT:CARES-X02-PENDING-OPERATION-TERMINATION"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/2",
+            "source_unit_ids": [
+              "EXIT:CARES-X03-LIBRARY-RUNTIME-CLEANUP"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/3",
+            "source_unit_ids": [
+              "EXIT:CARES-X04-LIBRARY-INIT-TOKEN-CLEANUP"
+            ]
+          },
+          {
+            "schema_carrier": "/exit_obligations/4",
+            "source_unit_ids": [
+              "EXIT:CARES-X05-ADDRINFO-RESULT-RELEASE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "mapping_questions_to_resolve_mechanically": [
+    "Map the single legacy resource into resource_model.resource_types without changing legacy state names or permitted exit states unless Schema V2 requires a mechanical spelling normalization.",
+    "Map every legacy event to a Schema V2 event, preserving event IDs and symbol_or_condition wherever Schema V2 permits.",
+    "Map every legacy transition and obligation into Schema V2 semantic_rules / exit_obligations with no new API symbol and no semantic scope expansion.",
+    "Preserve the exact frozen libvpx scenario surface and historical adopted/excluded scope.",
+    "Regenerate semantic_accounting mechanically after the rule/exit mapping.",
+    "Require independent human rereview before any canonical replacement."
+  ],
+  "execution_boundary": {
+    "legacy_canonical_modified": false,
+    "canonical_replacement": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "AUTHOR_EXACT_REPRESENTATION_ONLY_SCHEMA_V2_SUCCESSOR_REVIEW_PACKAGE"
+}

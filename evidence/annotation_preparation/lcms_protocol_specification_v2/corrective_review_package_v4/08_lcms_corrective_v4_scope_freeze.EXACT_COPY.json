@@ -1,0 +1,49 @@
+{
+  "stage": "lcms_corrective_v4_scope_freeze",
+  "created_at_utc": "2026-11-25T19:36:40.135299+00:00",
+  "predecessor": {
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective2",
+    "candidate_file_sha256": "4528ccb4f3599a0c2609a03b50ecb516b5b39c58dcae6182f4b2cefa6e8285fb",
+    "candidate_content_sha256": "a8ed69cfeb50698db265b8ca9b0d7d12551e7af659ec0b7c5b39dac9a8b634d7",
+    "review_zip_sha256": "e0f49cd5fe5d87dd7adf7b8eeae1192b8dc75d5f71ec0161f69c8b426b7226fa",
+    "ready_lock_sha256": "709e95b4dbedc26ab1fc068c89e23aa98d7e7960b1651b6fd91bafd107918d11",
+    "human_rereview_lock_sha256": "227d1acb75bc5a117fd5a97bfb8ea33f5c339f6351bbb429b18e3d51e2ad0eec",
+    "exact_structure_preflight_sha256": "a5764c5523eeffea02a1a7d3c8b63d26b4e0dcb09a45086e3d7a96e2f72e0a79",
+    "lc04_schema_probe_sha256": "805a087736c223569313e41830310acdd5f58083cdc5cc1de8cfd56f413c3ca0"
+  },
+  "human_decision": "REVISION_REQUIRED",
+  "rejected": false,
+  "open_checks": [
+    "LC04"
+  ],
+  "authorized_semantic_delta": [
+    "Add one branch event representing whether cmsCloseProfile hProfile is non-NULL.",
+    "Partition cmsCloseProfile cmsBool return into BOOLEAN_TRUE and BOOLEAN_FALSE classes.",
+    "Guard the existing live-profile release rule by the non-NULL branch, without conditioning release on cmsBool return.",
+    "Add one explicit NULL-profile FALSE/no-ownership-effect rule using the existing LCMS_PROFILE UNACQUIRED state and ownership NONE grammar."
+  ],
+  "coverage_policy": {
+    "v3_coverage_sha256": "41c0bb22e529acd7ea7fccb1e9e7cb92c0314b42d18454966dc4f177aebafc56",
+    "semantic_change_required": false,
+    "reason": "The frozen coverage matrix names cmsCloseProfile at symbol level but contains no LCMS_CLOSE_PROFILE event ID, LCMS-R04 rule ID, predecessor specification ID, candidate file hash, or candidate content hash; therefore the matrix remains byte-identical."
+  },
+  "locked_prior_pass_checks": [
+    "LC01",
+    "LC02",
+    "LC03",
+    "LC05",
+    "LC06",
+    "LC07",
+    "LC08",
+    "LC09",
+    "LC10",
+    "LC11",
+    "LC12",
+    "LC13",
+    "LC14",
+    "LC15"
+  ],
+  "canonical_materialization_authorized": false,
+  "analyzer_execution_authorized": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+}

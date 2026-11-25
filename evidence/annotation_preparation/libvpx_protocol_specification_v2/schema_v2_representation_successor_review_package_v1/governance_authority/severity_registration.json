@@ -1,0 +1,32 @@
+{
+  "analyzer_execution_authorized": false,
+  "artifact_id": "GATE5-LIBVPX-SUCCESSOR-V2-SEVERITY-REGISTRATION-V1",
+  "authority_bindings": {
+    "adoption_decision_sha256": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac",
+    "independent_review_validation_sha256": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21",
+    "materialization_manifest_sha256": "b25af918f83ab9835aebfd3ce356a1ed691698a37243f62a079df4b2e8ff9d74"
+  },
+  "created_at_utc": "2026-11-12T09:35:44+00:00",
+  "cross_category_ranking_claimed": false,
+  "defect_category_counts": {
+    "D1": 1,
+    "D3": 1,
+    "D4": 1,
+    "D5": 1
+  },
+  "heldout_access_authorized": false,
+  "metric_weighting_by_severity": false,
+  "next_required_step": "TRACKED_LIBVPX_ADOPTION_CHECKPOINT",
+  "obligation_count": 4,
+  "registered_policy": "UNSPECIFIED",
+  "repository_head": "bbadf72e3c44cd13273126541296d1f94b57597f",
+  "specification": {
+    "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "path": "config/protocol_specifications/libvpx.json",
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.candidate"
+  },
+  "specification_modified_by_registration": false,
+  "tracked_adoption_checkpoint_established": false,
+  "unspecified_severity_count": 4
+}

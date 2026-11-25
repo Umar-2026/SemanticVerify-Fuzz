@@ -1,0 +1,30 @@
+{
+  "stage": "lcms_corrective_successor_v4_separate_adoption_decision",
+  "decision": "ADOPT_FOR_CANONICAL_MATERIALIZATION",
+  "basis": {
+    "human_rereview_decision": "APPROVE",
+    "all_review_checks": "LC01-LC15_PASS",
+    "open_check_ids": [],
+    "returned_checksum_receipt_status": "INVALID_FOR_BYTE_IDENTITY_BUT_NON_BLOCKING",
+    "actual_returned_human_evidence_receipt": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/completed_human_rereview_v4/ACTUAL_RETURNED_HUMAN_EVIDENCE.SHA256SUMS"
+  },
+  "review_target": {
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective3",
+    "candidate_file_sha256": "fa9ffc6d2c939b7b959c692df122a5d18bf0c684db58b4927b9a94589f330006",
+    "candidate_content_sha256": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+    "review_zip_sha256": "f4b29cf87ae92df42066a34dfbb559de827cbfe25949101f9744ef8d6b7e5505",
+    "scope_freeze_sha256": "f11a694b0a30661f22923b93b2145e54c16ef0b2dfa714c1bd44eb4e47765492",
+    "ready_lock_sha256": "9efb00197de1fc464f04b8a5f46273828ea0d0fc0b3b269843eaabe4b12afa43"
+  },
+  "human_approval_lock_sha256": "65a1ce8ad3255df113bfa323603306fd3e74dfb487066d481537d2c249f7fc79",
+  "authorization": {
+    "canonical_materialization": true,
+    "byte_identical_candidate_only": true,
+    "post_review_candidate_mutation": false,
+    "analyzer_execution": false,
+    "generated_driver_read": false,
+    "gold_label_read": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "MATERIALIZE_APPROVED_V4_BYTE_IDENTICALLY_AND_FREEZE"
+}

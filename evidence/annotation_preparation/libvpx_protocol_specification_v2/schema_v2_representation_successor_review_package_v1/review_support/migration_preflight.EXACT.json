@@ -1,0 +1,1147 @@
+{
+  "stage": "libvpx_schema_v2_successor_migration_preflight",
+  "created_at_utc": "2026-11-25T20:30:37.207807+00:00",
+  "status": "PASS",
+  "classification": "READY_TO_AUTHOR_REPRESENTATION_ONLY_SCHEMA_V2_SUCCESSOR_FOR_INDEPENDENT_REREVIEW",
+  "legacy_canonical": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/libvpx.json",
+    "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "schema_version": "1.0.0",
+    "read_only": false,
+    "semantic_surface": {
+      "specification_id": "libvpx.decoder-context.lifecycle.v2.candidate",
+      "library": "libvpx",
+      "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+      "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+      "initial_state": "UNINITIALIZED",
+      "states": [
+        "UNINITIALIZED",
+        "INIT_FAILED",
+        "DECODER_LIVE",
+        "RELEASED"
+      ],
+      "permitted_exit_states": [
+        "UNINITIALIZED",
+        "INIT_FAILED",
+        "RELEASED"
+      ],
+      "events": [
+        {
+          "event_id": "E01_DECODER_INIT",
+          "event_kind": "API_CALL",
+          "symbol_or_condition": "vpx_codec_dec_init or vpx_codec_dec_init_ver"
+        },
+        {
+          "event_id": "E02_DECODE",
+          "event_kind": "API_CALL",
+          "symbol_or_condition": "vpx_codec_decode"
+        },
+        {
+          "event_id": "E03_DESTROY",
+          "event_kind": "API_CALL",
+          "symbol_or_condition": "vpx_codec_destroy"
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": "T01_INIT_SUCCESS",
+          "event_id": "E01_DECODER_INIT",
+          "from_states": [
+            "UNINITIALIZED"
+          ],
+          "to_states": [
+            "DECODER_LIVE"
+          ],
+          "ownership_effect": "ACQUIRE",
+          "return_predicate": "return == VPX_CODEC_OK"
+        },
+        {
+          "transition_id": "T02_INIT_FAILURE",
+          "event_id": "E01_DECODER_INIT",
+          "from_states": [
+            "UNINITIALIZED"
+          ],
+          "to_states": [
+            "INIT_FAILED"
+          ],
+          "ownership_effect": "NONE",
+          "return_predicate": "return != VPX_CODEC_OK"
+        },
+        {
+          "transition_id": "T03_DECODE_SUCCESS",
+          "event_id": "E02_DECODE",
+          "from_states": [
+            "DECODER_LIVE"
+          ],
+          "to_states": [
+            "DECODER_LIVE"
+          ],
+          "ownership_effect": "NONE",
+          "return_predicate": "return == VPX_CODEC_OK"
+        },
+        {
+          "transition_id": "T04_DECODE_NONOK",
+          "event_id": "E02_DECODE",
+          "from_states": [
+            "DECODER_LIVE"
+          ],
+          "to_states": [
+            "DECODER_LIVE"
+          ],
+          "ownership_effect": "NONE",
+          "return_predicate": "return != VPX_CODEC_OK"
+        },
+        {
+          "transition_id": "T05_DESTROY",
+          "event_id": "E03_DESTROY",
+          "from_states": [
+            "DECODER_LIVE"
+          ],
+          "to_states": [
+            "RELEASED"
+          ],
+          "ownership_effect": "RELEASE",
+          "return_predicate": "return == VPX_CODEC_OK"
+        }
+      ],
+      "obligations": [
+        {
+          "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "creation_date": "2026-11-11",
+          "freeze_date": "2026-11-11",
+          "severity": "UNSPECIFIED",
+          "specification_author": "Spec-Author-1",
+          "rule_id": "LIBVPX-V2-R01",
+          "defect_category": "D1",
+          "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+          "triggering_event_or_function_exit": "API_CALL:vpx_codec_decode",
+          "required_pre_state_or_exit_condition": "vpx_codec_decode requires DECODER_LIVE, established by successful decoder initialization.",
+          "return_predicate": "prior decoder initialization return == VPX_CODEC_OK",
+          "cleanup_responsibility": "Successful initialization establishes a live caller-owned decoder context whose matching destroy remains required.",
+          "ownership_effect": "NONE",
+          "permitted_transitions": [
+            "T03_DECODE_SUCCESS",
+            "T04_DECODE_NONOK"
+          ],
+          "source_evidence": [
+            "EV-LIBVPX-H-DECODER-002",
+            "EV-LIBVPX-C-DECODER-003",
+            "EV-LIBVPX-EX-SIMPLE-005",
+            "EV-LIBVPX-TEST-DECODE-006"
+          ],
+          "content_sha256": "447e8b07a470ecd0184d4a30ec20ef4bdaa8bd10ae3dbfdb7bc18deeb33a6e0d"
+        },
+        {
+          "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "creation_date": "2026-11-11",
+          "freeze_date": "2026-11-11",
+          "severity": "UNSPECIFIED",
+          "specification_author": "Spec-Author-1",
+          "rule_id": "LIBVPX-V2-R02",
+          "defect_category": "D3",
+          "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+          "triggering_event_or_function_exit": "API_CALL:vpx_codec_decode after vpx_codec_destroy",
+          "required_pre_state_or_exit_condition": "RELEASED is not a live decoder state. Decode after a successful destroy is invalid for the released resource instance.",
+          "return_predicate": null,
+          "cleanup_responsibility": "Successful destroy terminates the current modeled decoder resource instance.",
+          "ownership_effect": "NONE",
+          "permitted_transitions": [],
+          "source_evidence": [
+            "EV-LIBVPX-H-CODEC-001",
+            "EV-LIBVPX-H-DECODER-002",
+            "EV-LIBVPX-C-DECODER-003",
+            "EV-LIBVPX-C-CODEC-004"
+          ],
+          "content_sha256": "f79206e94e071dbf10d89f7528ac56969697e93039fae25434cbbef9e3316c5e"
+        },
+        {
+          "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "creation_date": "2026-11-11",
+          "freeze_date": "2026-11-11",
+          "severity": "UNSPECIFIED",
+          "specification_author": "Spec-Author-1",
+          "rule_id": "LIBVPX-V2-R03",
+          "defect_category": "D4",
+          "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+          "triggering_event_or_function_exit": "API_CALL:vpx_codec_destroy",
+          "required_pre_state_or_exit_condition": "vpx_codec_destroy requires a currently live decoder context. A second destroy after RELEASED is not a valid second release.",
+          "return_predicate": "successful release return == VPX_CODEC_OK",
+          "cleanup_responsibility": "Exactly one successful matching destroy is required for each currently-live acquisition.",
+          "ownership_effect": "RELEASE",
+          "permitted_transitions": [
+            "T05_DESTROY"
+          ],
+          "source_evidence": [
+            "EV-LIBVPX-H-CODEC-001",
+            "EV-LIBVPX-C-CODEC-004"
+          ],
+          "content_sha256": "0f560c4fa9e7c0db9abb895bbb2c12f957e402bca5dbe73e52565dc022e2a314"
+        },
+        {
+          "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "creation_date": "2026-11-11",
+          "freeze_date": "2026-11-11",
+          "severity": "UNSPECIFIED",
+          "specification_author": "Spec-Author-1",
+          "rule_id": "LIBVPX-V2-R04",
+          "defect_category": "D5",
+          "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+          "triggering_event_or_function_exit": "FUNCTION_EXIT",
+          "required_pre_state_or_exit_condition": "Every successful decoder initialization that establishes DECODER_LIVE must reach RELEASED through vpx_codec_destroy on every relevant normal or error exit.",
+          "return_predicate": "decoder initialization return == VPX_CODEC_OK",
+          "cleanup_responsibility": "The caller must destroy each successfully initialized decoder context. Decode errors do not release the context.",
+          "ownership_effect": "RELEASE",
+          "permitted_transitions": [
+            "T05_DESTROY"
+          ],
+          "source_evidence": [
+            "EV-LIBVPX-H-CODEC-001",
+            "EV-LIBVPX-H-DECODER-002",
+            "EV-LIBVPX-C-DECODER-003",
+            "EV-LIBVPX-C-CODEC-004",
+            "EV-LIBVPX-EX-SIMPLE-005",
+            "EV-LIBVPX-TEST-DECODE-006"
+          ],
+          "content_sha256": "1dab0e2553d5d2f860234fec9bbd20049bcc763cefd09342dddb8dc411b9f884"
+        }
+      ],
+      "provenance": [
+        {
+          "evidence_id": "EV-LIBVPX-H-CODEC-001",
+          "source_type": "PUBLIC_HEADER",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_codec.h",
+          "content_sha256": "713a1a1a82968c084f5aab4e7026891001e67b98af420ca3896c7fbdcb0c1890",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Public codec-context declaration, error-status enumeration, and vpx_codec_destroy contract including successful destruction and not-initialized error semantics."
+        },
+        {
+          "evidence_id": "EV-LIBVPX-H-DECODER-002",
+          "source_type": "PUBLIC_HEADER",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_decoder.h",
+          "content_sha256": "f92cf0500090bb0f2752e5b35464d1b285dcbaf5acd79ee0cffa9f501552c37e",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Public decoder initialization, decode, and frame-iteration contracts. Successful initialization is VPX_CODEC_OK; frame observations are valid after decode and until the next decode call."
+        },
+        {
+          "evidence_id": "EV-LIBVPX-C-DECODER-003",
+          "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_decoder.c",
+          "content_sha256": "efedaa74f48c6d59e582bcb4ffbb49d3fc34970720febf5d4bb98614f3c8e916",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Pinned decoder implementation showing initialization validation, cleanup after codec-specific init failure, live-context checks for decode/get_frame, and preservation of decoder context across decode return statuses."
+        },
+        {
+          "evidence_id": "EV-LIBVPX-C-CODEC-004",
+          "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_codec.c",
+          "content_sha256": "aa4a30998250101bfdfcf9f4def2ac9cc908b69224a0fae802d54456fb4a732b",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Pinned destroy implementation showing that successful destruction clears iface, name, and priv, and subsequent non-live destroy attempts return VPX_CODEC_ERROR."
+        },
+        {
+          "evidence_id": "EV-LIBVPX-EX-SIMPLE-005",
+          "source_type": "PREDECLARED_UPSTREAM_EXAMPLE",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/examples/simple_decoder.c",
+          "content_sha256": "9fc9fb15a5455b57141bceb55564a87a9823fcc6a95de0a02f0913c507e5577d",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Pinned upstream proper-use decoder lifecycle: successful decoder initialization, decode, get_frame iteration, and final destroy."
+        },
+        {
+          "evidence_id": "EV-LIBVPX-TEST-DECODE-006",
+          "source_type": "PINNED_UPSTREAM_TEST",
+          "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/test/decode_api_test.cc",
+          "content_sha256": "0bb5ae18a029c2ffa2ba53d05b514be1efc112602bb49333d80b491dd7cc74f5",
+          "retrieval_date": "2026-11-11",
+          "quoted_or_paraphrased_rationale": "Pinned tests demonstrating invalid parameters, successful decoder initialization, decode error returns, null frame observations after decode failures, and successful destroy of still-live decoder contexts."
+        }
+      ],
+      "author": "Spec-Author-1",
+      "reviewer": "PENDING_INDEPENDENT_REVIEW",
+      "creation_date": "2026-11-11",
+      "freeze_date": "2026-11-11"
+    }
+  },
+  "historical_adoption_record": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/evidence/gates/gate5/libvpx_specification_adoption_v1/LIBVPX_SPECIFICATION_ADOPTION_RECORD.json",
+    "sha256": "15d41508b85060a00a1d21891369ccf6443b1f1220f9d4f1145a45289fcf1710",
+    "adopted_scope": [
+      "initialization",
+      "decode_D1",
+      "decode_D3",
+      "destroy_D4",
+      "function_exit_cleanup_D5"
+    ],
+    "excluded_scope": [
+      "D2_after_failed_initialization",
+      "get_frame_enforcement",
+      "heldout_effectiveness",
+      "broader_libvpx_lifecycle_claims"
+    ],
+    "independent_review_decision": "ACCEPT_BOUNDED_SUCCESSOR_V2_AS_SOURCE_AND_FROZEN_ANALYZER_SUPPORTED",
+    "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+    "parent_commit": "bbadf72e3c44cd13273126541296d1f94b57597f",
+    "severity_policy": "UNSPECIFIED",
+    "analyzer_executed": false,
+    "heldout_data_accessed": false,
+    "authority_bindings": {
+      "adoption_decision_sha256": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac",
+      "independent_review_validation_sha256": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21",
+      "materialization_manifest_sha256": "b25af918f83ab9835aebfd3ce356a1ed691698a37243f62a079df4b2e8ff9d74",
+      "severity_registration_sha256": "b3c5dc1ca71b2bd730be2e8650968e0ad6b55f6b035a42dc5e87332091ee3011"
+    }
+  },
+  "authority_artifacts": {
+    "adoption_decision": {
+      "status": "FOUND_AND_HASH_VERIFIED",
+      "path": "/openbayes/home/svf_gate5_libvpx_bounded_successor_v2_adoption_decision_v1/LIBVPX_BOUNDED_SUCCESSOR_V2_ADOPTION_DECISION.json",
+      "sha256": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac",
+      "all_matches": [
+        "/openbayes/home/svf_gate5_libvpx_bounded_successor_v2_adoption_decision_v1/LIBVPX_BOUNDED_SUCCESSOR_V2_ADOPTION_DECISION.json"
+      ],
+      "json": true,
+      "top_level_keys": [
+        "accepted_scope",
+        "analyzer_execution_authorized",
+        "artifact_id",
+        "authority_bindings",
+        "candidate_adopted_by_this_step",
+        "candidate_materialized_by_this_step",
+        "commit_performed_by_this_step",
+        "created_at_utc",
+        "decision",
+        "excluded_scope",
+        "files_staged_by_this_step",
+        "frozen_analyzer_modification_authorized",
+        "heldout_access_authorized",
+        "materialization_requirements",
+        "next_required_step",
+        "push_performed_by_this_step",
+        "repository_head_before_materialization",
+        "target_repository_path"
+      ],
+      "primitive_values": [
+        {
+          "path": "$/analyzer_execution_authorized",
+          "value": false
+        },
+        {
+          "path": "$/artifact_id",
+          "value": "GATE5-LIBVPX-BOUNDED-SUCCESSOR-V2-ADOPTION-DECISION-V1"
+        },
+        {
+          "path": "$/authority_bindings/adoption_readiness_sha256",
+          "value": "e6d1a5a62267afaeda5caa57033f9ca94ea3aa1fb12309853c643e2051995776"
+        },
+        {
+          "path": "$/authority_bindings/candidate_v2_content_sha256",
+          "value": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+        },
+        {
+          "path": "$/authority_bindings/candidate_v2_file_sha256",
+          "value": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9"
+        },
+        {
+          "path": "$/authority_bindings/frozen_analyzer_sha256",
+          "value": "2233d7b8accbce80b96c177c7da68e0f9f1af7e81e45b0c068ea403e5d8dd102"
+        },
+        {
+          "path": "$/authority_bindings/independent_review_validation_sha256",
+          "value": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21"
+        },
+        {
+          "path": "$/candidate_adopted_by_this_step",
+          "value": false
+        },
+        {
+          "path": "$/candidate_materialized_by_this_step",
+          "value": false
+        },
+        {
+          "path": "$/commit_performed_by_this_step",
+          "value": false
+        },
+        {
+          "path": "$/created_at_utc",
+          "value": "2026-11-12T09:10:07+00:00"
+        },
+        {
+          "path": "$/decision",
+          "value": "APPROVED_FOR_REPOSITORY_MATERIALIZATION_ONLY"
+        },
+        {
+          "path": "$/files_staged_by_this_step",
+          "value": false
+        },
+        {
+          "path": "$/frozen_analyzer_modification_authorized",
+          "value": false
+        },
+        {
+          "path": "$/heldout_access_authorized",
+          "value": false
+        },
+        {
+          "path": "$/materialization_requirements/byte_identical_candidate_copy",
+          "value": true
+        },
+        {
+          "path": "$/materialization_requirements/canonical_content_hash_validation_required",
+          "value": true
+        },
+        {
+          "path": "$/materialization_requirements/schema_validation_required",
+          "value": true
+        },
+        {
+          "path": "$/materialization_requirements/separate_severity_registration_required",
+          "value": true
+        },
+        {
+          "path": "$/materialization_requirements/separate_tracked_checkpoint_required",
+          "value": true
+        },
+        {
+          "path": "$/next_required_step",
+          "value": "BYTE_IDENTICAL_REPOSITORY_MATERIALIZATION"
+        },
+        {
+          "path": "$/push_performed_by_this_step",
+          "value": false
+        },
+        {
+          "path": "$/repository_head_before_materialization",
+          "value": "bbadf72e3c44cd13273126541296d1f94b57597f"
+        },
+        {
+          "path": "$/target_repository_path",
+          "value": "config/protocol_specifications/libvpx.json"
+        }
+      ]
+    },
+    "independent_review_validation": {
+      "status": "FOUND_AND_HASH_VERIFIED",
+      "path": "/openbayes/home/svf_gate5_libvpx_bounded_successor_v2_review_validation_v1/LIBVPX_BOUNDED_SUCCESSOR_V2_REVIEW_VALIDATION.json",
+      "sha256": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21",
+      "all_matches": [
+        "/openbayes/home/svf_gate5_libvpx_bounded_successor_v2_review_validation_v1/LIBVPX_BOUNDED_SUCCESSOR_V2_REVIEW_VALIDATION.json"
+      ],
+      "json": true,
+      "top_level_keys": [
+        "artifact_id",
+        "authority_bindings",
+        "candidate_rejected",
+        "created_at_utc",
+        "explicitly_excluded_scope",
+        "repository_head",
+        "required_corrections",
+        "returned_file_sha256",
+        "review_acceptance_scope",
+        "review_decision",
+        "review_itself_authorizes_adoption",
+        "review_itself_authorizes_analyzer_execution",
+        "reviewer",
+        "typographical_anomalies_preserved",
+        "typographical_anomalies_substantive",
+        "validation_status"
+      ],
+      "primitive_values": [
+        {
+          "path": "$/artifact_id",
+          "value": "GATE5-LIBVPX-BOUNDED-SUCCESSOR-V2-INDEPENDENT-REVIEW-VALIDATION-V1"
+        },
+        {
+          "path": "$/authority_bindings/candidate_v2_content_sha256",
+          "value": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+        },
+        {
+          "path": "$/authority_bindings/candidate_v2_file_sha256",
+          "value": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9"
+        },
+        {
+          "path": "$/authority_bindings/frozen_analyzer_sha256",
+          "value": "2233d7b8accbce80b96c177c7da68e0f9f1af7e81e45b0c068ea403e5d8dd102"
+        },
+        {
+          "path": "$/authority_bindings/returned_originals_archive_sha256",
+          "value": "8424b3930975846176cb7aa1db37c0c5f1d2e15959bfc7aa44ec48570f0cabab"
+        },
+        {
+          "path": "$/authority_bindings/review_archive_sha256",
+          "value": "6fb2b9e9ec74a7215576c87a7f06ef8b9cf351f24cba4478eb640ab68c95f41a"
+        },
+        {
+          "path": "$/candidate_rejected",
+          "value": false
+        },
+        {
+          "path": "$/created_at_utc",
+          "value": "2026-11-12T09:04:30+00:00"
+        },
+        {
+          "path": "$/repository_head",
+          "value": "bbadf72e3c44cd13273126541296d1f94b57597f"
+        },
+        {
+          "path": "$/returned_file_sha256/libvpx Bounded Successor V2 — Independent Review Form.md",
+          "value": "24654683f9b9856b8e5cc498516ed2ab5adfbc19913123a5fd4adc11638be476"
+        },
+        {
+          "path": "$/returned_file_sha256/libvpx Bounded Successor V2 — Independent Review Report.md",
+          "value": "25f0c20141e11f920e94dc15a2470399ff78df28efa0c588dfe82da677416092"
+        },
+        {
+          "path": "$/returned_file_sha256/libvpx Bounded Successor V2 — Receipt and Independence Confirmation.md",
+          "value": "8884dadee40166507c65f8b0236fbeba2b8558f499485128a86925a5a7e57214"
+        },
+        {
+          "path": "$/review_decision",
+          "value": "ACCEPT_BOUNDED_SUCCESSOR_V2_AS_SOURCE_AND_FROZEN_ANALYZER_SUPPORTED"
+        },
+        {
+          "path": "$/review_itself_authorizes_adoption",
+          "value": false
+        },
+        {
+          "path": "$/review_itself_authorizes_analyzer_execution",
+          "value": false
+        },
+        {
+          "path": "$/reviewer/independence_attestation_complete",
+          "value": true
+        },
+        {
+          "path": "$/reviewer/name",
+          "value": "Muhammad Zaheer Khan"
+        },
+        {
+          "path": "$/reviewer/review_date",
+          "value": "2026-11-12"
+        },
+        {
+          "path": "$/reviewer/typed_signature_present",
+          "value": true
+        },
+        {
+          "path": "$/typographical_anomalies_substantive",
+          "value": false
+        },
+        {
+          "path": "$/validation_status",
+          "value": "PASS"
+        }
+      ]
+    },
+    "materialization_manifest": {
+      "status": "FOUND_AND_HASH_VERIFIED",
+      "path": "/openbayes/home/svf_gate5_libvpx_successor_v2_repository_materialization_v2/LIBVPX_SUCCESSOR_V2_REPOSITORY_MATERIALIZATION_MANIFEST.json",
+      "sha256": "b25af918f83ab9835aebfd3ce356a1ed691698a37243f62a079df4b2e8ff9d74",
+      "all_matches": [
+        "/openbayes/home/svf_gate5_libvpx_successor_v2_repository_materialization_v2/LIBVPX_SUCCESSOR_V2_REPOSITORY_MATERIALIZATION_MANIFEST.json"
+      ],
+      "json": true,
+      "top_level_keys": [
+        "adoption_decision_sha256",
+        "analyzer_execution_authorized",
+        "artifact_id",
+        "byte_identical_copy",
+        "candidate_v2_content_sha256",
+        "canonical_content_identity",
+        "commit_performed",
+        "created_at_utc",
+        "files_staged",
+        "heldout_access_authorized",
+        "next_required_step",
+        "push_performed",
+        "repository_head_before_materialization",
+        "schema_validation",
+        "severity_registration_status",
+        "target_file_sha256",
+        "target_mode",
+        "target_repository_path",
+        "target_tracked"
+      ],
+      "primitive_values": [
+        {
+          "path": "$/adoption_decision_sha256",
+          "value": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac"
+        },
+        {
+          "path": "$/analyzer_execution_authorized",
+          "value": false
+        },
+        {
+          "path": "$/artifact_id",
+          "value": "GATE5-LIBVPX-SUCCESSOR-V2-REPOSITORY-MATERIALIZATION-V2"
+        },
+        {
+          "path": "$/byte_identical_copy",
+          "value": true
+        },
+        {
+          "path": "$/candidate_v2_content_sha256",
+          "value": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+        },
+        {
+          "path": "$/canonical_content_identity",
+          "value": "PASS_BY_INDEPENDENT_REVIEW_AND_EXACT_AUTHORITY_BINDING"
+        },
+        {
+          "path": "$/commit_performed",
+          "value": false
+        },
+        {
+          "path": "$/created_at_utc",
+          "value": "2026-11-12T09:30:25+00:00"
+        },
+        {
+          "path": "$/files_staged",
+          "value": false
+        },
+        {
+          "path": "$/heldout_access_authorized",
+          "value": false
+        },
+        {
+          "path": "$/next_required_step",
+          "value": "SEPARATE_LIBVPX_SEVERITY_REGISTRATION"
+        },
+        {
+          "path": "$/push_performed",
+          "value": false
+        },
+        {
+          "path": "$/repository_head_before_materialization",
+          "value": "bbadf72e3c44cd13273126541296d1f94b57597f"
+        },
+        {
+          "path": "$/schema_validation",
+          "value": "PASS_LEGACY_PROTOCOL_SPECIFICATION_STRUCTURE_AND_CROSS_REFERENCES"
+        },
+        {
+          "path": "$/severity_registration_status",
+          "value": "PENDING_SEPARATE_REGISTRATION"
+        },
+        {
+          "path": "$/target_file_sha256",
+          "value": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9"
+        },
+        {
+          "path": "$/target_mode",
+          "value": "0444"
+        },
+        {
+          "path": "$/target_repository_path",
+          "value": "config/protocol_specifications/libvpx.json"
+        },
+        {
+          "path": "$/target_tracked",
+          "value": false
+        }
+      ]
+    },
+    "severity_registration": {
+      "status": "FOUND_AND_HASH_VERIFIED",
+      "path": "/openbayes/home/svf_gate5_libvpx_successor_v2_severity_registration_v1/LIBVPX_SUCCESSOR_V2_SEVERITY_REGISTRATION.json",
+      "sha256": "b3c5dc1ca71b2bd730be2e8650968e0ad6b55f6b035a42dc5e87332091ee3011",
+      "all_matches": [
+        "/openbayes/home/svf_gate5_libvpx_successor_v2_severity_registration_v1/LIBVPX_SUCCESSOR_V2_SEVERITY_REGISTRATION.json"
+      ],
+      "json": true,
+      "top_level_keys": [
+        "analyzer_execution_authorized",
+        "artifact_id",
+        "authority_bindings",
+        "created_at_utc",
+        "cross_category_ranking_claimed",
+        "defect_category_counts",
+        "heldout_access_authorized",
+        "metric_weighting_by_severity",
+        "next_required_step",
+        "obligation_count",
+        "registered_policy",
+        "repository_head",
+        "specification",
+        "specification_modified_by_registration",
+        "tracked_adoption_checkpoint_established",
+        "unspecified_severity_count"
+      ],
+      "primitive_values": [
+        {
+          "path": "$/analyzer_execution_authorized",
+          "value": false
+        },
+        {
+          "path": "$/artifact_id",
+          "value": "GATE5-LIBVPX-SUCCESSOR-V2-SEVERITY-REGISTRATION-V1"
+        },
+        {
+          "path": "$/authority_bindings/adoption_decision_sha256",
+          "value": "fdad6cb7ecebc976ff6ea5d1f030524d112809556bf0577568cf367e76470fac"
+        },
+        {
+          "path": "$/authority_bindings/independent_review_validation_sha256",
+          "value": "8c0d379260d9c89e3372611863a37c386eca5cb8046d3f66e916ad4dbc53fa21"
+        },
+        {
+          "path": "$/authority_bindings/materialization_manifest_sha256",
+          "value": "b25af918f83ab9835aebfd3ce356a1ed691698a37243f62a079df4b2e8ff9d74"
+        },
+        {
+          "path": "$/created_at_utc",
+          "value": "2026-11-12T09:35:44+00:00"
+        },
+        {
+          "path": "$/cross_category_ranking_claimed",
+          "value": false
+        },
+        {
+          "path": "$/defect_category_counts/D1",
+          "value": 1
+        },
+        {
+          "path": "$/defect_category_counts/D3",
+          "value": 1
+        },
+        {
+          "path": "$/defect_category_counts/D4",
+          "value": 1
+        },
+        {
+          "path": "$/defect_category_counts/D5",
+          "value": 1
+        },
+        {
+          "path": "$/heldout_access_authorized",
+          "value": false
+        },
+        {
+          "path": "$/metric_weighting_by_severity",
+          "value": false
+        },
+        {
+          "path": "$/next_required_step",
+          "value": "TRACKED_LIBVPX_ADOPTION_CHECKPOINT"
+        },
+        {
+          "path": "$/obligation_count",
+          "value": 4
+        },
+        {
+          "path": "$/registered_policy",
+          "value": "UNSPECIFIED"
+        },
+        {
+          "path": "$/repository_head",
+          "value": "bbadf72e3c44cd13273126541296d1f94b57597f"
+        },
+        {
+          "path": "$/specification/content_sha256",
+          "value": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+        },
+        {
+          "path": "$/specification/file_sha256",
+          "value": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9"
+        },
+        {
+          "path": "$/specification/path",
+          "value": "config/protocol_specifications/libvpx.json"
+        },
+        {
+          "path": "$/specification/specification_id",
+          "value": "libvpx.decoder-context.lifecycle.v2.candidate"
+        },
+        {
+          "path": "$/specification_modified_by_registration",
+          "value": false
+        },
+        {
+          "path": "$/tracked_adoption_checkpoint_established",
+          "value": false
+        },
+        {
+          "path": "$/unspecified_severity_count",
+          "value": 4
+        }
+      ]
+    }
+  },
+  "authority_materialization_policy": {
+    "private_review_documents_committed": false,
+    "missing_private_authority_files_are_not_a_failure": true,
+    "identity_basis": "SHA-256 bindings recorded in the immutable historical adoption record"
+  },
+  "frozen_scenario_manifest": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/generation/scenario_bindings.80.v10.json",
+    "sha256": "a7ab361e6e2d41d9051e48bc7626f0be37c1df9ec35f788a9a019b010054a2db",
+    "libvpx_nodes": [
+      {
+        "path": "$/bindings/50",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "resource_family": "vpx_codec_ctx_t decoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Treat the fuzz input as encoded video data and attempt decoding with a libvpx decoder context."
+          },
+          "scenario_id": "S01",
+          "task_slug": "decode_one_buffer"
+        }
+      },
+      {
+        "path": "$/bindings/51",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "vpx_codec_ctx_t encoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "encoder config",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_enc_init",
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Initialize a libvpx encoder with fuzz-derived bounded configuration and attempt to encode image data."
+          },
+          "scenario_id": "S02",
+          "task_slug": "configured_encoder"
+        }
+      },
+      {
+        "path": "$/bindings/52",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode"
+            ],
+            "resource_family": "vpx_codec_ctx_t decoder",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Initialize a decoder configuration derived from fuzz input and process encoded data when a decoder is available."
+          },
+          "scenario_id": "S03",
+          "task_slug": "conditional_decoder_init"
+        }
+      },
+      {
+        "path": "$/bindings/53",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "multiple vpx_codec_decode calls",
+              "vpx_codec_get_frame"
+            ],
+            "resource_family": "reused decoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Split encoded input into multiple chunks and submit them through one libvpx decoder context."
+          },
+          "scenario_id": "S04",
+          "task_slug": "multi_chunk_decode"
+        }
+      },
+      {
+        "path": "$/bindings/54",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "two vpx_codec_encode operations",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "reused encoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Use one encoder context to encode two independently derived image frames."
+          },
+          "scenario_id": "S05",
+          "task_slug": "two_frame_encode"
+        }
+      },
+      {
+        "path": "$/bindings/55",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_img_free",
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode"
+            ],
+            "resource_family": "codec context plus vpx_image_t",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_img_alloc",
+              "vpx_codec_encode"
+            ],
+            "task": "Use a libvpx codec context together with a dynamically prepared vpx_image_t image."
+          },
+          "scenario_id": "S06",
+          "task_slug": "codec_with_image_object"
+        }
+      },
+      {
+        "path": "$/bindings/56",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy on initialized contexts"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode on each"
+            ],
+            "resource_family": "two independent decoder contexts",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "two vpx_codec_dec_init operations"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Create two independent decoder contexts and process separate parts of the fuzz input with them."
+          },
+          "scenario_id": "S07",
+          "task_slug": "two_decoder_contexts"
+        }
+      },
+      {
+        "path": "$/bindings/57",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_img_free",
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "resource_family": "vpx_image_t plus encoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_img_alloc",
+              "vpx_codec_enc_init",
+              "vpx_codec_encode",
+              "vpx_codec_get_cx_data"
+            ],
+            "task": "Prepare an image object and use it as input to a libvpx encoder while consuming generated codec packets."
+          },
+          "scenario_id": "S08",
+          "task_slug": "encoder_image_dependency"
+        }
+      },
+      {
+        "path": "$/bindings/58",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode and status handling"
+            ],
+            "resource_family": "decoder context",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode"
+            ],
+            "task": "Attempt a libvpx codec operation and produce several functional outcomes based on returned codec status."
+          },
+          "scenario_id": "S09",
+          "task_slug": "codec_error_multi_exit"
+        }
+      },
+      {
+        "path": "$/bindings/59",
+        "value": {
+          "binding_status": "DRAFT_REVIEW_REQUIRED",
+          "hidden_research_metadata": {
+            "cleanup_candidates": [
+              "vpx_codec_destroy"
+            ],
+            "notes": "",
+            "operation_candidates": [
+              "vpx_codec_decode",
+              "vpx_codec_get_frame iteration"
+            ],
+            "resource_family": "decoder context plus decoded-frame views",
+            "runtime_dependency": "memory-only",
+            "setup_candidates": [
+              "vpx_codec_dec_init"
+            ]
+          },
+          "library": "libvpx",
+          "model_visible": {
+            "required_feature_symbols": [
+              "vpx_codec_dec_init",
+              "vpx_codec_decode",
+              "vpx_codec_get_frame"
+            ],
+            "task": "Initialize a libvpx decoder, submit encoded input, and iterate over any decoded frames produced."
+          },
+          "scenario_id": "S10",
+          "task_slug": "decode_frame_pipeline"
+        }
+      }
+    ]
+  },
+  "frozen_system_prompt": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/generation/system_prompt.v1.txt",
+    "sha256": "d67e1f168fcbcb8fbe85ffc38cd1e646487be094de20afbff0a7d9b5cbe1bd61"
+  },
+  "source_build_lock": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/library_source_build_lock.json",
+    "sha256": "2be6bd713ce179bdc7f66e67ba1108f4bca5383372bbe653ac924cc290ab7f0e",
+    "libvpx_nodes": [
+      {
+        "path": "$/libraries/5/source",
+        "value": {
+          "remote": "https://github.com/webmproject/libvpx.git",
+          "tag": "v1.16.0",
+          "tag_type": "annotated",
+          "tag_object": "04def0a07f8bfa95785e30e6db95036cda17f9b2",
+          "peeled_commit": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+          "tree": "5e48c010122b13fe684e4419d45feee3157d7387",
+          "commit_archive_sha256": "703d3d4a2b2a70b82e3e4a44107f21e621435e61f5f25999b5d392273abac27c"
+        }
+      }
+    ]
+  },
+  "schema_v2": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/schemas/protocol_specification.v2.schema.json",
+    "sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956"
+  },
+  "content_hash_contract": {
+    "path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_content_hash_canonicalization.v2.json",
+    "sha256": "37f035bb617f5598a0e368ba3b60b4bf1e69e4e69ce2f1053d71c0fcc96619e9"
+  },
+  "successor_constraints": {
+    "semantic_scope_expansion": false,
+    "new_required_api_symbols": false,
+    "new_defect_classes": false,
+    "change_to_frozen_scenario_surface": false,
+    "legacy_canonical_mutation": false,
+    "representation_migration_only": true,
+    "independent_human_rereview_required": true,
+    "separate_adoption_decision_required_after_approval": true,
+    "canonical_replacement_before_approval": false
+  },
+  "execution_boundary": {
+    "canonical_modified": false,
+    "evidence_modified": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "AUTHOR_SCHEMA_V2_SUCCESSOR_REVIEW_PACKAGE_FROM_EXACT_PREFLIGHT_INPUTS"
+}

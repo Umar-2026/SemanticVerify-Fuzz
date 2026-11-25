@@ -1,0 +1,59 @@
+{
+  "stage": "lcms_corrective_successor_v4_independent_human_rereview",
+  "status": "HUMAN_REREVIEW_COMPLETE_APPROVED",
+  "reviewer": {
+    "name": "Danish Ali",
+    "affiliation": "Independent Human Reviewer",
+    "review_date": "2026-11-26",
+    "independence_declaration": "YES",
+    "conflict_disclosure": "No known conflict"
+  },
+  "review_target": {
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective3",
+    "candidate_file_sha256": "fa9ffc6d2c939b7b959c692df122a5d18bf0c684db58b4927b9a94589f330006",
+    "candidate_content_sha256": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+    "review_zip_sha256": "f4b29cf87ae92df42066a34dfbb559de827cbfe25949101f9744ef8d6b7e5505",
+    "scope_freeze_sha256": "f11a694b0a30661f22923b93b2145e54c16ef0b2dfa714c1bd44eb4e47765492",
+    "ready_lock_sha256": "9efb00197de1fc464f04b8a5f46273828ea0d0fc0b3b269843eaabe4b12afa43",
+    "package_manifest_sha256": "4a99ac3d1dedb6e537c17ce5ed1e9280a4b30817598afd1c51329c848e15807d",
+    "coverage_matrix_sha256": "41c0bb22e529acd7ea7fccb1e9e7cb92c0314b42d18454966dc4f177aebafc56"
+  },
+  "check_results": {
+    "LC01": "PASS",
+    "LC02": "PASS",
+    "LC03": "PASS",
+    "LC04": "PASS",
+    "LC05": "PASS",
+    "LC06": "PASS",
+    "LC07": "PASS",
+    "LC08": "PASS",
+    "LC09": "PASS",
+    "LC10": "PASS",
+    "LC11": "PASS",
+    "LC12": "PASS",
+    "LC13": "PASS",
+    "LC14": "PASS",
+    "LC15": "PASS"
+  },
+  "overall_decision": "APPROVE",
+  "open_check_ids": [],
+  "returned_human_evidence": {
+    "form_raw_sha256": "61d78d10bf4d3c0d182ae3f12a14fbab88d8a0f3b5772cadd1128601f2d05b83",
+    "report_raw_sha256": "8b7e740b588eb9c184c6e46123401b38381308eecf20d56bb4eb32ff9b32d6cf"
+  },
+  "returned_checksum_receipt": {
+    "raw_sha256": "93f7aa6627968f65a0d93b4685defe89334e25664579a3f2e6c7b84a263edf2b",
+    "status": "INVALID_FOR_BYTE_IDENTITY",
+    "claimed_form_sha256": "a403d295c303314ce32db1598c668391a7fb233726692ce5cadcd39aeb9cfeda",
+    "actual_form_sha256": "61d78d10bf4d3c0d182ae3f12a14fbab88d8a0f3b5772cadd1128601f2d05b83",
+    "claimed_report_sha256": "5472997aef5cde01c548f7468ee0cb6a3c21c47507059fc6654698431b3002ff",
+    "actual_report_sha256": "8b7e740b588eb9c184c6e46123401b38381308eecf20d56bb4eb32ff9b32d6cf",
+    "approval_invalidated": false,
+    "rationale": "The returned form/report are independently hashed, semantically verified, and exactly bound to the approved V4 candidate. The defective checksum receipt is preserved but not used for identity."
+  },
+  "canonical_materialization_authorized_by_human_review": false,
+  "analyzer_execution_authorized": false,
+  "candidate_post_review_mutation": "FORBIDDEN",
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "SEPARATE_ADOPTION_DECISION"
+}

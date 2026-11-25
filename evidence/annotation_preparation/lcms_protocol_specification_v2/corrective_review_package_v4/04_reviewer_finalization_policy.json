@@ -1,0 +1,9 @@
+{
+  "policy_id": "lcms.v4.external-human-review.finalization.v1",
+  "candidate_specification_id": "lcms.profile-transform-lifecycle.v2.corrective3",
+  "candidate_file_sha256": "fa9ffc6d2c939b7b959c692df122a5d18bf0c684db58b4927b9a94589f330006",
+  "candidate_content_sha256": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+  "reviewed_candidate_mutation_after_return": "FORBIDDEN",
+  "human_approval_does_not_itself_make_candidate_canonical": true,
+  "separate_adoption_decision_required": true
+}

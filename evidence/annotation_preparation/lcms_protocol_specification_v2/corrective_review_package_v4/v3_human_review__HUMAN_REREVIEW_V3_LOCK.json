@@ -1,0 +1,58 @@
+{
+  "library": "lcms",
+  "stage": "corrective_successor_v3_independent_human_rereview",
+  "status": "HUMAN_REREVIEW_COMPLETE_REVISION_REQUIRED",
+  "reviewer": {
+    "name": "Danish Ali",
+    "affiliation": "independent human reviewer",
+    "review_date": "2026-11-25",
+    "independence_declaration": "YES"
+  },
+  "review_target": {
+    "specification_id": "lcms.profile-transform-lifecycle.v2.corrective2",
+    "candidate_file_sha256": "4528ccb4f3599a0c2609a03b50ecb516b5b39c58dcae6182f4b2cefa6e8285fb",
+    "candidate_content_sha256": "a8ed69cfeb50698db265b8ca9b0d7d12551e7af659ec0b7c5b39dac9a8b634d7",
+    "review_zip_sha256": "e0f49cd5fe5d87dd7adf7b8eeae1192b8dc75d5f71ec0161f69c8b426b7226fa",
+    "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+    "frozen_scenario_sha256": "a7ab361e6e2d41d9051e48bc7626f0be37c1df9ec35f788a9a019b010054a2db",
+    "frozen_system_prompt_sha256": "d67e1f168fcbcb8fbe85ffc38cd1e646487be094de20afbff0a7d9b5cbe1bd61",
+    "ready_lock_sha256": "709e95b4dbedc26ab1fc068c89e23aa98d7e7960b1651b6fd91bafd107918d11"
+  },
+  "returned_human_evidence": {
+    "form_sha256": "6e5ff3c8918b591ae8f3225abe87c10e3e10b850b0961a1781b7573897c75b3e",
+    "report_sha256": "cd859dcf1fbb9615e9a628a16d56e352bffacbedbc2490869e012a8c0ffaac61"
+  },
+  "check_results": {
+    "LC01": "PASS",
+    "LC02": "PASS",
+    "LC03": "PASS",
+    "LC04": "REVISION_REQUIRED",
+    "LC05": "PASS",
+    "LC06": "PASS",
+    "LC07": "PASS",
+    "LC08": "PASS",
+    "LC09": "PASS",
+    "LC10": "PASS",
+    "LC11": "PASS",
+    "LC12": "PASS",
+    "LC13": "PASS",
+    "LC14": "PASS",
+    "LC15": "PASS"
+  },
+  "overall_decision": "REVISION_REQUIRED",
+  "rejected": false,
+  "open_check_ids": [
+    "LC04"
+  ],
+  "required_successor_scope": [
+    "Add explicit cmsCloseProfile(NULL) path returning FALSE with no resource acquisition/release effect.",
+    "Restrict live-profile release rule to non-NULL live profile path.",
+    "Preserve release of non-NULL live profile even when cmsCloseProfile ultimately returns FALSE after cleanup.",
+    "Update only events/rules/coverage disposition if necessary and mechanical semantic accounting/hash metadata."
+  ],
+  "canonical_materialization_authorized": false,
+  "canonical_materialization_executed": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "READ_ONLY_EXACT_STRUCTURE_PREFLIGHT_FOR_CORRECTIVE_SUCCESSOR_V4"
+}

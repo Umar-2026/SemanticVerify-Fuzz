@@ -1,0 +1,47 @@
+{
+  "artifact_id": "GATE5-LIBVPX-BOUNDED-SUCCESSOR-V2-INDEPENDENT-REVIEW-VALIDATION-V1",
+  "authority_bindings": {
+    "candidate_v2_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "candidate_v2_file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "frozen_analyzer_sha256": "2233d7b8accbce80b96c177c7da68e0f9f1af7e81e45b0c068ea403e5d8dd102",
+    "returned_originals_archive_sha256": "8424b3930975846176cb7aa1db37c0c5f1d2e15959bfc7aa44ec48570f0cabab",
+    "review_archive_sha256": "6fb2b9e9ec74a7215576c87a7f06ef8b9cf351f24cba4478eb640ab68c95f41a"
+  },
+  "candidate_rejected": false,
+  "created_at_utc": "2026-11-12T09:04:30+00:00",
+  "explicitly_excluded_scope": [
+    "D2_after_failed_initialization",
+    "get_frame_enforcement",
+    "heldout_effectiveness",
+    "broader_libvpx_lifecycle_claims"
+  ],
+  "repository_head": "bbadf72e3c44cd13273126541296d1f94b57597f",
+  "required_corrections": [],
+  "returned_file_sha256": {
+    "libvpx Bounded Successor V2 \u2014 Independent Review Form.md": "24654683f9b9856b8e5cc498516ed2ab5adfbc19913123a5fd4adc11638be476",
+    "libvpx Bounded Successor V2 \u2014 Independent Review Report.md": "25f0c20141e11f920e94dc15a2470399ff78df28efa0c588dfe82da677416092",
+    "libvpx Bounded Successor V2 \u2014 Receipt and Independence Confirmation.md": "8884dadee40166507c65f8b0236fbeba2b8558f499485128a86925a5a7e57214"
+  },
+  "review_acceptance_scope": [
+    "initialization",
+    "decode_D1",
+    "decode_D3",
+    "destroy_D4",
+    "function_exit_cleanup_D5"
+  ],
+  "review_decision": "ACCEPT_BOUNDED_SUCCESSOR_V2_AS_SOURCE_AND_FROZEN_ANALYZER_SUPPORTED",
+  "review_itself_authorizes_adoption": false,
+  "review_itself_authorizes_analyzer_execution": false,
+  "reviewer": {
+    "independence_attestation_complete": true,
+    "name": "Muhammad Zaheer Khan",
+    "review_date": "2026-11-12",
+    "typed_signature_present": true
+  },
+  "typographical_anomalies_preserved": [
+    "receipt_heading_Veverification",
+    "receipt_conflict_disclosure_trailing_emphasis_markers"
+  ],
+  "typographical_anomalies_substantive": false,
+  "validation_status": "PASS"
+}

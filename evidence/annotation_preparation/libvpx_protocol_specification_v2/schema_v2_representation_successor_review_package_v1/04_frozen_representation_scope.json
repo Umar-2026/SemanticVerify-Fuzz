@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_FOR_REVIEW",
+  "migration_type": "REPRESENTATION_ONLY",
+  "legacy_canonical_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+  "legacy_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+  "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+  "preflight_sha256": "f67926ee0f1d653bcdc568ec39f2d6ca5ffcb91b92d4d05f86726d983af28a2b",
+  "mapping_probe_sha256": "ab6f853eb152490876cebbf09d8721ef697de02c65c6463a1a3d5f4130710baa",
+  "allowed_semantic_surface": {
+    "api_symbols": [
+      "vpx_codec_dec_init or vpx_codec_dec_init_ver",
+      "vpx_codec_decode",
+      "vpx_codec_destroy"
+    ],
+    "defect_categories": [
+      "D1",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "states": [
+      "UNINITIALIZED",
+      "INIT_FAILED",
+      "DECODER_LIVE",
+      "RELEASED"
+    ]
+  },
+  "explicitly_excluded": [
+    "D2_after_failed_initialization",
+    "vpx_codec_get_frame enforcement",
+    "encoder lifecycle",
+    "vpx_image_t lifecycle",
+    "heldout effectiveness",
+    "broader libvpx lifecycle claims"
+  ],
+  "human_review_required": true,
+  "canonical_replacement_before_approval": false
+}
