@@ -1,0 +1,19 @@
+{
+  "stage": "existing_frozen_gold_sample_draw_verification_lock_v1_2",
+  "status": "LOCKED_PASS",
+  "verification_report_sha256": "08c9646dd703557a14bf8c16457cc3e89595d500d39d24435a21438857451176",
+  "verification_script_sha256": "eb862110a5e44e3d62e433004986a318eba9bcb51282e613e5d49e423db3229c",
+  "frame_sha256": "adb9844bd29855c6d27d4dcdd147d4fd4eff74a3d3106a6b32bd15401e5d1b38",
+  "draw_sha256": "1062d5cb06ef75a42ad299dbd1a92ca4aa3d753c7b6f315d1fc14e6f47951e2d",
+  "selected_identifier_set_digest_sha256": "96bea522a1d23bf24621d9b7129ffcc7eba58aaa12ccbf4b19c6753242ed66fb",
+  "frame_count": 487,
+  "sample_size": 140,
+  "unique_selected": 140,
+  "primary_strata": "16_OF_16",
+  "deterministic_draw_replay": "PASS_EXACT_PRIMARY_ID",
+  "replacement_allowed": false,
+  "reroll_allowed": false,
+  "sample_redraw_authorized": false,
+  "annotation_started": false,
+  "next": "VERIFY_EXISTING_BLIND_ANNOTATION_PACKET_OR_MATERIALIZE_FROM_EXACT_FROZEN_140_DRAW"
+}

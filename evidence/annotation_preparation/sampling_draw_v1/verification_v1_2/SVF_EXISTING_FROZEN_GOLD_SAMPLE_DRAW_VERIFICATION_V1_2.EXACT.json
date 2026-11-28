@@ -1,0 +1,45 @@
+{
+  "stage": "existing_frozen_gold_sample_draw_verification_v1_2",
+  "created_at_utc": "2026-11-28T15:25:33.821711+00:00",
+  "status": "PASS_EXISTING_FROZEN_DRAW_VERIFIED",
+  "repo_head": "e26f1ea651aab4b00c7a5c88b4713732b22918e8",
+  "frame": {
+    "path": "evidence/annotation_preparation/sampling_draw_v1/compilable_sampling_frame.487.v1.jsonl",
+    "sha256": "adb9844bd29855c6d27d4dcdd147d4fd4eff74a3d3106a6b32bd15401e5d1b38",
+    "record_count": 487,
+    "unique_count": 487,
+    "primary_strata_count": 16,
+    "compile_success_binding": "NOT_APPLICABLE"
+  },
+  "draw": {
+    "path": "evidence/annotation_preparation/sampling_draw_v1/deterministic_gold_sample_draw.140.v1.json",
+    "sha256": "1062d5cb06ef75a42ad299dbd1a92ca4aa3d753c7b6f315d1fc14e6f47951e2d",
+    "resolved_list_path": "$.selected_records",
+    "sample_size": 140,
+    "unique_selected": 140,
+    "selected_identifier_set_digest_sha256": "96bea522a1d23bf24621d9b7129ffcc7eba58aaa12ccbf4b19c6753242ed66fb",
+    "deterministic_replay": "PASS_EXACT_PRIMARY_ID",
+    "master_seed": "2026080603",
+    "replacement_allowed": false,
+    "reroll_allowed": false
+  },
+  "freeze": {
+    "manifest_path": "evidence/annotation_preparation/sampling_draw_v1/freeze_manifest.v1.json",
+    "manifest_sha256": "3308046193184f9da4df7d469523971517513d2b4e81f1b6a560fdbf84f0929a",
+    "sha256sums_path": "evidence/annotation_preparation/sampling_draw_v1/freeze_package.v1.SHA256SUMS",
+    "sha256sums_sha256": "7bbade00a1f60a9773f340e91f0486ccb26fc625c41fd51c654357e740143858",
+    "sha256sums_verified_files": 2
+  },
+  "execution_boundary": {
+    "repo_modified": false,
+    "driver_source_files_opened": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "verifier_output_read": false,
+    "analyzer_execution": false,
+    "annotation_started": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "VERIFY_EXISTING_BLIND_ANNOTATION_PACKET_MATERIALIZATION_OR_CONSTRUCT_PACKET_FROM_THIS_EXACT_FROZEN_140_DRAW_WITHOUT_REDRAW"
+}
