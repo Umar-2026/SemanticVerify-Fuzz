@@ -1,0 +1,244 @@
+{
+  "stage": "pre_annotation_protocol_closure_gate_v2_1",
+  "created_at_utc": "2026-11-28T15:10:27.806099+00:00",
+  "status": "PASS",
+  "held_out_protocol_count_pass": "6_OF_6",
+  "libraries": {
+    "curl": {
+      "library": "curl",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/curl.json",
+      "canonical_file_sha256": "f01081381688dd242af1eb08becea66eeb8922d7450ab2761f5f00483fb41ca8",
+      "canonical_content_sha256": "d0bcf7d2683228842fe5f0d954e65b5e163e3f24b01344114d221136e3f6b98e",
+      "schema_version": "2.0.0",
+      "specification_id": "curl.easy_handle.lifecycle.v4.candidate",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "d0bcf7d2683228842fe5f0d954e65b5e163e3f24b01344114d221136e3f6b98e",
+      "required_evidence_matches": {
+        "c9d928a2a6bce677e1c4b4daa05a91d809e4968f7bd781084874a39cd8cecc8c": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/gates/gate5/curl_specification_adoption_v1/CURL_SPECIFICATION_ADOPTION_RECORD.json"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/gates/gate5/curl_specification_adoption_v1/CURL_SPECIFICATION_ADOPTION_RECORD.json"
+      ],
+      "evidence_policy": "exact historical adoption record binds canonical file/content identity"
+    },
+    "cJSON": {
+      "library": "cJSON",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/cjson.json",
+      "canonical_file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+      "canonical_content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+      "schema_version": "2.0.0",
+      "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective3",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+      "required_evidence_matches": {
+        "6813152d9e0e8865c48e745a5d811a855a811435f86d423be1426f6261629a88": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/adoption_decision_v4/CJSON_V4_ADOPTION_DECISION.json"
+        ],
+        "8df6680c5e9cf03051128f165c15ab081ee48add0d240317849df34aaec2fb5c": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/completed_human_rereview_v4/HUMAN_REREVIEW_V4_LOCK.json"
+        ],
+        "17e3df3c3f279a6cd6f5b46f6c134e8e591bac8b973d3f8731c51a42325da050": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/canonical_finalization_v4/CJSON_V4_CANONICAL_FINALIZATION.json"
+        ],
+        "8198d0f444b5d07fe0cf4e2d1676c552a986e35ccf001dac19824041d59fae62": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/canonical_finalization_v4/CJSON_V4_CANONICAL_FREEZE_MANIFEST.json"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/adoption_decision_v4/CJSON_V4_ADOPTION_DECISION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/canonical_finalization_v4/CJSON_V4_CANONICAL_FINALIZATION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/canonical_finalization_v4/CJSON_V4_CANONICAL_FREEZE_MANIFEST.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/completed_human_rereview_v4/HUMAN_REREVIEW_V4_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/corrective_review_package_v4/01_corrective_successor_v4_ledger.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/ready_for_human_rereview_lock_v4/READY_FOR_HUMAN_REREVIEW_V4_LOCK.json"
+      ],
+      "evidence_policy": "approved/adopted/finalized/frozen chain exact-hash presence"
+    },
+    "libtiff": {
+      "library": "libtiff",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/libtiff.json",
+      "canonical_file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+      "canonical_content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+      "schema_version": "2.0.0",
+      "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+      "required_evidence_matches": {
+        "d672929719b9dc3bb1259f6378f7c96e4d9282855c5a6585bb85b4d3a7ae78d2": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/adoption_decision_v4/LIBTIFF_V4_ADOPTION_DECISION.json"
+        ],
+        "1fd2141c87101cfc22b881ca9f3e87e36f6797edfe7141d17578e13eaa387f71": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/canonical_finalization_v4/LIBTIFF_V4_CANONICAL_FINALIZATION.json"
+        ],
+        "16abca692e9e8c803dd3398a884546185bbde472150de14e0d5b260016a0dc51": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/canonical_finalization_v4/LIBTIFF_V4_CANONICAL_FREEZE_MANIFEST.json"
+        ],
+        "41a3e48efd95977cd6701e1e51ded4667f544d2f1bd9ad2166b0b72649c117b2": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/canonical_finalization_v4/LIBTIFF_V4_CANONICAL_FREEZE.SHA256SUMS"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/adoption_decision_v4/LIBTIFF_V4_ADOPTION_DECISION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/canonical_finalization_v4/LIBTIFF_V4_CANONICAL_FINALIZATION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/canonical_finalization_v4/LIBTIFF_V4_CANONICAL_FREEZE_MANIFEST.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/completed_human_rereview_v4/HUMAN_REREVIEW_V4_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/corrective_review_package_v4/01_corrective_successor_v4_ledger.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/corrective_review_package_v4/04_reviewer_finalization_policy.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/ready_for_human_rereview_lock_v4/READY_FOR_HUMAN_REREVIEW_V4_LOCK.json"
+      ],
+      "evidence_policy": "approved/adopted/finalized/frozen chain exact-hash presence"
+    },
+    "libvpx": {
+      "library": "libvpx",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/libvpx.json",
+      "canonical_file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+      "canonical_content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+      "schema_version": "2.0.0",
+      "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+      "required_evidence_matches": {
+        "7981508100bd3cffd77b41aed1ba3ef54525c3918a8b5ad365a0582de2bbec82": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/HUMAN_REREVIEW_LOCK.EXACT.json",
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/completed_human_rereview_schema_v2_successor_v1/HUMAN_REREVIEW_SCHEMA_V2_SUCCESSOR_V1_LOCK.json"
+        ],
+        "432623964d40f98afd10489b3941eb952ea67b4644ba7efcdcd617d4140fa119": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/adoption_decision_schema_v2_successor_v1/LIBVPX_SCHEMA_V2_SUCCESSOR_ADOPTION_DECISION.json",
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/ADOPTION_DECISION.EXACT.json"
+        ],
+        "54bf7ca3aec3941d61c61552c1061a01e4f990fc9bcd74914b9125af850ba8d1": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/CANONICAL_FINALIZATION.json"
+        ],
+        "8c28498781ab418996a3cf544a11648a1fcbe2b61e2e44089d844d0a0afade41": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/CANONICAL_FREEZE_MANIFEST.json"
+        ],
+        "449d44f700d67f30302c61ef5f3c0cb0d577d7ce86965875cb8d6ab6471d14bb": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/CANONICAL_FREEZE.SHA256SUMS"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/adoption_decision_schema_v2_successor_v1/LIBVPX_SCHEMA_V2_SUCCESSOR_ADOPTION_DECISION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/ADOPTION_DECISION.EXACT.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/CANONICAL_FINALIZATION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/CANONICAL_FREEZE_MANIFEST.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/HUMAN_REREVIEW_LOCK.EXACT.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libvpx_protocol_specification_v2/completed_human_rereview_schema_v2_successor_v1/HUMAN_REREVIEW_SCHEMA_V2_SUCCESSOR_V1_LOCK.json"
+      ],
+      "evidence_policy": "human approval + separate adoption + byte-identical canonical freeze chain"
+    },
+    "c-ares": {
+      "library": "c-ares",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/c-ares.json",
+      "canonical_file_sha256": "60f35919559d434065eaefc6fa28dd218eb3ead934c2efa0e89647809ccd25d9",
+      "canonical_content_sha256": "535e87750d82ba81736e78e19e953f06524355bffc85e6757c9f881ca103ac1c",
+      "schema_version": "2.0.0",
+      "specification_id": "cares.channel-lifecycle.v2.corrective2",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "535e87750d82ba81736e78e19e953f06524355bffc85e6757c9f881ca103ac1c",
+      "required_evidence_matches": {
+        "58fe4ea1020501b6ab4e69605ea6378722b7c6695c36402e02fcb182852ecc0f": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/completed_human_rereview_v3/CARES_CORRECTIVE_V3_HUMAN_REREVIEW_APPROVAL_FORM.md"
+        ],
+        "5a472f137027fdf872013e4e5cd0ca82001b4f2a20b79307451e2429094456b0": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/completed_human_rereview_v3/HUMAN_REREVIEW_V3_APPROVAL_LOCK.json"
+        ],
+        "d72302a33323a8a07e7649f7d7da3b0a80dbe73a2abd2e4086c9b4c3fb8b2cb0": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/adoption_decision_v3/CARES_V3_ADOPTION_DECISION.json"
+        ],
+        "e2c137a9438f3fb0d714bdfccc4d4e0c183ee9a0a3629344c0dc94b5214f511d": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/canonical_protocol_specifications_v1/c-ares/finalization_record.v1.json"
+        ],
+        "db72acf65b94bfc98f610a78939682ebe71f52cdbc9bbbe68ef403ae754542e4": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/canonical_protocol_specifications_v1/c-ares/freeze_manifest.v1.json"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/canonical_protocol_specifications_v1/c-ares/finalization_record.v1.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/canonical_protocol_specifications_v1/c-ares/freeze_manifest.v1.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/adoption_decision_v3/CARES_V3_ADOPTION_DECISION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/completed_human_rereview_v3/HUMAN_REREVIEW_V3_APPROVAL_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/ready_for_human_rereview_lock_v3/READY_FOR_HUMAN_REREVIEW_V3_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/ready_for_human_rereview_lock_v3_manifestfix1/READY_FOR_HUMAN_REREVIEW_V3_MANIFESTFIX1_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cares_protocol_specification_v2/v3_packaging_manifest_correction_v1/PACKAGING_MANIFEST_CORRECTION_RECEIPT.json"
+      ],
+      "evidence_policy": "exact human/adoption/finalization/freeze evidence; fixes prior discovery false negative"
+    },
+    "lcms": {
+      "library": "lcms",
+      "status": "PASS",
+      "canonical_path": "/openbayes/home/semanticverify-fuzz-research/config/protocol_specifications/lcms.json",
+      "canonical_file_sha256": "fa9ffc6d2c939b7b959c692df122a5d18bf0c684db58b4927b9a94589f330006",
+      "canonical_content_sha256": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+      "schema_version": "2.0.0",
+      "specification_id": "lcms.profile-transform-lifecycle.v2.corrective3",
+      "schema_v2_valid": true,
+      "content_hash_recomputed": "7092cfd9c60ff66c345ab8be0f961ba395c616b0c00c561a34900f9a4a481ce2",
+      "required_evidence_matches": {
+        "65a1ce8ad3255df113bfa323603306fd3e74dfb487066d481537d2c249f7fc79": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/completed_human_rereview_v4/HUMAN_REREVIEW_V4_LOCK.json"
+        ],
+        "e3c8afa53de0419b8d8809ef600644a13701ba13856df2cdde413ff58339b33e": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/adoption_decision_v4/LCMS_V4_ADOPTION_DECISION.json"
+        ],
+        "6984f78f5eb8d08735c070bb483ea7dcea1f206977d6c39993ea0eee60b53a6e": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/canonical_freeze_v4/CANONICAL_FINALIZATION.json"
+        ],
+        "f7ea7bf3e4323f166428aa00c13845d2a088120dbf2a657e133eadb33032305d": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/canonical_freeze_v4/CANONICAL_FREEZE_MANIFEST.json"
+        ],
+        "644c48613a38e584f9d04f9a68faec3b19c28be921a17b1c58fd5c11e68b02ce": [
+          "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/canonical_freeze_v4/CANONICAL_FREEZE.SHA256SUMS"
+        ]
+      },
+      "canonical_binding_json_evidence": [
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/adoption_decision_v4/LCMS_V4_ADOPTION_DECISION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/canonical_freeze_v4/CANONICAL_FINALIZATION.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/canonical_freeze_v4/CANONICAL_FREEZE_MANIFEST.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/completed_human_rereview_v4/HUMAN_REREVIEW_V4_LOCK.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/corrective_review_package_v4/01_corrective_successor_v4_ledger.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/corrective_review_package_v4/04_reviewer_finalization_policy.json",
+        "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/lcms_protocol_specification_v2/ready_for_human_rereview_lock_v4/READY_FOR_HUMAN_REREVIEW_V4_LOCK.json"
+      ],
+      "evidence_policy": "human approval + adoption + canonical freeze chain"
+    }
+  },
+  "global_frozen_inputs": {
+    "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+    "content_hash_contract_sha256": "37f035bb617f5598a0e368ba3b60b4bf1e69e4e69ce2f1053d71c0fcc96619e9",
+    "scenario_manifest_sha256": "a7ab361e6e2d41d9051e48bc7626f0be37c1df9ec35f788a9a019b010054a2db",
+    "system_prompt_sha256": "d67e1f168fcbcb8fbe85ffc38cd1e646487be094de20afbff0a7d9b5cbe1bd61"
+  },
+  "execution_boundary": {
+    "canonical_specs_modified": false,
+    "evidence_modified": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+    "annotation_started": false
+  },
+  "cjson_v2_1_patch": {
+    "reason": "V2 used a malformed 56-hex truncated cJSON adoption hash; V2.1 replaces only the cJSON required evidence list with resolver-verified full SHA-256 bindings.",
+    "resolver_report": "/openbayes/home/SVF_CJSON_EVIDENCE_BINDING_RESOLVER.json",
+    "resolver_report_sha256": "46aa466e211d8b9a85ad33eb64a1a8789c3c05a9e2598651c687c444e9059364",
+    "verified_adoption_sha256": "6813152d9e0e8865c48e745a5d811a855a811435f86d423be1426f6261629a88",
+    "verified_human_lock_sha256": "8df6680c5e9cf03051128f165c15ab081ee48add0d240317849df34aaec2fb5c",
+    "verified_finalization_sha256": "17e3df3c3f279a6cd6f5b46f6c134e8e591bac8b973d3f8731c51a42325da050",
+    "verified_freeze_manifest_sha256": "8198d0f444b5d07fe0cf4e2d1676c552a986e35ccf001dac19824041d59fae62",
+    "other_library_logic_changed": false
+  },
+  "previous_gate_failure_resolution": {
+    "curl": "prior FREEZE_EVIDENCE_NOT_FOUND classified as evidence-discovery false negative; exact adoption record now bound by SHA",
+    "c-ares": "prior FREEZE_EVIDENCE_NOT_FOUND classified as evidence-discovery false negative; exact human/adoption/finalization/freeze evidence now bound by SHA",
+    "libvpx": "prior legacy Schema 1.0.0 mismatch resolved through independent human-reviewed representation-only Schema V2 successor, separate adoption, byte-identical canonical materialization, and freeze"
+  },
+  "next": "CONSTRUCT_AND_VERIFY_BLIND_DUAL_ANNOTATION_SAMPLE_PACKAGE_MAX140_NO_REROLL"
+}

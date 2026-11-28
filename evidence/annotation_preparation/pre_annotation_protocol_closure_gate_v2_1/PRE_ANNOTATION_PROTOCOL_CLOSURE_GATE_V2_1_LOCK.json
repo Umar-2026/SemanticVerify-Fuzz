@@ -1,0 +1,25 @@
+{
+  "stage": "pre_annotation_protocol_closure_gate_v2_1_lock",
+  "status": "LOCKED_PASS",
+  "held_out_protocols": "6_OF_6_PASS",
+  "gate_receipt_sha256": "ef5ab046cbda560f8697fefdb7c2f00b8bbf3636b0cf3ff3e962169c7e9e5c01",
+  "gate_script_sha256": "ae22cd5ebf4d175239e0f5e2b70c3e0414497d48aca549a3cd81198a14c11cc4",
+  "cjson_resolver_report_sha256": "46aa466e211d8b9a85ad33eb64a1a8789c3c05a9e2598651c687c444e9059364",
+  "annotation_authorized_to_proceed_to_sample_package_construction": true,
+  "annotation_started": false,
+  "sample_constraints": {
+    "maximum_cases": 140,
+    "reroll_allowed": false,
+    "blind_dual_annotation_required": true,
+    "verifier_hidden_from_annotators": true
+  },
+  "execution_boundary": {
+    "canonical_specs_modified": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "READ_ONLY_DISCOVER_EXISTING_FROZEN_SAMPLE_SOURCE_AND_SELECTION_ARTIFACTS"
+}
