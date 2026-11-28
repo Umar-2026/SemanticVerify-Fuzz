@@ -1,0 +1,14 @@
+{
+  "stage": "selected_140_source_mapping_verification_lock_v1_1",
+  "status": "LOCKED_PASS",
+  "verification_report_sha256": "e0674fb92ca32f41a7882bba3f0c36defa4ed991be81abcb7b1be087324e2594",
+  "verification_script_sha256": "5014a28c465569aa1e016a9525e1e23b5aca175503a229db5be1446f12679e86",
+  "mapping_digest_sha256": "741776b3a1dce2c52f38e30c7bf068221720ad16c12baa4cf66b3a5fd291435a",
+  "selected_identifier_set_digest_sha256": "96bea522a1d23bf24621d9b7129ffcc7eba58aaa12ccbf4b19c6753242ed66fb",
+  "selected_count": 140,
+  "resolved_source_count": 140,
+  "hash_verified_count": 140,
+  "human_driver_source_inspection": false,
+  "packet_released_to_humans": false,
+  "next": "MATERIALIZE_PRE_RELEASE_BLIND_PACKET_AND_PRIVATE_ANONYMIZATION_MAPPING"
+}
