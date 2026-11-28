@@ -1,0 +1,877 @@
+{
+  "schema_version": "2.0.0",
+  "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+  "library": "libvpx",
+  "library_revision": "1024874c5919305883187e2953de8fcb4c3d7fa6",
+  "author": "Spec-Author-1",
+  "reviewer": "PENDING_INDEPENDENT_REVIEW",
+  "creation_date": "2026-11-25",
+  "freeze_date": "2026-11-11",
+  "content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+  "provenance": [
+    {
+      "evidence_id": "EV-LIBVPX-H-CODEC-001",
+      "source_type": "PUBLIC_HEADER",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_codec.h",
+      "content_sha256": "713a1a1a82968c084f5aab4e7026891001e67b98af420ca3896c7fbdcb0c1890",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Public codec-context declaration, error-status enumeration, and vpx_codec_destroy contract including successful destruction and not-initialized error semantics."
+    },
+    {
+      "evidence_id": "EV-LIBVPX-H-DECODER-002",
+      "source_type": "PUBLIC_HEADER",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/vpx_decoder.h",
+      "content_sha256": "f92cf0500090bb0f2752e5b35464d1b285dcbaf5acd79ee0cffa9f501552c37e",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Public decoder initialization, decode, and frame-iteration contracts. Successful initialization is VPX_CODEC_OK; frame observations are valid after decode and until the next decode call."
+    },
+    {
+      "evidence_id": "EV-LIBVPX-C-DECODER-003",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_decoder.c",
+      "content_sha256": "efedaa74f48c6d59e582bcb4ffbb49d3fc34970720febf5d4bb98614f3c8e916",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Pinned decoder implementation showing initialization validation, cleanup after codec-specific init failure, live-context checks for decode/get_frame, and preservation of decoder context across decode return statuses."
+    },
+    {
+      "evidence_id": "EV-LIBVPX-C-CODEC-004",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/vpx/src/vpx_codec.c",
+      "content_sha256": "aa4a30998250101bfdfcf9f4def2ac9cc908b69224a0fae802d54456fb4a732b",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Pinned destroy implementation showing that successful destruction clears iface, name, and priv, and subsequent non-live destroy attempts return VPX_CODEC_ERROR."
+    },
+    {
+      "evidence_id": "EV-LIBVPX-EX-SIMPLE-005",
+      "source_type": "PREDECLARED_UPSTREAM_EXAMPLE",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/examples/simple_decoder.c",
+      "content_sha256": "9fc9fb15a5455b57141bceb55564a87a9823fcc6a95de0a02f0913c507e5577d",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Pinned upstream proper-use decoder lifecycle: successful decoder initialization, decode, get_frame iteration, and final destroy."
+    },
+    {
+      "evidence_id": "EV-LIBVPX-TEST-DECODE-006",
+      "source_type": "PINNED_UPSTREAM_TEST",
+      "path_or_url": "/output/svf-gate1c-source-qualification-v1/libvpx/test/decode_api_test.cc",
+      "content_sha256": "0bb5ae18a029c2ffa2ba53d05b514be1efc112602bb49333d80b491dd7cc74f5",
+      "retrieval_date": "2026-11-11",
+      "quoted_or_paraphrased_rationale": "Pinned tests demonstrating invalid parameters, successful decoder initialization, decode error returns, null frame observations after decode failures, and successful destroy of still-live decoder contexts."
+    }
+  ],
+  "resource_model": {
+    "resource_types": [
+      {
+        "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+        "resource_kind": "libvpx.vpx_codec_ctx_t.decoder_context",
+        "identity_model": "OBJECT_INSTANCE",
+        "states": [
+          "UNINITIALIZED",
+          "INIT_FAILED",
+          "DECODER_LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNINITIALIZED"
+        ],
+        "permitted_exit_states": [
+          "UNINITIALIZED",
+          "INIT_FAILED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "A caller-owned libvpx vpx_codec_ctx_t decoder context represented with the exact legacy decoder lifecycle states."
+      }
+    ],
+    "relation_types": []
+  },
+  "events": [
+    {
+      "event_id": "E01_DECODER_INIT",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "vpx_codec_dec_init or vpx_codec_dec_init_ver",
+      "affected_resource_type_ids": [
+        "LIBVPX_DECODER_CONTEXT"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "INIT_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        },
+        {
+          "return_class_id": "INIT_NONOK",
+          "operator": "NE",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "E02_DECODE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "vpx_codec_decode",
+      "affected_resource_type_ids": [
+        "LIBVPX_DECODER_CONTEXT"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "DECODE_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        },
+        {
+          "return_class_id": "DECODE_NONOK",
+          "operator": "NE",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "E03_DESTROY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "vpx_codec_destroy",
+      "affected_resource_type_ids": [
+        "LIBVPX_DECODER_CONTEXT"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "DESTROY_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        },
+        {
+          "return_class_id": "DESTROY_NONOK",
+          "operator": "NE",
+          "operands": [
+            "VPX_CODEC_OK"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "DRIVER_FUNCTION_EXIT",
+      "event_kind": "FUNCTION_EXIT",
+      "symbol_or_condition": "driver function exit",
+      "affected_resource_type_ids": [],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    }
+  ],
+  "semantic_policy": {
+    "reasoning_model": {
+      "infeasible_path_handling": "EXCLUDE",
+      "join_operator": "UNION_OF_FEASIBLE_STATES",
+      "membership_sensitivity": "RELATION_MEMBERSHIP_SENSITIVE",
+      "ownership_sensitivity": "RESOURCE_OWNERSHIP_SENSITIVE",
+      "path_sensitivity": "PATH_SENSITIVE",
+      "return_sensitivity": "RETURN_PREDICATE_SENSITIVE",
+      "state_domain": "SET_OF_FEASIBLE_STATES",
+      "unknown_handling": "FIRST_CLASS_PRESERVE"
+    },
+    "verdict_aggregation": {
+      "unknown_must_not_collapse_to_valid": true,
+      "unknown_when": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION",
+      "valid_when": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT",
+      "violation_may_when": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE",
+      "violation_must_when": "ALL_FEASIBLE_PATHS_VIOLATE"
+    },
+    "verdict_vocabulary": [
+      "VALID",
+      "VIOLATION-MUST",
+      "VIOLATION-MAY",
+      "UNKNOWN"
+    ]
+  },
+  "semantic_rules": [
+    {
+      "rule_id": "LIBVPX-S2-T01_INIT_SUCCESS",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "E01_DECODER_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "UNINITIALIZED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "E01_DECODER_INIT",
+            "allowed_return_class_ids": [
+              "INIT_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "to_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "UNKNOWN",
+      "source_evidence": [
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-EX-SIMPLE-005",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ],
+      "cleanup_responsibility": "Representation-only carrier of legacy transition T01_INIT_SUCCESS: return == VPX_CODEC_OK."
+    },
+    {
+      "rule_id": "LIBVPX-S2-T02_INIT_FAILURE",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "E01_DECODER_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "UNINITIALIZED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "E01_DECODER_INIT",
+            "allowed_return_class_ids": [
+              "INIT_NONOK"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "to_states": [
+              "INIT_FAILED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "UNKNOWN",
+      "source_evidence": [
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ],
+      "cleanup_responsibility": "Representation-only carrier of legacy transition T02_INIT_FAILURE: return != VPX_CODEC_OK."
+    },
+    {
+      "rule_id": "LIBVPX-S2-T03_DECODE_SUCCESS",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "E02_DECODE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "E02_DECODE",
+            "allowed_return_class_ids": [
+              "DECODE_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "to_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "UNKNOWN",
+      "source_evidence": [
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-EX-SIMPLE-005",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ],
+      "cleanup_responsibility": "Representation-only carrier of legacy transition T03_DECODE_SUCCESS: return == VPX_CODEC_OK."
+    },
+    {
+      "rule_id": "LIBVPX-S2-T04_DECODE_NONOK",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "E02_DECODE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "E02_DECODE",
+            "allowed_return_class_ids": [
+              "DECODE_NONOK"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "to_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "UNKNOWN",
+      "source_evidence": [
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ],
+      "cleanup_responsibility": "Representation-only carrier of legacy transition T04_DECODE_NONOK: return != VPX_CODEC_OK."
+    },
+    {
+      "rule_id": "LIBVPX-S2-T05_DESTROY",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "E03_DESTROY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "E03_DESTROY",
+            "allowed_return_class_ids": [
+              "DESTROY_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "decoder",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "UNKNOWN",
+      "source_evidence": [
+        "EV-LIBVPX-H-CODEC-001",
+        "EV-LIBVPX-C-CODEC-004"
+      ],
+      "cleanup_responsibility": "Representation-only carrier of legacy transition T05_DESTROY: return == VPX_CODEC_OK."
+    },
+    {
+      "rule_id": "LIBVPX-V2-R01",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "E02_DECODE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "INIT_FAILED",
+              "DECODER_LIVE",
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "ownership_updates": [],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-EX-SIMPLE-005",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ],
+      "cleanup_responsibility": "Successful initialization establishes a live caller-owned decoder context whose matching destroy remains required.",
+      "defect_category": "D1"
+    },
+    {
+      "rule_id": "LIBVPX-V2-R02",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "E02_DECODE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "UNINITIALIZED",
+              "INIT_FAILED",
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "ownership_updates": [],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "EV-LIBVPX-H-CODEC-001",
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-C-CODEC-004"
+      ],
+      "cleanup_responsibility": "Successful destroy terminates the current modeled decoder resource instance.",
+      "defect_category": "D3"
+    },
+    {
+      "rule_id": "LIBVPX-V2-R03",
+      "semantic_container": "libvpx.decoder_context.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "E03_DESTROY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "UNINITIALIZED",
+              "INIT_FAILED",
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "ownership_updates": [],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "EV-LIBVPX-H-CODEC-001",
+        "EV-LIBVPX-C-CODEC-004"
+      ],
+      "cleanup_responsibility": "Exactly one successful matching destroy is required for each currently-live acquisition.",
+      "defect_category": "D4"
+    }
+  ],
+  "exit_obligations": [
+    {
+      "exit_obligation_id": "LIBVPX-V2-X01",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "decoder",
+          "resource_type_id": "LIBVPX_DECODER_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "decoder",
+            "allowed_states": [
+              "DECODER_LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "decoder",
+          "allowed_states": [
+            "RELEASED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "EV-LIBVPX-H-CODEC-001",
+        "EV-LIBVPX-H-DECODER-002",
+        "EV-LIBVPX-C-DECODER-003",
+        "EV-LIBVPX-C-CODEC-004",
+        "EV-LIBVPX-EX-SIMPLE-005",
+        "EV-LIBVPX-TEST-DECODE-006"
+      ]
+    }
+  ],
+  "semantic_accounting": {
+    "inventory": {
+      "rule_count": 8,
+      "exit_obligation_count": 1,
+      "semantic_container_count": 3,
+      "representation_policy_field_count": 16,
+      "losslessness_requirement_count": 16
+    },
+    "forward_accounting": [
+      {
+        "source_unit_id": "RESOURCE:LIBVPX_DECODER_CONTEXT",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/resource_model/resource_types/0"
+        ]
+      },
+      {
+        "source_unit_id": "POLICY:CORE",
+        "source_unit_kind": "POLICY",
+        "source_container": "semantic_policy",
+        "schema_carriers": [
+          "/semantic_policy"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-S2-T01_INIT_SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/0"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-S2-T02_INIT_FAILURE",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/1"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-S2-T03_DECODE_SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/2"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-S2-T04_DECODE_NONOK",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/3"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-S2-T05_DESTROY",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/4"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-V2-R01",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/5"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-V2-R02",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/6"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBVPX-V2-R03",
+        "source_unit_kind": "RULE",
+        "source_container": "libvpx.decoder_context.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/7"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:LIBVPX-V2-X01",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/0"
+        ]
+      }
+    ],
+    "reverse_accounting": [
+      {
+        "schema_carrier": "/resource_model/resource_types/0",
+        "source_unit_ids": [
+          "RESOURCE:LIBVPX_DECODER_CONTEXT"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_policy",
+        "source_unit_ids": [
+          "POLICY:CORE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/0",
+        "source_unit_ids": [
+          "RULE:LIBVPX-S2-T01_INIT_SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/1",
+        "source_unit_ids": [
+          "RULE:LIBVPX-S2-T02_INIT_FAILURE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/2",
+        "source_unit_ids": [
+          "RULE:LIBVPX-S2-T03_DECODE_SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/3",
+        "source_unit_ids": [
+          "RULE:LIBVPX-S2-T04_DECODE_NONOK"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/4",
+        "source_unit_ids": [
+          "RULE:LIBVPX-S2-T05_DESTROY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/5",
+        "source_unit_ids": [
+          "RULE:LIBVPX-V2-R01"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/6",
+        "source_unit_ids": [
+          "RULE:LIBVPX-V2-R02"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/7",
+        "source_unit_ids": [
+          "RULE:LIBVPX-V2-R03"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/0",
+        "source_unit_ids": [
+          "EXIT:LIBVPX-V2-X01"
+        ]
+      }
+    ],
+    "forward_complete": true,
+    "reverse_complete": true
+  }
+}

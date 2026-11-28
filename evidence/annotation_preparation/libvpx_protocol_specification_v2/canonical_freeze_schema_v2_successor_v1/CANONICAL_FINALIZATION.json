@@ -1,0 +1,53 @@
+{
+  "stage": "libvpx_schema_v2_successor_canonical_finalization_v1",
+  "status": "CLOSED_AND_FROZEN",
+  "canonical_path": "config/protocol_specifications/libvpx.json",
+  "canonical_specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1",
+  "canonical_file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+  "canonical_content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+  "schema_version": "2.0.0",
+  "predecessor": {
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.candidate",
+    "schema_version": "1.0.0",
+    "file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c",
+    "archived_exact_path": "evidence/annotation_preparation/libvpx_protocol_specification_v2/canonical_freeze_schema_v2_successor_v1/PREDECESSOR_LEGACY_CANONICAL.EXACT.json"
+  },
+  "approval_chain": {
+    "human_rereview_lock_sha256": "7981508100bd3cffd77b41aed1ba3ef54525c3918a8b5ad365a0582de2bbec82",
+    "human_overall_decision": "APPROVE",
+    "human_review_items": "13_OF_13_PASS",
+    "adoption_decision_sha256": "432623964d40f98afd10489b3941eb952ea67b4644ba7efcdcd617d4140fa119",
+    "adoption_decision": "ADOPT_FOR_CANONICAL_MATERIALIZATION"
+  },
+  "scope": {
+    "adopted": [
+      "initialization",
+      "decode_D1",
+      "decode_D3",
+      "destroy_D4",
+      "function_exit_cleanup_D5"
+    ],
+    "excluded": [
+      "D2_after_failed_initialization",
+      "get_frame_enforcement",
+      "heldout_effectiveness",
+      "broader_libvpx_lifecycle_claims",
+      "encoder_lifecycle",
+      "vpx_image_t_lifecycle"
+    ]
+  },
+  "materialization_checks": {
+    "byte_identical_to_approved_candidate": true,
+    "schema_v2_validation": true,
+    "content_hash_identity": true,
+    "predecessor_archive_preserved": true
+  },
+  "generated_driver_content_read": false,
+  "gold_labels_read": false,
+  "analyzer_output_read": false,
+  "analyzer_execution": false,
+  "heldout_access": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "RERUN_PRE_ANNOTATION_PROTOCOL_CLOSURE_GATE_AFTER_EVIDENCE_DISCOVERY_FIXES"
+}

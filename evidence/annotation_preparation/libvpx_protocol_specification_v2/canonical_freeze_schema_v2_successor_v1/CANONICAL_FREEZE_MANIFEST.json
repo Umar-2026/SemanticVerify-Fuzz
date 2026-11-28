@@ -1,0 +1,29 @@
+{
+  "stage": "libvpx_schema_v2_successor_canonical_freeze_manifest_v1",
+  "status": "CLOSED_AND_FROZEN",
+  "canonical": {
+    "path": "config/protocol_specifications/libvpx.json",
+    "file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+    "schema_version": "2.0.0",
+    "specification_id": "libvpx.decoder-context.lifecycle.v2.schema2-representation-successor1"
+  },
+  "frozen_inputs": {
+    "approved_candidate_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "human_rereview_lock_sha256": "7981508100bd3cffd77b41aed1ba3ef54525c3918a8b5ad365a0582de2bbec82",
+    "adoption_decision_sha256": "432623964d40f98afd10489b3941eb952ea67b4644ba7efcdcd617d4140fa119",
+    "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+    "content_hash_contract_sha256": "37f035bb617f5598a0e368ba3b60b4bf1e69e4e69ce2f1053d71c0fcc96619e9",
+    "predecessor_legacy_file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "predecessor_legacy_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+  },
+  "immutability": {
+    "canonical_read_only_required": true,
+    "freeze_evidence_read_only_required": true
+  },
+  "governance": {
+    "canonical_materialization_authorized": true,
+    "human_approval_verified": true,
+    "separate_adoption_decision_verified": true
+  }
+}
