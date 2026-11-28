@@ -1,0 +1,17 @@
+{
+  "stage": "pre_release_blind_packet_verification_lock_v1",
+  "created_at_utc": "2026-11-28T16:29:07.583655+00:00",
+  "status": "LOCKED_PASS",
+  "packet_zip_sha256": "e4b731876da6736f343fd2cfcb5f121d0761829e290f0e64844c28ddac4f41e6",
+  "packet_manifest_sha256": "3d441c156ed5c4243cd4950af2eb51512f18cc7e11bc49e5bc8cacb6c880cb79",
+  "governance_manifest_sha256": "684c8ac9b643dfbc41e3d4d4ebda52aeeabc9f8e44fb8a9bea81ef2a367ea46c",
+  "private_mapping_sha256": "54a0f12bf7c502eea6a71cb7be50f7a0946931c94fbbabe1bf9d9b84084ddde7",
+  "private_mapping_copied_into_repo": false,
+  "verification_report_sha256": "6cc2f7dd6875b890ce013891da30d10403f72fdddc5b13fb597b273d7eba684d",
+  "exposure_initialization_sha256": "00a09e8fbbe5dd95a318d8386f455c514d24d6f32c39e3ec34bf2dc1d46d6689",
+  "release_guard_precheck_sha256": "ce050b7355fe15087d969701961d2ddf043bf816f19a105c73e6af7368831df7",
+  "sample_size": 140,
+  "packet_release_authorized_at_lock_time": false,
+  "human_source_inspection_authorized_at_lock_time": false,
+  "annotation_started_at_lock_time": false
+}
