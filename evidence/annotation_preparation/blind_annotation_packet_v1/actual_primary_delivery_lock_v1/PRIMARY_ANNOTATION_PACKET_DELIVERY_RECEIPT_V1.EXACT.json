@@ -1,0 +1,49 @@
+{
+  "artifact": "SVF_PRIMARY_ANNOTATION_PACKET_DELIVERY_RECEIPT_V1",
+  "created_at_utc": "2026-11-28T16:56:04.643821+00:00",
+  "status": "BOTH_PRIMARY_PACKETS_DELIVERED_AND_EXPOSURE_RECORDED",
+  "release_gate_status": "PASS_RELEASE_AUTHORIZED_NOT_YET_DELIVERED",
+  "packet_sha256": "e4b731876da6736f343fd2cfcb5f121d0761829e290f0e64844c28ddac4f41e6",
+  "deliveries": [
+    {
+      "role": "Annotator-A",
+      "reviewer_name": "Asad ur Rehman",
+      "packet_path": "/openbayes/home/SVF_BLIND_PRIMARY_ANNOTATION_RELEASE_STAGING_V1/Annotator-A/SVF_BLIND_ANNOTATION_PACKET_ANNOTATOR_A_V1.zip",
+      "packet_sha256": "e4b731876da6736f343fd2cfcb5f121d0761829e290f0e64844c28ddac4f41e6",
+      "delivered": true,
+      "driver_count": 140
+    },
+    {
+      "role": "Annotator-B",
+      "reviewer_name": "Muhammad Nadeem Nadir",
+      "packet_path": "/openbayes/home/SVF_BLIND_PRIMARY_ANNOTATION_RELEASE_STAGING_V1/Annotator-B/SVF_BLIND_ANNOTATION_PACKET_ANNOTATOR_B_V1.zip",
+      "packet_sha256": "e4b731876da6736f343fd2cfcb5f121d0761829e290f0e64844c28ddac4f41e6",
+      "delivered": true,
+      "driver_count": 140
+    }
+  ],
+  "adjudicator": {
+    "role": "Adjudicator-C",
+    "reviewer_name": "Abdul Raheem Shahzad",
+    "packet_delivered": false
+  },
+  "blinding": {
+    "private_mapping_delivered_to_A": false,
+    "private_mapping_delivered_to_B": false,
+    "machine_outputs_delivered": false,
+    "provider_model_identity_delivered": false,
+    "attempt_replicate_identity_delivered": false,
+    "scenario_prompt_delivered": false
+  },
+  "exposure_registry": {
+    "path": "/openbayes/home/SVF_BLIND_PRIMARY_ANNOTATION_ACTUAL_DELIVERY_V1/EXPOSURE_REGISTRY_ACTUAL_DELIVERY_V1.json",
+    "sha256": "c26a021eb177494f4047147b282a3a14fd26dadd480cd683ef2e5c7de19f5119",
+    "record_count": 280,
+    "all_primary_records_eligible_to_annotate": true
+  },
+  "annotation_state": {
+    "annotation_authorized_to_begin": true,
+    "annotation_started": false
+  },
+  "next": "PRIMARY_ANNOTATOR_A_AND_B_INDEPENDENT_140_DRIVER_ANNOTATION"
+}

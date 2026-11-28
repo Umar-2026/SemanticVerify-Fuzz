@@ -1,0 +1,26 @@
+{
+  "stage": "actual_primary_annotation_delivery_lock_v1",
+  "created_at_utc": "2026-11-28T16:59:29.889853+00:00",
+  "status": "LOCKED_PASS",
+  "delivery_evidence": {
+    "exposure_registry_sha256": "c26a021eb177494f4047147b282a3a14fd26dadd480cd683ef2e5c7de19f5119",
+    "delivery_receipt_sha256": "1149c12275ab51cf192231be8e3512ef728801ccad753247e89f2ffd33a9909c",
+    "delivery_sha256sums_sha256": "172ec9fd4c193fc7d271aaf74e0981b010de51866f142285cca0d50d09f066e9",
+    "exposure_registry_record_count": 280
+  },
+  "reviewers": {
+    "Annotator-A": "Asad ur Rehman",
+    "Annotator-B": "Muhammad Nadeem Nadir",
+    "Adjudicator-C": "Abdul Raheem Shahzad"
+  },
+  "state_at_lock": {
+    "annotator_a_delivered": true,
+    "annotator_b_delivered": true,
+    "adjudicator_c_packet_released": false,
+    "private_mapping_delivered_to_primary_annotators": false,
+    "annotation_authorized_to_begin": true,
+    "annotation_started": false
+  },
+  "private_anonymization_mapping_copied_into_repo": false,
+  "next": "PRIMARY_ANNOTATOR_A_AND_B_INDEPENDENT_140_DRIVER_ANNOTATION"
+}

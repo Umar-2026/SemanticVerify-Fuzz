@@ -1,0 +1,2274 @@
+{
+  "artifact": "SVF_EXPOSURE_REGISTRY_ACTUAL_DELIVERY_V1",
+  "created_at_utc": "2026-11-28T16:56:04.643821+00:00",
+  "status": "ACTUAL_PRIMARY_PACKET_DELIVERY_RECORDED",
+  "schema_sha256": "86ca3b6e451490d84acab503c33665a046825d92cfaed4a1b6932d47dce3303e",
+  "packet_sha256": "e4b731876da6736f343fd2cfcb5f121d0761829e290f0e64844c28ddac4f41e6",
+  "recipients": {
+    "Annotator-A": "Asad ur Rehman",
+    "Annotator-B": "Muhammad Nadeem Nadir"
+  },
+  "records": [
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0001",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0001",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0002",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0002",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0003",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0003",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0004",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0004",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0005",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0005",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0006",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0006",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0007",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0007",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0008",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0008",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0009",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0009",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0010",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0010",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0011",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0011",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0012",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0012",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0013",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0013",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0014",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0014",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0015",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0015",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0016",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0016",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0017",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0017",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0018",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0018",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0019",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0019",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0020",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0020",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0021",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0021",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0022",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0022",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0023",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0023",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0024",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0024",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0025",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0025",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0026",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0026",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0027",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0027",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0028",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0028",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0029",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0029",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0030",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0030",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0031",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0031",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0032",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0032",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0033",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0033",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0034",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0034",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0035",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0035",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0036",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0036",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0037",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0037",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0038",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0038",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0039",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0039",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0040",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0040",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0041",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0041",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0042",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0042",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0043",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0043",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0044",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0044",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0045",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0045",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0046",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0046",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0047",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0047",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0048",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0048",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0049",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0049",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0050",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0050",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0051",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0051",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0052",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0052",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0053",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0053",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0054",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0054",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0055",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0055",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0056",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0056",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0057",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0057",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0058",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0058",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0059",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0059",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0060",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0060",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0061",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0061",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0062",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0062",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0063",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0063",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0064",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0064",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0065",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0065",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0066",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0066",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0067",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0067",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0068",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0068",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0069",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0069",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0070",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0070",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0071",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0071",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0072",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0072",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0073",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0073",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0074",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0074",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0075",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0075",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0076",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0076",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0077",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0077",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0078",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0078",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0079",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0079",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0080",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0080",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0081",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0081",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0082",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0082",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0083",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0083",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0084",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0084",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0085",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0085",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0086",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0086",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0087",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0087",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0088",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0088",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0089",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0089",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0090",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0090",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0091",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0091",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0092",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0092",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0093",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0093",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0094",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0094",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0095",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0095",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0096",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0096",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0097",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0097",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0098",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0098",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0099",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0099",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0100",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0100",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0101",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0101",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0102",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0102",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0103",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0103",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0104",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0104",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0105",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0105",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0106",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0106",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0107",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0107",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0108",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0108",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0109",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0109",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0110",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0110",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0111",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0111",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0112",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0112",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0113",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0113",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0114",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0114",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0115",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0115",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0116",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0116",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0117",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0117",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0118",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0118",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0119",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0119",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0120",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0120",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0121",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0121",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0122",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0122",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0123",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0123",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0124",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0124",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0125",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0125",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0126",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0126",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0127",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0127",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0128",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0128",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0129",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0129",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0130",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0130",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0131",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0131",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0132",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0132",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0133",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0133",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0134",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0134",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0135",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0135",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0136",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0136",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0137",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0137",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0138",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0138",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0139",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0139",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-A-SVF-GOLD-0140",
+      "person_role_id": "Annotator-A",
+      "anonymized_driver_id": "SVF-GOLD-0140",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0001",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0001",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0002",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0002",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0003",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0003",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0004",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0004",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0005",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0005",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0006",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0006",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0007",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0007",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0008",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0008",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0009",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0009",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0010",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0010",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0011",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0011",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0012",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0012",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0013",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0013",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0014",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0014",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0015",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0015",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0016",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0016",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0017",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0017",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0018",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0018",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0019",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0019",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0020",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0020",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0021",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0021",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0022",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0022",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0023",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0023",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0024",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0024",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0025",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0025",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0026",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0026",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0027",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0027",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0028",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0028",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0029",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0029",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0030",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0030",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0031",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0031",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0032",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0032",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0033",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0033",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0034",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0034",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0035",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0035",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0036",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0036",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0037",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0037",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0038",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0038",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0039",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0039",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0040",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0040",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0041",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0041",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0042",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0042",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0043",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0043",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0044",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0044",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0045",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0045",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0046",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0046",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0047",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0047",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0048",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0048",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0049",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0049",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0050",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0050",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0051",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0051",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0052",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0052",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0053",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0053",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0054",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0054",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0055",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0055",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0056",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0056",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0057",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0057",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0058",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0058",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0059",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0059",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0060",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0060",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0061",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0061",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0062",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0062",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0063",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0063",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0064",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0064",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0065",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0065",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0066",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0066",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0067",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0067",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0068",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0068",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0069",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0069",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0070",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0070",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0071",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0071",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0072",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0072",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0073",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0073",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0074",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0074",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0075",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0075",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0076",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0076",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0077",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0077",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0078",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0078",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0079",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0079",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0080",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0080",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0081",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0081",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0082",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0082",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0083",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0083",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0084",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0084",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0085",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0085",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0086",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0086",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0087",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0087",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0088",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0088",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0089",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0089",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0090",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0090",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0091",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0091",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0092",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0092",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0093",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0093",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0094",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0094",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0095",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0095",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0096",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0096",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0097",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0097",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0098",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0098",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0099",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0099",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0100",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0100",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0101",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0101",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0102",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0102",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0103",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0103",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0104",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0104",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0105",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0105",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0106",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0106",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0107",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0107",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0108",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0108",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0109",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0109",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0110",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0110",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0111",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0111",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0112",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0112",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0113",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0113",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0114",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0114",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0115",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0115",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0116",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0116",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0117",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0117",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0118",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0118",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0119",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0119",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0120",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0120",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0121",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0121",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0122",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0122",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0123",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0123",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0124",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0124",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0125",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0125",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0126",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0126",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0127",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0127",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0128",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0128",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0129",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0129",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0130",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0130",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0131",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0131",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0132",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0132",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0133",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0133",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0134",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0134",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0135",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0135",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0136",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0136",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0137",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0137",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0138",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0138",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0139",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0139",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    },
+    {
+      "registry_record_id": "EXP-B-SVF-GOLD-0140",
+      "person_role_id": "Annotator-B",
+      "anonymized_driver_id": "SVF-GOLD-0140",
+      "exposure_types": [],
+      "eligible_to_annotate": true,
+      "recorded_at_utc": "2026-11-28T16:56:04.643821+00:00"
+    }
+  ],
+  "record_count": 280,
+  "eligibility_summary": {
+    "Annotator-A": {
+      "eligible_driver_count": 140,
+      "disqualified_driver_count": 0
+    },
+    "Annotator-B": {
+      "eligible_driver_count": 140,
+      "disqualified_driver_count": 0
+    }
+  },
+  "disqualifying_exposure_types_frozen": [
+    "SEMANTICVERIFY_OUTPUT",
+    "QUARTETFUZZ_OUTPUT",
+    "LLM_REVIEW_OUTPUT",
+    "REPAIR_OUTPUT",
+    "BASELINE_OUTPUT"
+  ],
+  "private_mapping_delivered_to_primary_annotators": false,
+  "adjudicator_c_packet_released": false,
+  "annotation_may_begin": true
+}
