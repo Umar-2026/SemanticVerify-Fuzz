@@ -1,0 +1,61 @@
+{
+  "stage": "curl_v4_duphandle_cited_evidence_supplement_v1",
+  "created_at_utc": "2026-11-28T16:17:06.607691+00:00",
+  "status": "RECOVERED_AND_BOUND_TO_EXACT_UPSTREAM_COMMIT",
+  "reason": "Canonical curl V4 protocol cites curl_easy_duphandle.md, but the frozen V4 local evidence bundle omitted that cited file.",
+  "immutability": {
+    "original_v4_review_package_modified": false,
+    "canonical_curl_spec_modified": false,
+    "supplement_is_separate_successor_evidence": true
+  },
+  "canonical_binding": {
+    "canonical_spec_path": "config/protocol_specifications/curl.json",
+    "canonical_spec_sha256": "f01081381688dd242af1eb08becea66eeb8922d7450ab2761f5f00483fb41ca8",
+    "canonical_provenance_locator": "git+https://github.com/curl/curl.git@68720b4837284335b2d63cb358f8f6ce65f5bc55#docs/libcurl/curl_easy_duphandle.md:L19-L77",
+    "expected_commit": "68720b4837284335b2d63cb358f8f6ce65f5bc55",
+    "target_path": "docs/libcurl/curl_easy_duphandle.md",
+    "cited_line_range": "L19-L77"
+  },
+  "predecessor_gap_evidence": {
+    "v4_manifest_path": "evidence/annotation_preparation/curl_technical_protocol_working_draft_v4/review_package_v4/14_approved_source_evidence_manifest.v4.json",
+    "v4_manifest_sha256": "c7d4688c9b9daebd2e37f0c65167578b98e7384e4cfa9cc328dc2b514b96825d",
+    "gap_report_sha256": "91c03abb5cfd1800268f5ef306602ba9ec52a886d5f28f1d71acea4a7b8dfd2c",
+    "local_recovery_probe_sha256": "d01eca2e5f88097357557e926ea1a3fa37bac35b00a09b4e03fa95be6dd76cad"
+  },
+  "external_recovery": {
+    "provider": "GitHub REST API",
+    "commit_api": "https://api.github.com/repos/curl/curl/commits/68720b4837284335b2d63cb358f8f6ce65f5bc55",
+    "contents_api": "https://api.github.com/repos/curl/curl/contents/docs/libcurl/curl_easy_duphandle.md?ref=68720b4837284335b2d63cb358f8f6ce65f5bc55",
+    "commit_api_http": {
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"8213b77508a5b8fe918c0f0e4e104304a5e4a4547b2a6854254372a34ecba3a6\""
+    },
+    "contents_api_http": {
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "etag": "\"0de33496cacd8897294a07a771c2f879d85c46a1\""
+    },
+    "api_commit_sha": "68720b4837284335b2d63cb358f8f6ce65f5bc55",
+    "api_git_blob_sha1": "0de33496cacd8897294a07a771c2f879d85c46a1",
+    "computed_git_blob_sha1": "0de33496cacd8897294a07a771c2f879d85c46a1",
+    "source_sha256": "a8f3f0cfce53968557274d3d1031e05cb3a59df58bb63d3660681fe05b675e55",
+    "source_size_bytes": 2009,
+    "source_line_count": 77,
+    "retrieved_path": "docs/libcurl/curl_easy_duphandle.md"
+  },
+  "supplement_file": {
+    "path": "evidence/annotation_preparation/curl_technical_protocol_working_draft_v4/cited_evidence_supplement_duphandle_v1/source_evidence/docs/libcurl/curl_easy_duphandle.md",
+    "sha256": "a8f3f0cfce53968557274d3d1031e05cb3a59df58bb63d3660681fe05b675e55"
+  },
+  "execution_boundary": {
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "verifier_output_read": false,
+    "annotation_started": false,
+    "packet_released_to_humans": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "USE_SEPARATE_SUPPLEMENT_TO_CLOSE_CURL_PACKET_CITED_EVIDENCE_GAP"
+}
