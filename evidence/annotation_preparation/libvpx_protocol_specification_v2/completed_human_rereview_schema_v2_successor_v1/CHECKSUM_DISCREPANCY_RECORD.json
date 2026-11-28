@@ -1,0 +1,16 @@
+{
+  "stage": "libvpx_schema_v2_human_return_checksum_discrepancy_v1",
+  "status": "RETURNED_CHECKSUM_RECEIPT_INVALID_FOR_BYTE_IDENTITY__HUMAN_APPROVAL_RETAINED_BY_INDEPENDENT_REHASH",
+  "returned_receipt_sha256": "8f48d75723a4d9ef46c3c536b574ce573dbc5714cff54cc0ccc375822b519c44",
+  "receipt_claims": {
+    "form_sha256": "cc1ed3f751f417efc1646471de8548a3c6ff92fe3a66671ce64c939c5721ff91",
+    "report_sha256": "a022f05b4f96ef6557d131d693cd8f0c44bc72f7b607ff8fb69afc5bb360fc2f"
+  },
+  "actual_uploaded_bytes": {
+    "form_sha256": "7f5132b7cf41957cd660b7e4cf0421e1c47db7241a427f0df9ab2f96ce3272e8",
+    "report_sha256": "4afe6d9c80621bfeb3e1ccec43f071dc48e478b373540ebd2b35ff7a76719edd"
+  },
+  "normalization_probe": "No LF/CRLF, BOM, trailing-newline, or Unicode normalization variant reproduced the claimed hashes.",
+  "decision": "Preserve the returned checksum receipt unchanged as invalid for byte identity; use independently computed actual hashes for the human-evidence lock.",
+  "human_decision_changed": false
+}

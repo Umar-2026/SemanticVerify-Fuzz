@@ -1,0 +1,42 @@
+{
+  "stage": "libvpx_schema_v2_representation_successor_adoption_decision_v1",
+  "decision": "ADOPT_FOR_CANONICAL_MATERIALIZATION",
+  "decision_basis": {
+    "human_rereview_lock_sha256": "7981508100bd3cffd77b41aed1ba3ef54525c3918a8b5ad365a0582de2bbec82",
+    "human_overall_decision": "APPROVE",
+    "human_review_items_pass": "13_OF_13",
+    "candidate_file_sha256": "5cac9af1fe1f9bb704443f72eef028fd106f50e540e4c5198f82862334347d46",
+    "candidate_content_sha256": "edffc88233cc83845f2a52fd475c4535284fe14d754c293abd1d454e8d677b5e",
+    "predecessor_file_sha256": "7f07120c167622e73cf0a983c7f140425ab3c9e68f6d2a39daa3569befc1f2f9",
+    "predecessor_content_sha256": "6ca2359f04b2cdd237d5f8e78a8135fcb1e1e64ca37428cfe2af9abeb17fde7c"
+  },
+  "adopted_scope": [
+    "initialization",
+    "decode_D1",
+    "decode_D3",
+    "destroy_D4",
+    "function_exit_cleanup_D5"
+  ],
+  "excluded_scope": [
+    "D2_after_failed_initialization",
+    "get_frame_enforcement",
+    "heldout_effectiveness",
+    "broader_libvpx_lifecycle_claims",
+    "encoder_lifecycle",
+    "vpx_image_t_lifecycle"
+  ],
+  "materialization_constraints": {
+    "canonical_target": "config/protocol_specifications/libvpx.json",
+    "byte_identical_to_approved_candidate_required": true,
+    "schema_v2_validation_required": true,
+    "content_hash_identity_required": true,
+    "predecessor_archive_preservation_required": true,
+    "freeze_manifest_required": true,
+    "read_only_freeze_required": true
+  },
+  "canonical_materialization_performed": false,
+  "analyzer_execution_authorized": false,
+  "heldout_access_authorized": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "BYTE_IDENTICAL_CANONICAL_MATERIALIZATION_AND_FREEZE"
+}
