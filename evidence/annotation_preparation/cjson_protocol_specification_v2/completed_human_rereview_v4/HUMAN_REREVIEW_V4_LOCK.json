@@ -1,0 +1,44 @@
+{
+  "library": "cJSON",
+  "stage": "corrective_successor_v4_independent_human_rereview",
+  "status": "HUMAN_REREVIEW_COMPLETE_APPROVED",
+  "reviewer": {
+    "identity_name": "Danish Ali",
+    "affiliation": "Independent human reviewer",
+    "review_date": "2026-11-25",
+    "conflict_disclosure": "No known conflict",
+    "independence_declaration": "YES",
+    "form_signature_name": "Danish Ali",
+    "human_countersignature": "Danish Ali"
+  },
+  "review_target": {
+    "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective3",
+    "candidate_file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+    "candidate_content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+    "review_zip_sha256": "a7f4c4579dbb7c72f235c9f35fefd89995ff7d6db85259c6781d1e14904d3ade",
+    "scope_freeze_sha256": "0b5bd6d952b0680da427c965b232096dac935d1f715a146752b168714f151e71",
+    "package_manifest_sha256": "0686d3b8dcf4b39168fa36cffc1394462dac5fd9f14d7984fdca18a32e4d668f",
+    "ready_lock_sha256": "25ca466736729fd689871fb1f81e9ba174b977aa80c3beb133da2a9e3dbbd307"
+  },
+  "returned_human_evidence": {
+    "form_file": "CJSON_CORRECTIVE_V4_HUMAN_REREVIEW_FORM.md",
+    "form_sha256": "4a53eeaf2acb19544e7423a19b0dd211401c76095a26e0b4b7ab88b6c12f7fa5",
+    "report_file": "CJSON_CORRECTIVE_V4_HUMAN_REREVIEW_REPORT.md",
+    "report_sha256": "ea2ea5954a7714380e418e3b77c6907b81fc795e1fe5ec2fa9fda9b1edabfa8b",
+    "checksum_receipt_file": "CJSON_CORRECTIVE_V4_HUMAN_REREVIEW_CHECKSUM_RECEIPT.md",
+    "checksum_receipt_sha256": "c7ad2f9ee897fca72fa9d4b9b0d3c3c4571cc5fedc4f0e964228b61b3cf14526",
+    "checksum_receipt_reconciled": true
+  },
+  "focused_check_results": {
+    "CJV4-01": "PASS",
+    "CJV4-02": "PASS",
+    "CJV4-03": "PASS",
+    "CJV4-04": "PASS"
+  },
+  "overall_decision": "APPROVE",
+  "rejected": false,
+  "open_blocking_findings": 0,
+  "canonical_materialization_authorized_by_human_review": false,
+  "canonical_materialization_executed": false,
+  "next": "SEPARATE_ADOPTION_DECISION"
+}

@@ -1,0 +1,41 @@
+{
+  "library": "cJSON",
+  "stage": "canonical_finalization_v4",
+  "status": "CLOSED_AND_FROZEN",
+  "finalization_date": "2026-11-25",
+  "approved_source": {
+    "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective3",
+    "candidate_path": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/cjson_protocol_specification_v2/corrective_review_package_v4/03_cjson_protocol_specification_v2.CORRECTIVE_REVIEW_CANDIDATE_V4.json",
+    "candidate_file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+    "candidate_content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0"
+  },
+  "human_approval_lock_sha256": "8df6680c5e9cf03051128f165c15ab081ee48add0d240317849df34aaec2fb5c",
+  "adoption_decision_sha256": "6813152d9e0e8865c48e745a5d811a855a811435f86d423be1426f6261629a88",
+  "canonical": {
+    "path": "config/protocol_specifications/cjson.json",
+    "file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+    "content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+    "byte_identical_to_approved_candidate": true,
+    "content_identical_to_approved_candidate": true
+  },
+  "post_materialization_audit": {
+    "candidate_file_hash_match": "PASS",
+    "candidate_content_hash_match": "PASS",
+    "canonical_file_hash_match": "PASS",
+    "canonical_content_hash_match": "PASS",
+    "byte_identity": "PASS"
+  },
+  "immutability": {
+    "approved_v4_candidate_modified": false,
+    "human_review_modified": false,
+    "adoption_decision_modified": false
+  },
+  "execution_boundary": {
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "CJSON_PROTOCOL_CLOSED_AND_FROZEN__CONTINUE_OTHER_HELD_OUT_PROTOCOL_GATES"
+}

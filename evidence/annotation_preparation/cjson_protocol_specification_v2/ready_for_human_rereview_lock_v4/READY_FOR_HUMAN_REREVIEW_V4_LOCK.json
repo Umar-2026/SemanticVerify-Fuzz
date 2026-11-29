@@ -1,0 +1,32 @@
+{
+  "stage": "cjson_corrective_successor_v4_ready_for_human_rereview",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "review_target": {
+    "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective3",
+    "candidate_file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+    "candidate_content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+    "review_zip_sha256": "a7f4c4579dbb7c72f235c9f35fefd89995ff7d6db85259c6781d1e14904d3ade",
+    "package_manifest_sha256": "0686d3b8dcf4b39168fa36cffc1394462dac5fd9f14d7984fdca18a32e4d668f"
+  },
+  "governance_basis": {
+    "v3_candidate_file_sha256": "3ceb653e2bdf86d672964ddfeb43e40cade5304192a49a3d5196d32b2a47c6a1",
+    "v3_candidate_content_sha256": "8cceb57dfbbdac8b36608db17dd18bd7d358f2ae501dca3a32ca13a059c8daac",
+    "v3_review_zip_sha256": "e18df65e8e810b54498a49497d3358cfc4786f668158f87da4146bf65f7681e5",
+    "v3_human_rereview_lock_sha256": "dab76823c79b14fc05402840908d0380d054ffe4616a30699b9ed9f795f17650",
+    "v4_scope_freeze_sha256": "0b5bd6d952b0680da427c965b232096dac935d1f715a146752b168714f151e71"
+  },
+  "focused_checks": [
+    "CJV4-01",
+    "CJV4-02",
+    "CJV4-03",
+    "CJV4-04"
+  ],
+  "canonical_materialization_authorized": false,
+  "canonical_materialization_executed": false,
+  "generated_driver_content_read": false,
+  "gold_labels_read": false,
+  "analyzer_output_read": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "INDEPENDENT_HUMAN_REREVIEW"
+}

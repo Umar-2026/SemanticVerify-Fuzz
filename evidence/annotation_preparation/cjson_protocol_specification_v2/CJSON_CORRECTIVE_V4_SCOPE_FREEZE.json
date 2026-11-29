@@ -1,0 +1,53 @@
+{
+  "stage": "cjson_corrective_v4_scope_freeze",
+  "date": "2026-11-25",
+  "predecessor": {
+    "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective2",
+    "candidate_file_sha256": "3ceb653e2bdf86d672964ddfeb43e40cade5304192a49a3d5196d32b2a47c6a1",
+    "candidate_content_sha256": "8cceb57dfbbdac8b36608db17dd18bd7d358f2ae501dca3a32ca13a059c8daac",
+    "review_zip_sha256": "e18df65e8e810b54498a49497d3358cfc4786f668158f87da4146bf65f7681e5",
+    "human_rereview_v3_lock_sha256": "dab76823c79b14fc05402840908d0380d054ffe4616a30699b9ed9f795f17650",
+    "human_decision": "REVISION_REQUIRED"
+  },
+  "authorized_scope_only": [
+    {
+      "finding_id": "CJV3-03A",
+      "rule_id": "CJSON-V3-R13-ADD-REF-ARRAY-FAILURE",
+      "correction": "For cJSON_AddItemReferenceToArray false return, wrapper is definitively UNACQUIRED and both wrapper membership and wrapper-referent alias are ABSENT; no orphan/UNKNOWN branch."
+    },
+    {
+      "finding_id": "CJV3-03B",
+      "rule_family": "CJSON-V3-R26-PARENT-DELETE-REFERENCE-WRAPPER-CASCADE",
+      "correction": "Add exact parent-delete cascade branch for a RELEASED non-owning referent: release wrapper, retain referent as RELEASED, remove wrapper membership and alias relation."
+    }
+  ],
+  "all_other_v3_human_checks_locked_pass": [
+    "CJV3-01",
+    "CJV3-02",
+    "CJV3-04",
+    "CJV3-05",
+    "CJV3-06",
+    "CJV3-07",
+    "CJV3-08"
+  ],
+  "forbidden_scope_expansion": [
+    "CJ02",
+    "CJ06",
+    "CJ08",
+    "CJ09",
+    "CJ10",
+    "CJ13",
+    "generated_driver_content",
+    "selected_driver_membership",
+    "gold_labels",
+    "analyzer_output",
+    "baseline_output",
+    "repair_output",
+    "raw_model_responses",
+    "post_hoc_failure_evidence"
+  ],
+  "canonical_write_authorized": false,
+  "analyzer_execution_authorized": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "AUTHOR_V4_EXACTLY_TWO_REFERENCE_TRANSITION_CORRECTIONS"
+}

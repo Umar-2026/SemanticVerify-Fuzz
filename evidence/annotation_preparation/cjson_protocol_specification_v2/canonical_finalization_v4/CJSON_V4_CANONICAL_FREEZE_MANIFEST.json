@@ -1,0 +1,14 @@
+{
+  "library": "cJSON",
+  "freeze_status": "CLOSED_AND_FROZEN",
+  "freeze_date": "2026-11-25",
+  "canonical_path": "config/protocol_specifications/cjson.json",
+  "canonical_file_sha256": "def4689aa26783ff31880271e809f193c1f26ade31b0278e6fecc25b822f206a",
+  "canonical_content_sha256": "23be8687dac5bff3c229960a31ba70271c5ac231364f58c89de7239da77fbde0",
+  "specification_id": "cjson.tree-ownership.lifecycle.v2.review-candidate.corrective3",
+  "human_approval_lock_sha256": "8df6680c5e9cf03051128f165c15ab081ee48add0d240317849df34aaec2fb5c",
+  "adoption_decision_sha256": "6813152d9e0e8865c48e745a5d811a855a811435f86d423be1426f6261629a88",
+  "materialization_policy": "BYTE_IDENTICAL_ONLY",
+  "post_materialization_identity_audit": "PASS",
+  "canonical_mutation_after_freeze": "FORBIDDEN_WITHOUT_NEW_GOVERNED_SUCCESSOR"
+}
