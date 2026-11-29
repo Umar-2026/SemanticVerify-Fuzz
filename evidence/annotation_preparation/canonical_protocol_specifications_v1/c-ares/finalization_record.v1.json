@@ -1,0 +1,38 @@
+{
+  "library": "c-ares",
+  "status": "CANONICAL_CARES_SPECIFICATION_READY_FOR_FREEZE_COMMIT",
+  "canonical_specification": {
+    "path": "config/protocol_specifications/c-ares.json",
+    "specification_id": "cares.channel-lifecycle.v2.corrective2",
+    "file_sha256": "60f35919559d434065eaefc6fa28dd218eb3ead934c2efa0e89647809ccd25d9",
+    "content_sha256": "535e87750d82ba81736e78e19e953f06524355bffc85e6757c9f881ca103ac1c"
+  },
+  "governance_basis": {
+    "human_approval_form_sha256": "58fe4ea1020501b6ab4e69605ea6378722b7c6695c36402e02fcb182852ecc0f",
+    "human_approval_lock_sha256": "5a472f137027fdf872013e4e5cd0ca82001b4f2a20b79307451e2429094456b0",
+    "adoption_decision_sha256": "d72302a33323a8a07e7649f7d7da3b0a80dbe73a2abd2e4086c9b4c3fb8b2cb0",
+    "human_overall_decision": "APPROVE",
+    "adoption_decision": "ADOPT_FOR_CANONICAL_MATERIALIZATION",
+    "open_blocking_findings": 0
+  },
+  "formal_contract": {
+    "schema_v2_sha256": "c6ebb5ef2214c4168283f9009d1f7ce6e88d2ff928853fe6a57ed1f7521c6956",
+    "content_hash_contract_sha256": "37f035bb617f5598a0e368ba3b60b4bf1e69e4e69ce2f1053d71c0fcc96619e9"
+  },
+  "materialization_policy": {
+    "mode": "BYTE_IDENTICAL_COPY_OF_APPROVED_ADOPTED_V3",
+    "candidate_modified": false,
+    "canonical_metadata_rewritten": false,
+    "canonical_content_modified": false
+  },
+  "execution_boundary": {
+    "analyzer_execution": false,
+    "baseline_execution": false,
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "mutation": false,
+    "repair": false
+  },
+  "next": "FREEZE_CANONICAL_CARES_SPECIFICATION"
+}

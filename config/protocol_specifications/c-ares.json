@@ -1,0 +1,4183 @@
+{
+  "specification_id": "cares.channel-lifecycle.v2.corrective2",
+  "library": "c-ares",
+  "library_revision": "c7a3138dcfe3bb0eaaf10c0c24c36dc66dc790ab",
+  "schema_version": "2.0.0",
+  "author": "Umar",
+  "reviewer": "PENDING_INDEPENDENT_CARES_CORRECTIVE_V3_REREVIEW",
+  "creation_date": "2026-11-25",
+  "freeze_date": "2026-11-25",
+  "content_sha256": "535e87750d82ba81736e78e19e953f06524355bffc85e6757c9f881ca103ac1c",
+  "provenance": [
+    {
+      "evidence_id": "E001",
+      "source_type": "PUBLIC_HEADER",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/include/ares.h",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned public c-ares API declarations and callback/channel interfaces.",
+      "content_sha256": "25a857a3ee9c683b6d1243df37704602cbc3a049808aa1d61a84594472433544"
+    },
+    {
+      "evidence_id": "E002",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_cancel.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_cancel.c for channel/query lifecycle semantics.",
+      "content_sha256": "8af2a7de180ee9f635a19e8db00d68b67a8e493141aeeae671401210dfb313ef"
+    },
+    {
+      "evidence_id": "E003",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_destroy.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_destroy.c for channel/query lifecycle semantics.",
+      "content_sha256": "8908a374006664d41d241a96e7e1f2e7eb78eb7a02ccedc70d219e93b3799947"
+    },
+    {
+      "evidence_id": "E004",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_getaddrinfo.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_getaddrinfo.c for channel/query lifecycle semantics.",
+      "content_sha256": "65af46e6f689f874d643121bfa365bd18a95105e522efb367c7a6a97c73a8903"
+    },
+    {
+      "evidence_id": "E005",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_gethostbyname.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_gethostbyname.c for channel/query lifecycle semantics.",
+      "content_sha256": "ee3133311c5c892c1804f1fe8a7901563ad228589710c4b8705eb84263833380"
+    },
+    {
+      "evidence_id": "E006",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_init.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_init.c for channel/query lifecycle semantics.",
+      "content_sha256": "1e830c783b1e93368f1a46cc4f6b59abc5751744002065793dbc048c69860dcc"
+    },
+    {
+      "evidence_id": "E007",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_process.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_process.c for channel/query lifecycle semantics.",
+      "content_sha256": "8d3ea0ef9f3334733b73e9a0b51ed112ba9be98c58af236e0b283b7d9186f68f"
+    },
+    {
+      "evidence_id": "E008",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_query.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_query.c for channel/query lifecycle semantics.",
+      "content_sha256": "20be35a3cba83289cee7ac09b29d6f20d722c4422dea5dfb89ec5d8e35ebe238"
+    },
+    {
+      "evidence_id": "E009",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_search.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned c-ares implementation evidence from ares_search.c for channel/query lifecycle semantics.",
+      "content_sha256": "906794501b552c30be0efe7e0f7f1fe28d4596d6445e961c679fa0f75eea0f96"
+    },
+    {
+      "evidence_id": "E010",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_library_init.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "ac742b0f4250f5dfb84f162f71ec47a4b562dca5f98e868aa18cfd38792836ee",
+      "quoted_or_paraphrased_rationale": "Pinned implementation of process-global initialization, refcounting and cleanup."
+    },
+    {
+      "evidence_id": "E011",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/legacy/ares_fds.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "8f6ba3ac66b3237886e7d7a6d4d4d133a5c4feb723b569b8d721fd73dd6e726a",
+      "quoted_or_paraphrased_rationale": "Pinned legacy ares_fds implementation for live-channel polling semantics."
+    },
+    {
+      "evidence_id": "E012",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_timeout.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "ae107c1f8e561b35843b0d71423e9c1a4a4a641bea0b66a7efa03a9d5a68a5a1",
+      "quoted_or_paraphrased_rationale": "Pinned ares_timeout implementation for pending-query timeout inspection."
+    },
+    {
+      "evidence_id": "E013",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_update_servers.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "559ee13158ed93c841ec56969875944947bb41c38a0d8f3d5dc22d487b819c3b",
+      "quoted_or_paraphrased_rationale": "Pinned ares_set_servers_csv implementation and server configuration update semantics."
+    },
+    {
+      "evidence_id": "E014",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/ares_freeaddrinfo.c",
+      "retrieval_date": "2026-11-25",
+      "content_sha256": "10d757893abb1ca2f470bca5d9cc1f35c5ce8353b7ad7a82b1e93a92b583dfec",
+      "quoted_or_paraphrased_rationale": "Pinned ares_freeaddrinfo implementation providing the release operation for caller-owned ares_addrinfo results."
+    },
+    {
+      "evidence_id": "E015",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/c-ares/src/lib/event/ares_event_thread.c",
+      "retrieval_date": "2026-11-25",
+      "content_sha256": "60e0bdd4efba6b9fdf347cea269a5592f1377c27fca350d951280c795f745e2e",
+      "quoted_or_paraphrased_rationale": "Pinned qualified event-thread implementation demonstrating that internal processing can deliver query completion without a model-visible caller invocation of ares_process or ares_process_fd."
+    }
+  ],
+  "resource_model": {
+    "resource_types": [
+      {
+        "resource_type_id": "CARES_CHANNEL",
+        "resource_kind": "CARES_CHANNEL_HANDLE",
+        "identity_model": "SYMBOLIC_HANDLE",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "An ares_channel acquired by successful ares_init or ares_init_options and released by ares_destroy."
+      },
+      {
+        "resource_type_id": "CARES_ASYNC_OPERATION",
+        "resource_kind": "c-ares.async_operation",
+        "identity_model": "LOGICAL_SLOT",
+        "states": [
+          "UNACQUIRED",
+          "PENDING",
+          "COMPLETED",
+          "CANCELLED",
+          "DESTROYED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "COMPLETED",
+          "CANCELLED",
+          "DESTROYED"
+        ],
+        "ownership_tracking": "NOT_TRACKED",
+        "description": "Logical user-visible asynchronous request operation associated with one live c-ares channel. PENDING work terminates by normal callback completion, cancellation, or channel destruction."
+      },
+      {
+        "resource_type_id": "CARES_LIBRARY_RUNTIME",
+        "resource_kind": "c-ares.process_global_runtime",
+        "identity_model": "PROCESS_GLOBAL",
+        "states": [
+          "UNINITIALIZED",
+          "INITIALIZED"
+        ],
+        "initial_states": [
+          "UNINITIALIZED"
+        ],
+        "permitted_exit_states": [
+          "UNINITIALIZED"
+        ],
+        "ownership_tracking": "NOT_TRACKED",
+        "description": "Process-global c-ares library initialization state. Exact reference multiplicity is represented by CARES_LIBRARY_INIT_TOKEN."
+      },
+      {
+        "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+        "resource_kind": "c-ares.library_init_reference",
+        "identity_model": "LOGICAL_SLOT",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "One logical reference contributed by a successful ares_library_init invocation and discharged by one ares_library_cleanup invocation."
+      },
+      {
+        "resource_type_id": "CARES_ADDRINFO_RESULT",
+        "resource_kind": "c-ares.addrinfo.callback_result",
+        "identity_model": "LOGICAL_SLOT",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "Caller-owned non-NULL struct ares_addrinfo result delivered by a successful ares_getaddrinfo callback. Error or NULL callback results do not acquire this resource."
+      }
+    ],
+    "relation_types": [
+      {
+        "relation_type_id": "CARES_CHANNEL_OPERATION",
+        "relation_kind": "OWNERSHIP",
+        "source_resource_type_id": "CARES_CHANNEL",
+        "target_resource_type_id": "CARES_ASYNC_OPERATION",
+        "stateful": true,
+        "states": [
+          "ABSENT",
+          "PRESENT"
+        ],
+        "initial_states": [
+          "ABSENT"
+        ],
+        "cardinality": {
+          "source_min": 0,
+          "source_max": null,
+          "target_min": 0,
+          "target_max": 1
+        },
+        "description": "A pending asynchronous operation belongs to exactly one channel; the relation is removed when the operation completes, is cancelled, or is destroyed."
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "CARES_INIT",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_init",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "INIT_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            "ARES_SUCCESS"
+          ]
+        },
+        {
+          "return_class_id": "INIT_ERROR",
+          "operator": "NE",
+          "operands": [
+            "ARES_SUCCESS"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CARES_INIT_OPTIONS",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_init_options",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_LIBRARY_RUNTIME"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "INIT_OPTIONS_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            "ARES_SUCCESS"
+          ]
+        },
+        {
+          "return_class_id": "INIT_OPTIONS_ERROR",
+          "operator": "NE",
+          "operands": [
+            "ARES_SUCCESS"
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CARES_DESTROY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_destroy",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_CANCEL",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_cancel",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_GETADDRINFO",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_getaddrinfo",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_GETHOSTBYNAME",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_gethostbyname",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_QUERY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_query",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_SEARCH",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_search",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_PROCESS",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_process",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_PROCESS_FD",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_process_fd",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_FDS",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_fds",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_TIMEOUT",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_timeout",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "DRIVER_FUNCTION_EXIT",
+      "event_kind": "FUNCTION_EXIT",
+      "symbol_or_condition": "driver function exit",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_LIBRARY_INIT",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_library_init",
+      "affected_resource_type_ids": [
+        "CARES_LIBRARY_RUNTIME",
+        "CARES_LIBRARY_INIT_TOKEN"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "LIBRARY_INIT_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "LIBRARY_INIT_NON_SUCCESS",
+          "operator": "NE",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CARES_LIBRARY_CLEANUP",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_library_cleanup",
+      "affected_resource_type_ids": [
+        "CARES_LIBRARY_RUNTIME",
+        "CARES_LIBRARY_INIT_TOKEN"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_SET_SERVERS_CSV",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_set_servers_csv",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "SET_SERVERS_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "SET_SERVERS_NON_SUCCESS",
+          "operator": "NE",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CARES_QUERY_DNSREC",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_query_dnsrec",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "QUERY_DNSREC_SUCCESS",
+          "operator": "EQ",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "QUERY_DNSREC_NON_SUCCESS",
+          "operator": "NE",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "CARES_BUILD_USE_WINSOCK",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "qualified build defines USE_WINSOCK",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_LIBRARY_RUNTIME"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_LIBRARY_OTHER_INIT_TOKEN_REMAINS",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "after one ares_library_cleanup decrement, at least one other library initialization reference remains",
+      "affected_resource_type_ids": [
+        "CARES_LIBRARY_RUNTIME",
+        "CARES_LIBRARY_INIT_TOKEN"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "for the triggering asynchronous API call, the user callback is delivered synchronously before that API call returns",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_OPERATION_CALLBACK_DURING_PROCESS",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "the bound pending operation has its terminal user callback delivered during this ares_process or ares_process_fd call",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_OPERATION_PRESENT_AT_CANCEL_ENTRY",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "the bound pending operation belonged to channel->all_queries at entry to this ares_cancel call",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_OPERATION_OUTSTANDING_AT_DESTROY_ENTRY",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "the bound operation is still pending when ares_destroy begins destroying channel outstanding queries",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_CANCEL_CHANNEL_NULL",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "ares_cancel channel argument is NULL",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_OPERATION_TERMINAL_CALLBACK_DELIVERED",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "the bound pending asynchronous operation receives its ordinary terminal callback, independent of whether internal progress was driven by ares_process, ares_process_fd, ares_process_fds, or the qualified event-thread mechanism; explicit cancellation and destruction callbacks are excluded",
+      "affected_resource_type_ids": [
+        "CARES_CHANNEL",
+        "CARES_ASYNC_OPERATION"
+      ],
+      "affected_relation_type_ids": [
+        "CARES_CHANNEL_OPERATION"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_GETADDRINFO_CALLBACK_SUCCESS_NONNULL",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "ares_getaddrinfo terminal callback is delivered with status == ARES_SUCCESS and a non-NULL ares_addrinfo result",
+      "affected_resource_type_ids": [
+        "CARES_ADDRINFO_RESULT"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "CARES_FREEADDRINFO",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "ares_freeaddrinfo",
+      "affected_resource_type_ids": [
+        "CARES_ADDRINFO_RESULT"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    }
+  ],
+  "semantic_policy": {
+    "reasoning_model": {
+      "infeasible_path_handling": "EXCLUDE",
+      "join_operator": "UNION_OF_FEASIBLE_STATES",
+      "membership_sensitivity": "RELATION_MEMBERSHIP_SENSITIVE",
+      "ownership_sensitivity": "RESOURCE_OWNERSHIP_SENSITIVE",
+      "path_sensitivity": "PATH_SENSITIVE",
+      "return_sensitivity": "RETURN_PREDICATE_SENSITIVE",
+      "state_domain": "SET_OF_FEASIBLE_STATES",
+      "unknown_handling": "FIRST_CLASS_PRESERVE"
+    },
+    "verdict_aggregation": {
+      "unknown_must_not_collapse_to_valid": true,
+      "unknown_when": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION",
+      "valid_when": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT",
+      "violation_may_when": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE",
+      "violation_must_when": "ALL_FEASIBLE_PATHS_VIOLATE"
+    },
+    "verdict_vocabulary": [
+      "VALID",
+      "VIOLATION-MUST",
+      "VIOLATION-MAY",
+      "UNKNOWN"
+    ]
+  },
+  "semantic_rules": [
+    {
+      "rule_id": "CARES-R01-INIT-SUCCESS",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_INIT",
+            "allowed_return_class_ids": [
+              "INIT_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "A successfully initialized ares_channel requires ares_destroy."
+    },
+    {
+      "rule_id": "CARES-R01-INIT-FAILURE",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_INIT",
+            "allowed_return_class_ids": [
+              "INIT_ERROR"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ]
+    },
+    {
+      "rule_id": "CARES-R02-INIT-OPTIONS-SUCCESS",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_INIT_OPTIONS"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_INIT_OPTIONS",
+            "allowed_return_class_ids": [
+              "INIT_OPTIONS_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "A successfully initialized ares_channel requires ares_destroy."
+    },
+    {
+      "rule_id": "CARES-R02-INIT-OPTIONS-FAILURE",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_INIT_OPTIONS"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_INIT_OPTIONS",
+            "allowed_return_class_ids": [
+              "INIT_OPTIONS_ERROR"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ]
+    },
+    {
+      "rule_id": "CARES-R03-CANCEL",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_CANCEL"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CANCEL_CHANNEL_NON_NULL",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CANCEL_CHANNEL_NULL",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R04-GETADDRINFO",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_GETADDRINFO"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R05-GETHOSTBYNAME",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_GETHOSTBYNAME"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R06-QUERY",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_QUERY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R07-SEARCH",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_SEARCH"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E009"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R08-PROCESS",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_PROCESS"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R09-PROCESS-FD",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_PROCESS_FD"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R10-FDS",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_FDS"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E011"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R11-TIMEOUT",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_TIMEOUT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E012"
+      ],
+      "cleanup_responsibility": "The ares_channel remains caller-owned and live."
+    },
+    {
+      "rule_id": "CARES-R12-DESTROY",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "CARES_DESTROY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "ares_destroy terminates the modeled ares_channel lifetime."
+    },
+    {
+      "rule_id": "CARES-CORR-R01-LIBRARY-INIT-FIRST",
+      "semantic_container": "cares.library_runtime.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_LIBRARY_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "token",
+          "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "UNINITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_LIBRARY_INIT",
+            "allowed_return_class_ids": [
+              "LIBRARY_INIT_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "to_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "token",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010",
+        "E001"
+      ],
+      "cleanup_responsibility": "Each successful ares_library_init contributes one live logical reference."
+    },
+    {
+      "rule_id": "CARES-CORR-R02-LIBRARY-INIT-ADDITIONAL",
+      "semantic_container": "cares.library_runtime.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_LIBRARY_INIT"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "token",
+          "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_LIBRARY_INIT",
+            "allowed_return_class_ids": [
+              "LIBRARY_INIT_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "to_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "token",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010",
+        "E001"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R03-LIBRARY-CLEANUP-NONFINAL",
+      "semantic_container": "cares.library_runtime.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_LIBRARY_CLEANUP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "token",
+          "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "ANOTHER_INIT_REFERENCE_REMAINS",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_LIBRARY_OTHER_INIT_TOKEN_REMAINS",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "to_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "token",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R04-LIBRARY-CLEANUP-FINAL",
+      "semantic_container": "cares.library_runtime.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_LIBRARY_CLEANUP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "token",
+          "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "INITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "NO_OTHER_INIT_REFERENCE_REMAINS",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_LIBRARY_OTHER_INIT_TOKEN_REMAINS",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "to_states": [
+              "UNINITIALIZED"
+            ]
+          },
+          {
+            "resource_binding_id": "token",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "token",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R05-WINSOCK-INIT-OPTIONS-PREREQUISITE",
+      "semantic_container": "cares.library_runtime.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_INIT_OPTIONS"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "INITIALIZED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "USE_WINSOCK_BUILD",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_BUILD_USE_WINSOCK",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "to_states": [
+              "INITIALIZED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "runtime",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010",
+        "E006"
+      ],
+      "cleanup_responsibility": "This prerequisite is conditional on USE_WINSOCK. The qualified Linux build used by this study does not define USE_WINSOCK."
+    },
+    {
+      "rule_id": "CARES-CORR-R06-SET-SERVERS-CSV-LIVE",
+      "semantic_container": "cares.channel.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_SET_SERVERS_CSV"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E013",
+        "E001"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R07-GETADDRINFO-SYNC-COMPLETE",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_GETADDRINFO"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E004",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R08-GETADDRINFO-PENDING",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_GETADDRINFO"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "NO_CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E004",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R09-GETHOSTBYNAME-SYNC-COMPLETE",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_GETHOSTBYNAME"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E005",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R10-GETHOSTBYNAME-PENDING",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_GETHOSTBYNAME"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "NO_CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E005",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R11-QUERY-SYNC-COMPLETE",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_QUERY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R12-QUERY-PENDING",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_QUERY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "NO_CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R13-SEARCH-SYNC-COMPLETE",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_SEARCH"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E009",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R14-SEARCH-PENDING",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_SEARCH"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "NO_CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E009",
+        "E008",
+        "E007"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R15-QUERY-DNSREC-SYNC-COMPLETE",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_QUERY_DNSREC"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E008",
+        "E007",
+        "E001"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R16-QUERY-DNSREC-PENDING",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "CARES_QUERY_DNSREC"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "CARES_QUERY_DNSREC",
+            "allowed_return_class_ids": [
+              "QUERY_DNSREC_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "NO_CALLBACK_BEFORE_RETURN",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_CALLBACK_BEFORE_API_RETURN",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E008",
+        "E007",
+        "E001"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R17-PROCESS-CALLBACK-COMPLETION",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_OPERATION_TERMINAL_CALLBACK_DELIVERED"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "channel_operation",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "COMPLETED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E007",
+        "E015"
+      ]
+    },
+    {
+      "rule_id": "CARES-CORR-R18-CANCEL-ENTRY-PENDING-OPERATION",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_CANCEL"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "channel_operation",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "PRESENT_AT_CANCEL_ENTRY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_OPERATION_PRESENT_AT_CANCEL_ENTRY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "channel",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "CANCELLED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "channel",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E002",
+        "E007"
+      ],
+      "cleanup_responsibility": "Only operations present at ares_cancel entry are cancelled; operations enqueued by cancellation callbacks remain pending."
+    },
+    {
+      "rule_id": "CARES-CORR-R19-DESTROY-PENDING-OPERATION",
+      "semantic_container": "cares.async_operation.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_DESTROY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "OWNER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "MEMBER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "channel_operation",
+          "relation_type_id": "CARES_CHANNEL_OPERATION",
+          "source_resource_binding_id": "channel",
+          "target_resource_binding_id": "operation"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "channel_operation",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "OUTSTANDING_AT_DESTROY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "CARES_OPERATION_OUTSTANDING_AT_DESTROY_ENTRY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "operation",
+            "to_states": [
+              "DESTROYED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "channel_operation",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "operation",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E003",
+        "E007"
+      ],
+      "cleanup_responsibility": "Outstanding operation callback receives ARES_EDESTRUCTION before the channel reaches its released post-state."
+    },
+    {
+      "rule_id": "CARES-CORR-R20-GETADDRINFO-NONNULL-RESULT-ACQUIRE",
+      "semantic_container": "cares.addrinfo_result.lifecycle",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "CARES_GETADDRINFO_CALLBACK_SUCCESS_NONNULL"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "result",
+          "resource_type_id": "CARES_ADDRINFO_RESULT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "result",
+            "allowed_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "result",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "result",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E004",
+        "E001"
+      ],
+      "cleanup_responsibility": "Acquisition occurs only when the ares_getaddrinfo callback reports ARES_SUCCESS and supplies a non-NULL result. Error or NULL callback results establish no CARES_ADDRINFO_RESULT ownership."
+    },
+    {
+      "rule_id": "CARES-CORR-R21-FREEADDRINFO-RELEASE",
+      "semantic_container": "cares.addrinfo_result.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "CARES_FREEADDRINFO"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "result",
+          "resource_type_id": "CARES_ADDRINFO_RESULT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "result",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "result",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "result",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E014",
+        "E001"
+      ]
+    }
+  ],
+  "exit_obligations": [
+    {
+      "exit_obligation_id": "CARES-X01",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "channel",
+          "resource_type_id": "CARES_CHANNEL",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "channel",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "channel",
+          "allowed_states": [
+            "RELEASED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003",
+        "E006"
+      ]
+    },
+    {
+      "exit_obligation_id": "CARES-X02-PENDING-OPERATION-TERMINATION",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "operation",
+          "resource_type_id": "CARES_ASYNC_OPERATION",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "operation",
+            "allowed_states": [
+              "PENDING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "operation",
+          "allowed_states": [
+            "COMPLETED",
+            "CANCELLED",
+            "DESTROYED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E007",
+        "E002",
+        "E003"
+      ]
+    },
+    {
+      "exit_obligation_id": "CARES-X03-LIBRARY-RUNTIME-CLEANUP",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "runtime",
+          "resource_type_id": "CARES_LIBRARY_RUNTIME",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "runtime",
+            "allowed_states": [
+              "INITIALIZED"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "runtime",
+          "allowed_states": [
+            "UNINITIALIZED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010"
+      ]
+    },
+    {
+      "exit_obligation_id": "CARES-X04-LIBRARY-INIT-TOKEN-CLEANUP",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "token",
+          "resource_type_id": "CARES_LIBRARY_INIT_TOKEN",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "token",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "token",
+          "allowed_states": [
+            "RELEASED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E010"
+      ]
+    },
+    {
+      "exit_obligation_id": "CARES-X05-ADDRINFO-RESULT-RELEASE",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "result",
+          "resource_type_id": "CARES_ADDRINFO_RESULT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "result",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "result",
+          "allowed_states": [
+            "RELEASED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E004",
+        "E014",
+        "E001"
+      ]
+    }
+  ],
+  "semantic_accounting": {
+    "inventory": {
+      "rule_count": 35,
+      "exit_obligation_count": 5,
+      "semantic_container_count": 7,
+      "representation_policy_field_count": 16,
+      "losslessness_requirement_count": 16
+    },
+    "forward_complete": true,
+    "reverse_complete": true,
+    "forward_accounting": [
+      {
+        "source_unit_id": "RESOURCE:CARES_CHANNEL",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/0"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:CARES_ASYNC_OPERATION",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/1"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:CARES_LIBRARY_RUNTIME",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/2"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:CARES_LIBRARY_INIT_TOKEN",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/3"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:CARES_ADDRINFO_RESULT",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/4"
+        ]
+      },
+      {
+        "source_unit_id": "RELATION:CARES_CHANNEL_OPERATION",
+        "source_unit_kind": "RELATION",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/relation_types/0"
+        ]
+      },
+      {
+        "source_unit_id": "POLICY:CORE",
+        "source_unit_kind": "POLICY",
+        "source_container": "semantic_policy",
+        "schema_carriers": [
+          "/semantic_policy"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R01-INIT-SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/0"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R01-INIT-FAILURE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/1"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R02-INIT-OPTIONS-SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/2"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R02-INIT-OPTIONS-FAILURE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/3"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R03-CANCEL",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/4"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R04-GETADDRINFO",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/5"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R05-GETHOSTBYNAME",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/6"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R06-QUERY",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/7"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R07-SEARCH",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/8"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R08-PROCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/9"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R09-PROCESS-FD",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/10"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R10-FDS",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/11"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R11-TIMEOUT",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/12"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-R12-DESTROY",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/13"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R01-LIBRARY-INIT-FIRST",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.library_runtime.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/14"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R02-LIBRARY-INIT-ADDITIONAL",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.library_runtime.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/15"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R03-LIBRARY-CLEANUP-NONFINAL",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.library_runtime.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/16"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R04-LIBRARY-CLEANUP-FINAL",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.library_runtime.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/17"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R05-WINSOCK-INIT-OPTIONS-PREREQUISITE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.library_runtime.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/18"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R06-SET-SERVERS-CSV-LIVE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.channel.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/19"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R07-GETADDRINFO-SYNC-COMPLETE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/20"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R08-GETADDRINFO-PENDING",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/21"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R09-GETHOSTBYNAME-SYNC-COMPLETE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/22"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R10-GETHOSTBYNAME-PENDING",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/23"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R11-QUERY-SYNC-COMPLETE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/24"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R12-QUERY-PENDING",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/25"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R13-SEARCH-SYNC-COMPLETE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/26"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R14-SEARCH-PENDING",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/27"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R15-QUERY-DNSREC-SYNC-COMPLETE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/28"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R16-QUERY-DNSREC-PENDING",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/29"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R17-PROCESS-CALLBACK-COMPLETION",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/30"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R18-CANCEL-ENTRY-PENDING-OPERATION",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/31"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R19-DESTROY-PENDING-OPERATION",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.async_operation.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/32"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R20-GETADDRINFO-NONNULL-RESULT-ACQUIRE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.addrinfo_result.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/33"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:CARES-CORR-R21-FREEADDRINFO-RELEASE",
+        "source_unit_kind": "RULE",
+        "source_container": "cares.addrinfo_result.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/34"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:CARES-X01",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/0"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:CARES-X02-PENDING-OPERATION-TERMINATION",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/1"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:CARES-X03-LIBRARY-RUNTIME-CLEANUP",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/2"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:CARES-X04-LIBRARY-INIT-TOKEN-CLEANUP",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/3"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:CARES-X05-ADDRINFO-RESULT-RELEASE",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/4"
+        ]
+      }
+    ],
+    "reverse_accounting": [
+      {
+        "schema_carrier": "/resource_model/resource_types/0",
+        "source_unit_ids": [
+          "RESOURCE:CARES_CHANNEL"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/1",
+        "source_unit_ids": [
+          "RESOURCE:CARES_ASYNC_OPERATION"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/2",
+        "source_unit_ids": [
+          "RESOURCE:CARES_LIBRARY_RUNTIME"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/3",
+        "source_unit_ids": [
+          "RESOURCE:CARES_LIBRARY_INIT_TOKEN"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/4",
+        "source_unit_ids": [
+          "RESOURCE:CARES_ADDRINFO_RESULT"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/relation_types/0",
+        "source_unit_ids": [
+          "RELATION:CARES_CHANNEL_OPERATION"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_policy",
+        "source_unit_ids": [
+          "POLICY:CORE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/0",
+        "source_unit_ids": [
+          "RULE:CARES-R01-INIT-SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/1",
+        "source_unit_ids": [
+          "RULE:CARES-R01-INIT-FAILURE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/2",
+        "source_unit_ids": [
+          "RULE:CARES-R02-INIT-OPTIONS-SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/3",
+        "source_unit_ids": [
+          "RULE:CARES-R02-INIT-OPTIONS-FAILURE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/4",
+        "source_unit_ids": [
+          "RULE:CARES-R03-CANCEL"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/5",
+        "source_unit_ids": [
+          "RULE:CARES-R04-GETADDRINFO"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/6",
+        "source_unit_ids": [
+          "RULE:CARES-R05-GETHOSTBYNAME"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/7",
+        "source_unit_ids": [
+          "RULE:CARES-R06-QUERY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/8",
+        "source_unit_ids": [
+          "RULE:CARES-R07-SEARCH"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/9",
+        "source_unit_ids": [
+          "RULE:CARES-R08-PROCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/10",
+        "source_unit_ids": [
+          "RULE:CARES-R09-PROCESS-FD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/11",
+        "source_unit_ids": [
+          "RULE:CARES-R10-FDS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/12",
+        "source_unit_ids": [
+          "RULE:CARES-R11-TIMEOUT"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/13",
+        "source_unit_ids": [
+          "RULE:CARES-R12-DESTROY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/14",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R01-LIBRARY-INIT-FIRST"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/15",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R02-LIBRARY-INIT-ADDITIONAL"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/16",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R03-LIBRARY-CLEANUP-NONFINAL"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/17",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R04-LIBRARY-CLEANUP-FINAL"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/18",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R05-WINSOCK-INIT-OPTIONS-PREREQUISITE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/19",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R06-SET-SERVERS-CSV-LIVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/20",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R07-GETADDRINFO-SYNC-COMPLETE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/21",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R08-GETADDRINFO-PENDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/22",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R09-GETHOSTBYNAME-SYNC-COMPLETE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/23",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R10-GETHOSTBYNAME-PENDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/24",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R11-QUERY-SYNC-COMPLETE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/25",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R12-QUERY-PENDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/26",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R13-SEARCH-SYNC-COMPLETE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/27",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R14-SEARCH-PENDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/28",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R15-QUERY-DNSREC-SYNC-COMPLETE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/29",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R16-QUERY-DNSREC-PENDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/30",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R17-PROCESS-CALLBACK-COMPLETION"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/31",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R18-CANCEL-ENTRY-PENDING-OPERATION"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/32",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R19-DESTROY-PENDING-OPERATION"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/33",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R20-GETADDRINFO-NONNULL-RESULT-ACQUIRE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/34",
+        "source_unit_ids": [
+          "RULE:CARES-CORR-R21-FREEADDRINFO-RELEASE"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/0",
+        "source_unit_ids": [
+          "EXIT:CARES-X01"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/1",
+        "source_unit_ids": [
+          "EXIT:CARES-X02-PENDING-OPERATION-TERMINATION"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/2",
+        "source_unit_ids": [
+          "EXIT:CARES-X03-LIBRARY-RUNTIME-CLEANUP"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/3",
+        "source_unit_ids": [
+          "EXIT:CARES-X04-LIBRARY-INIT-TOKEN-CLEANUP"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/4",
+        "source_unit_ids": [
+          "EXIT:CARES-X05-ADDRINFO-RESULT-RELEASE"
+        ]
+      }
+    ]
+  }
+}

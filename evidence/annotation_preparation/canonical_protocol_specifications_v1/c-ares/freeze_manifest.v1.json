@@ -1,0 +1,27 @@
+{
+  "library": "c-ares",
+  "status": "FROZEN_CANONICAL_CARES_SPECIFICATION",
+  "canonical_specification": {
+    "path": "config/protocol_specifications/c-ares.json",
+    "specification_id": "cares.channel-lifecycle.v2.corrective2",
+    "file_sha256": "60f35919559d434065eaefc6fa28dd218eb3ead934c2efa0e89647809ccd25d9",
+    "content_sha256": "535e87750d82ba81736e78e19e953f06524355bffc85e6757c9f881ca103ac1c"
+  },
+  "finalization_record": {
+    "path": "evidence/annotation_preparation/canonical_protocol_specifications_v1/c-ares/finalization_record.v1.json",
+    "sha256": "e2c137a9438f3fb0d714bdfccc4d4e0c183ee9a0a3629344c0dc94b5214f511d"
+  },
+  "freeze_properties": {
+    "byte_identical_to_human_approved_candidate": true,
+    "read_only": true,
+    "open_blocking_findings": 0,
+    "canonical_content_modified_after_human_review": false
+  },
+  "downstream_authorization": {
+    "analyzer_execution": false,
+    "baseline_execution": false,
+    "mutation": false,
+    "repair": false
+  },
+  "next": "UPDATE_HELDOUT_PROTOCOL_STATUS"
+}
