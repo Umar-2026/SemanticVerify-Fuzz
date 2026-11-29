@@ -1,0 +1,2 @@
+6a0f66912b00f611c61278f31dbc8dbee99f2a57e934ccc933c77d4f62c7ab23  libtiff Protocol Specification V2 Approve.md
+90a6d315bc6ea40a653fb7152c55110acc99d1e6707bbf845b4d129e765339b6  libtiff Corrective Successor V4 approve.md

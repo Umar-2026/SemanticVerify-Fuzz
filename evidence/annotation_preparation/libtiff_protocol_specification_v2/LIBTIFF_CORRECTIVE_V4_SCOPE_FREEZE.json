@@ -1,0 +1,42 @@
+{
+  "stage": "libtiff_corrective_v4_scope_freeze",
+  "date": "2026-11-25",
+  "predecessor": {
+    "specification_id": "libtiff.handle-lifecycle.v2.corrective1",
+    "candidate_file_sha256": "cee89e9e5a2451b13957286ac4921e987b97e3af7524e50ee4b38ed79f7a078b",
+    "candidate_content_sha256": "6cfe4d13eb724f7b2cd5fc9bb7aadd77f090b50274dc9fb14b2b046885284b54",
+    "review_zip_sha256": "e2296a96a8bf64a6cda63e04d61200f6b567349621324db8c3749f989ff55bb1",
+    "human_rereview_v3_lock_sha256": "fbfa26e1d9a0ef84ba6b66b5cc9d6dceed41ff28de76e1829f978e77b5bb6a75",
+    "exact_structure_preflight_sha256": "b0af4e41fad5712cb69e788dcb3d3d24b4628f05ea5c5a01fdf77a86d8dacfa4"
+  },
+  "human_decision": "REVISION_REQUIRED",
+  "rejected": false,
+  "open_checks": [
+    "LT06",
+    "LT07",
+    "LT10",
+    "LT13"
+  ],
+  "authorized_changes_only": [
+    "Replace public-success-tied write-phase semantics with TIFF_WRITE_READY-based phase transition.",
+    "Split public write failures so PREWRITE is preserved only when TIFF_WRITE_READY was not reached.",
+    "Model source-supported TIFFReadDirectory/TIFFWriteDirectory/TIFFSetDirectory phase-reset points as path-sensitive WRITING/PREWRITE to PREWRITE transitions.",
+    "Update only libtiff S02/S08 coverage references required by the corrected write rules.",
+    "Mechanical semantic-accounting, candidate identity/hash, package and review-governance updates required by this successor."
+  ],
+  "locked_prior_pass_checks": [
+    "LT01",
+    "LT02",
+    "LT03",
+    "LT04",
+    "LT05",
+    "LT08",
+    "LT09",
+    "LT11",
+    "LT12",
+    "LT14"
+  ],
+  "canonical_write_authorized": false,
+  "analyzer_execution_authorized": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+}

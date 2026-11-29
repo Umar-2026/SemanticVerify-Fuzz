@@ -1,0 +1,41 @@
+{
+  "library": "libtiff",
+  "stage": "canonical_finalization_v4",
+  "status": "CLOSED_AND_FROZEN",
+  "finalization_date": "2026-11-25",
+  "approved_source": {
+    "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+    "candidate_path": "/openbayes/home/semanticverify-fuzz-research/evidence/annotation_preparation/libtiff_protocol_specification_v2/corrective_review_package_v4/03_libtiff_protocol_specification_v2.CORRECTIVE_REVIEW_CANDIDATE_V4.json",
+    "candidate_file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+    "candidate_content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d"
+  },
+  "human_approval_lock_sha256": "295091ab9d99b551fca95c3ebe86b93b781fdc653c12ba559ca98c0b2d817fd7",
+  "adoption_decision_sha256": "d672929719b9dc3bb1259f6378f7c96e4d9282855c5a6585bb85b4d3a7ae78d2",
+  "canonical": {
+    "path": "config/protocol_specifications/libtiff.json",
+    "file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+    "content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+    "byte_identical_to_approved_candidate": true,
+    "content_identical_to_approved_candidate": true
+  },
+  "post_materialization_audit": {
+    "candidate_file_hash_match": "PASS",
+    "candidate_content_hash_match": "PASS",
+    "canonical_file_hash_match": "PASS",
+    "canonical_content_hash_match": "PASS",
+    "byte_identity": "PASS"
+  },
+  "immutability": {
+    "approved_v4_candidate_modified": false,
+    "human_review_modified": false,
+    "adoption_decision_modified": false
+  },
+  "execution_boundary": {
+    "generated_driver_content_read": false,
+    "gold_labels_read": false,
+    "analyzer_output_read": false,
+    "analyzer_execution": false,
+    "power_primary_action": "NONE_BACKGROUND_CONTINUES"
+  },
+  "next": "LIBTIFF_PROTOCOL_CLOSED_AND_FROZEN__CONTINUE_REMAINING_HELD_OUT_PROTOCOL_GATES"
+}

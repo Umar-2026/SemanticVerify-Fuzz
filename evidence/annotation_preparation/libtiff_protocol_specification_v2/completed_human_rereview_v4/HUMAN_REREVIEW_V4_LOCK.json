@@ -1,0 +1,55 @@
+{
+  "library": "libtiff",
+  "stage": "corrective_successor_v4_independent_human_rereview",
+  "status": "HUMAN_REREVIEW_COMPLETE_APPROVED",
+  "reviewer": {
+    "identity_name": "Danish Ali",
+    "affiliation": "Independent human review",
+    "review_date": "2026-11-25",
+    "conflict_disclosure": "No known conflict",
+    "independence_declaration": "YES",
+    "form_signature_name": "Danish Ali",
+    "human_countersignature": "Danish Ali"
+  },
+  "review_target": {
+    "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+    "candidate_file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+    "candidate_content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+    "review_zip_sha256": "933cc0924011d24957b58d794a72a41f8bb7e72db91527dd0c3b51a98beda8fd",
+    "scope_freeze_sha256": "1f86b6f112d32c1d3153fd257690819c174f557841787cf06af0c5211b3a5077",
+    "package_manifest_sha256": "f95dfa2d47c669934f6fb333a5566184e592320a69b62561a8a16369d5468a6f",
+    "ready_lock_sha256": "520816f389af43906c384391b4fb12fe6b4dba0b7bffa151adb4b54ad95832d7"
+  },
+  "returned_human_evidence": {
+    "form_file": "LIBTIFF_CORRECTIVE_V4_HUMAN_REREVIEW_FORM.md",
+    "form_sha256": "6a0f66912b00f611c61278f31dbc8dbee99f2a57e934ccc933c77d4f62c7ab23",
+    "report_file": "LIBTIFF_CORRECTIVE_V4_HUMAN_REREVIEW_REPORT.md",
+    "report_sha256": "90a6d315bc6ea40a653fb7152c55110acc99d1e6707bbf845b4d129e765339b6",
+    "checksum_receipt_file": "LIBTIFF_CORRECTIVE_V4_HUMAN_REREVIEW_CHECKSUM_RECEIPT.md",
+    "checksum_receipt_sha256": "f874f6de084d69492100e034b8ec0940b385730bb7f482368dbdfde886e8d269",
+    "checksum_receipt_reconciled": true
+  },
+  "check_results": {
+    "LT01": "PASS",
+    "LT02": "PASS",
+    "LT03": "PASS",
+    "LT04": "PASS",
+    "LT05": "PASS",
+    "LT06": "PASS",
+    "LT07": "PASS",
+    "LT08": "PASS",
+    "LT09": "PASS",
+    "LT10": "PASS",
+    "LT11": "PASS",
+    "LT12": "PASS",
+    "LT13": "PASS",
+    "LT14": "PASS"
+  },
+  "overall_decision": "APPROVE",
+  "rejected": false,
+  "open_blocking_findings": 0,
+  "canonical_materialization_authorized_by_human_review": false,
+  "canonical_materialization_executed": false,
+  "analyzer_execution": false,
+  "next": "SEPARATE_ADOPTION_DECISION"
+}

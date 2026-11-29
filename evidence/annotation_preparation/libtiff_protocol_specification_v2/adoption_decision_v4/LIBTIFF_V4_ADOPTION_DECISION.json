@@ -1,0 +1,41 @@
+{
+  "library": "libtiff",
+  "stage": "corrective_successor_v4_adoption_decision",
+  "decision_date": "2026-11-25",
+  "decision": "ADOPT_FOR_CANONICAL_MATERIALIZATION",
+  "basis": {
+    "independent_human_rereview": "APPROVE",
+    "focused_checks_passed": 14,
+    "focused_checks_total": 14,
+    "open_blocking_findings": 0,
+    "checksum_receipt_reconciled": true,
+    "candidate_schema_and_hash_validation": "PASS",
+    "bounded_successor_scope": "PASS"
+  },
+  "approved_candidate": {
+    "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+    "file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+    "content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+    "review_zip_sha256": "933cc0924011d24957b58d794a72a41f8bb7e72db91527dd0c3b51a98beda8fd",
+    "scope_freeze_sha256": "1f86b6f112d32c1d3153fd257690819c174f557841787cf06af0c5211b3a5077",
+    "package_manifest_sha256": "f95dfa2d47c669934f6fb333a5566184e592320a69b62561a8a16369d5468a6f",
+    "ready_lock_sha256": "520816f389af43906c384391b4fb12fe6b4dba0b7bffa151adb4b54ad95832d7"
+  },
+  "human_approval_lock_sha256": "295091ab9d99b551fca95c3ebe86b93b781fdc653c12ba559ca98c0b2d817fd7",
+  "materialization_contract": {
+    "must_be_byte_identical_to_approved_candidate": true,
+    "must_preserve_content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+    "must_not_modify_reviewed_candidate": true,
+    "canonical_target_path_must_be_resolved_and_verified_before_write": true,
+    "post_materialization_identity_audit_required": true,
+    "final_freeze_required": true
+  },
+  "canonical_materialization_authorized": true,
+  "canonical_materialization_executed": false,
+  "analyzer_execution_authorized_by_this_decision": false,
+  "generated_driver_content_read": false,
+  "gold_labels_read": false,
+  "analyzer_output_read": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "MATERIALIZE_BYTE_IDENTICAL_APPROVED_V4_AS_CANONICAL_LIBTIFF_AND_FREEZE"
+}

@@ -1,0 +1,5783 @@
+{
+  "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+  "library": "libtiff",
+  "library_revision": "d01a94be176f5f6a87f7ee1c0b32e65416aa2b4d",
+  "schema_version": "2.0.0",
+  "author": "Umar",
+  "reviewer": "PENDING_EXTERNAL_INDEPENDENT_LIBTIFF_V4_REREVIEW",
+  "creation_date": "2026-11-25",
+  "freeze_date": "2026-11-25",
+  "content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+  "provenance": [
+    {
+      "evidence_id": "E001",
+      "source_type": "PUBLIC_HEADER",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tiffio.h",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Public API declarations for TIFF handles and operations.",
+      "content_sha256": "03ed4a148b230ae5ae3636b07b66e97d55956f9a13c4baf98ed707fc7e712f5e"
+    },
+    {
+      "evidence_id": "E002",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_open.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned generic implementation source for _TIFFgetMode, TIFFClientOpen/TIFFClientOpenExt, TIFF handle mode storage, clientdata and callback storage, and client-open failure cleanup.",
+      "content_sha256": "d536531e0323cc007982e8ec10d4cae03b984f19523d1b3e66dd60a7f33ce959"
+    },
+    {
+      "evidence_id": "E003",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_close.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for TIFFClose lifecycle cleanup.",
+      "content_sha256": "c08aa975b642b5034962d1dbdbadc944c979843764de4ce440055ccc72be57a1"
+    },
+    {
+      "evidence_id": "E004",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_read.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for scanline, strip, and tile read operations.",
+      "content_sha256": "332043d298faf86609a1e07eed21fb4da95b0e42d2df0af43e7e25cd2578997e"
+    },
+    {
+      "evidence_id": "E005",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_write.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for scanline, strip, and tile write operations.",
+      "content_sha256": "2d970aacf60e6e6e884353361c1e781c2fe5f90fdd2fe1aaee7cf93863e53f78"
+    },
+    {
+      "evidence_id": "E006",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_dir.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for directory and field operations.",
+      "content_sha256": "633bede16c3b1829d8ded69c97be9dd16d976121eed99ab8ccacf707d14625db"
+    },
+    {
+      "evidence_id": "E007",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_dirread.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for TIFFReadDirectory behavior.",
+      "content_sha256": "9a9220abd10e952c5147207461725630ccd9a0886e157ccabbe8c5a3006445fe"
+    },
+    {
+      "evidence_id": "E008",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "/openbayes/home/svf-gate1c-build-qualification-v1/src/libtiff/libtiff/tif_dirwrite.c",
+      "retrieval_date": "2026-11-24",
+      "quoted_or_paraphrased_rationale": "Pinned implementation evidence for TIFFWriteDirectory behavior.",
+      "content_sha256": "6c0fa9956a82abe68c5eb517c36bbfaafd6eed4d04af6aae85797b5d3ada52c2"
+    },
+    {
+      "evidence_id": "E009",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "libtiff/tif_unix.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "b731c27df24670eaae8fe42abdfef118c4a344e10cd9901ca3df87952eb9bf7e",
+      "quoted_or_paraphrased_rationale": "Pinned Unix platform implementation of TIFFOpen/TIFFOpenExt and TIFFFdOpen/TIFFFdOpenExt, including OS descriptor acquisition, delegation, and descriptor cleanup when TIFF handle creation fails."
+    },
+    {
+      "evidence_id": "E010",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "libtiff/tiffiop.h",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "45f09bf096c43a776456e23045ade192d9b20adbdbaaa20bd14df0570ea7d668",
+      "quoted_or_paraphrased_rationale": "Pinned internal structure and helper declarations supporting mode, clientdata/callback, and write-phase interpretation."
+    },
+    {
+      "evidence_id": "E011",
+      "source_type": "PINNED_IMPLEMENTATION_SOURCE",
+      "path_or_url": "libtiff/tif_strip.c",
+      "retrieval_date": "2026-11-24",
+      "content_sha256": "30796199aec3fa7f6c37386cf464ca5941701bf90e77a70c52a6cf0dd00a1757",
+      "quoted_or_paraphrased_rationale": "Pinned implementation source for TIFFScanlineSize64 and TIFFScanlineSize, used by frozen libtiff scenario S06."
+    }
+  ],
+  "resource_model": {
+    "resource_types": [
+      {
+        "resource_type_id": "TIFF_HANDLE",
+        "resource_kind": "TIFF_POINTER",
+        "identity_model": "SYMBOLIC_HANDLE",
+        "states": [
+          "UNACQUIRED",
+          "LIVE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNACQUIRED"
+        ],
+        "permitted_exit_states": [
+          "UNACQUIRED",
+          "RELEASED"
+        ],
+        "ownership_tracking": "TRACKED",
+        "description": "A TIFF* handle returned by TIFFOpen or TIFFClientOpen and released by TIFFClose."
+      },
+      {
+        "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+        "resource_kind": "libtiff.handle_access_capability",
+        "identity_model": "LOGICAL_SLOT",
+        "states": [
+          "UNBOUND",
+          "READ_ONLY",
+          "READ_WRITE",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNBOUND"
+        ],
+        "permitted_exit_states": [
+          "UNBOUND",
+          "RELEASED"
+        ],
+        "ownership_tracking": "NOT_TRACKED",
+        "description": "Per-handle access capability derived from the resolved open mode. Public frozen TIFFOpen/TIFFClientOpen scenarios distinguish read-only from read-write capability."
+      },
+      {
+        "resource_type_id": "TIFF_WRITE_PHASE",
+        "resource_kind": "libtiff.current_directory_write_phase",
+        "identity_model": "LOGICAL_SLOT",
+        "states": [
+          "UNBOUND",
+          "PREWRITE",
+          "WRITING",
+          "RELEASED"
+        ],
+        "initial_states": [
+          "UNBOUND"
+        ],
+        "permitted_exit_states": [
+          "UNBOUND",
+          "RELEASED"
+        ],
+        "ownership_tracking": "NOT_TRACKED",
+        "description": "Per-handle modeled current-directory write phase. PREWRITE becomes WRITING when TIFF_BEENWRITING is already set or TIFFWriteCheck successfully reaches its readiness transition. A later public write failure does not undo WRITING. Directory paths that clear TIFF_BEENWRITING reset the current-directory phase to PREWRITE when the source reset point is reached."
+      },
+      {
+        "resource_type_id": "TIFF_CLIENT_CONTEXT",
+        "resource_kind": "libtiff.clientdata_callback_context",
+        "identity_model": "OBJECT_INSTANCE",
+        "states": [
+          "CALLER_RESPONSIBLE",
+          "BOUND_VALID",
+          "CLOSE_CALLBACK_INVOKED"
+        ],
+        "initial_states": [
+          "CALLER_RESPONSIBLE"
+        ],
+        "permitted_exit_states": [
+          "CALLER_RESPONSIBLE",
+          "CLOSE_CALLBACK_INVOKED"
+        ],
+        "ownership_tracking": "NOT_TRACKED",
+        "description": "TIFFClientOpen clientdata plus callback-lifetime context. On failed client open, responsibility remains with the caller. On success, the context must remain valid until TIFFClose invokes the stored close callback."
+      }
+    ],
+    "relation_types": [
+      {
+        "relation_type_id": "TIFF_HANDLE_ACCESS",
+        "relation_kind": "ASSOCIATION",
+        "source_resource_type_id": "TIFF_HANDLE",
+        "target_resource_type_id": "TIFF_ACCESS_CAPABILITY",
+        "stateful": true,
+        "states": [
+          "ABSENT",
+          "PRESENT"
+        ],
+        "initial_states": [
+          "ABSENT"
+        ],
+        "cardinality": {
+          "source_min": 0,
+          "source_max": 1,
+          "target_min": 0,
+          "target_max": 1
+        },
+        "description": "Associates one resolved access capability with one live TIFF handle."
+      },
+      {
+        "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+        "relation_kind": "ASSOCIATION",
+        "source_resource_type_id": "TIFF_HANDLE",
+        "target_resource_type_id": "TIFF_WRITE_PHASE",
+        "stateful": true,
+        "states": [
+          "ABSENT",
+          "PRESENT"
+        ],
+        "initial_states": [
+          "ABSENT"
+        ],
+        "cardinality": {
+          "source_min": 0,
+          "source_max": 1,
+          "target_min": 0,
+          "target_max": 1
+        },
+        "description": "Associates the modeled data-write phase with a read-write TIFF handle."
+      },
+      {
+        "relation_type_id": "TIFF_HANDLE_CLIENT_CONTEXT",
+        "relation_kind": "DEPENDENCY",
+        "source_resource_type_id": "TIFF_HANDLE",
+        "target_resource_type_id": "TIFF_CLIENT_CONTEXT",
+        "stateful": true,
+        "states": [
+          "ABSENT",
+          "PRESENT"
+        ],
+        "initial_states": [
+          "ABSENT"
+        ],
+        "cardinality": {
+          "source_min": 0,
+          "source_max": 1,
+          "target_min": 0,
+          "target_max": 1
+        },
+        "description": "A TIFFClientOpen handle depends on its clientdata and callbacks remaining valid until TIFFClose invokes the close callback."
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "TIFF_OPEN",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFOpen",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "OPEN_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "OPEN_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_CLIENT_OPEN",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFClientOpen",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE",
+        "TIFF_CLIENT_CONTEXT"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE",
+        "TIFF_HANDLE_CLIENT_CONTEXT"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "CLIENT_OPEN_NON_NULL",
+          "operator": "IS_NON_NULL",
+          "operands": []
+        },
+        {
+          "return_class_id": "CLIENT_OPEN_NULL",
+          "operator": "IS_NULL",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_CLOSE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFClose",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE",
+        "TIFF_CLIENT_CONTEXT"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE",
+        "TIFF_HANDLE_CLIENT_CONTEXT"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_READ_SCANLINE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFReadScanline",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "READ_SCANLINE_SUCCESS",
+          "operator": "NE",
+          "operands": [
+            -1
+          ]
+        },
+        {
+          "return_class_id": "READ_SCANLINE_FAILURE",
+          "operator": "EQ",
+          "operands": [
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_READ_ENCODED_STRIP",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFReadEncodedStrip",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "READ_STRIP_SUCCESS",
+          "operator": "GE",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "READ_STRIP_FAILURE",
+          "operator": "LT",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_READ_ENCODED_TILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFReadEncodedTile",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "READ_TILE_SUCCESS",
+          "operator": "GE",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "READ_TILE_FAILURE",
+          "operator": "LT",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_WRITE_SCANLINE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFWriteScanline",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "WRITE_SCANLINE_SUCCESS",
+          "operator": "NE",
+          "operands": [
+            -1
+          ]
+        },
+        {
+          "return_class_id": "WRITE_SCANLINE_FAILURE",
+          "operator": "EQ",
+          "operands": [
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_WRITE_ENCODED_STRIP",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFWriteEncodedStrip",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "WRITE_STRIP_SUCCESS",
+          "operator": "GE",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "WRITE_STRIP_FAILURE",
+          "operator": "LT",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_WRITE_ENCODED_TILE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFWriteEncodedTile",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "WRITE_TILE_SUCCESS",
+          "operator": "GE",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "WRITE_TILE_FAILURE",
+          "operator": "LT",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_READ_DIRECTORY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFReadDirectory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_WRITE_DIRECTORY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFWriteDirectory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_CREATE_DIRECTORY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFCreateDirectory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_SET_DIRECTORY",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFSetDirectory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_GET_FIELD",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFGetField",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_SET_FIELD",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFSetField",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": [
+        {
+          "return_class_id": "SET_FIELD_TRUE",
+          "operator": "BOOLEAN_TRUE",
+          "operands": []
+        },
+        {
+          "return_class_id": "SET_FIELD_FALSE",
+          "operator": "BOOLEAN_FALSE",
+          "operands": []
+        }
+      ]
+    },
+    {
+      "event_id": "DRIVER_FUNCTION_EXIT",
+      "event_kind": "FUNCTION_EXIT",
+      "symbol_or_condition": "driver function exit",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_SCANLINE_SIZE",
+      "event_kind": "API_CALL",
+      "symbol_or_condition": "TIFFScanlineSize",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": [
+        {
+          "return_class_id": "SCANLINE_SIZE_POSITIVE",
+          "operator": "GT",
+          "operands": [
+            0
+          ]
+        },
+        {
+          "return_class_id": "SCANLINE_SIZE_NONPOSITIVE",
+          "operator": "LE",
+          "operands": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "event_id": "TIFF_MODE_READ_ONLY",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "resolved TIFF open mode is O_RDONLY ('r' without '+')",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_MODE_READ_WRITE",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "resolved TIFF open mode is O_RDWR or O_RDWR|O_CREAT ('r+','w','a')",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_ACCESS_CAPABILITY",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_ACCESS",
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_LAYOUT_STRIP_COMPATIBLE",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "current image organization is non-tiled for scanline/strip operation",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_LAYOUT_TILE_COMPATIBLE",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "current image organization is tiled for tile operation",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE"
+      ],
+      "affected_relation_type_ids": [],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_WRITE_READY",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "TIFF_BEENWRITING is already set or TIFFWriteCheck succeeds",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_SET_FIELD_ALLOWED",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "tag is changeable under OkToChangeTag: pre-write, ImageLength, or field_oktochange",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_READ_DIRECTORY_PHASE_RESET_REACHED",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "TIFFReadDirectory execution reaches the source point that clears TIFF_BEENWRITING before installing/processing the new directory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_WRITE_DIRECTORY_PHASE_RESET_REACHED",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "TIFFWriteDirectory execution reaches the completed-directory source point that clears TIFF_BEENWRITING before establishing the next directory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    },
+    {
+      "event_id": "TIFF_SET_DIRECTORY_PHASE_RESET_REACHED",
+      "event_kind": "BRANCH",
+      "symbol_or_condition": "TIFFSetDirectory reaches the directory-read path point that clears TIFF_BEENWRITING for the selected directory",
+      "affected_resource_type_ids": [
+        "TIFF_HANDLE",
+        "TIFF_WRITE_PHASE"
+      ],
+      "affected_relation_type_ids": [
+        "TIFF_HANDLE_WRITE_PHASE"
+      ],
+      "return_classes": []
+    }
+  ],
+  "semantic_policy": {
+    "reasoning_model": {
+      "infeasible_path_handling": "EXCLUDE",
+      "join_operator": "UNION_OF_FEASIBLE_STATES",
+      "membership_sensitivity": "RELATION_MEMBERSHIP_SENSITIVE",
+      "ownership_sensitivity": "RESOURCE_OWNERSHIP_SENSITIVE",
+      "path_sensitivity": "PATH_SENSITIVE",
+      "return_sensitivity": "RETURN_PREDICATE_SENSITIVE",
+      "state_domain": "SET_OF_FEASIBLE_STATES",
+      "unknown_handling": "FIRST_CLASS_PRESERVE"
+    },
+    "verdict_aggregation": {
+      "unknown_must_not_collapse_to_valid": true,
+      "unknown_when": "EVIDENCE_OR_MODEL_INSUFFICIENT_FOR_SAFE_CLASSIFICATION",
+      "valid_when": "NO_FEASIBLE_PATH_VIOLATES_AND_EVIDENCE_SUFFICIENT",
+      "violation_may_when": "SOME_BUT_NOT_ALL_FEASIBLE_PATHS_VIOLATE",
+      "violation_must_when": "ALL_FEASIBLE_PATHS_VIOLATE"
+    },
+    "verdict_vocabulary": [
+      "VALID",
+      "VIOLATION-MUST",
+      "VIOLATION-MAY",
+      "UNKNOWN"
+    ]
+  },
+  "semantic_rules": [
+    {
+      "rule_id": "LIBTIFF-R01-OPEN-SUCCESS",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_OPEN",
+            "allowed_return_class_ids": [
+              "OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E009"
+      ],
+      "cleanup_responsibility": "A successfully returned TIFF* handle requires TIFFClose."
+    },
+    {
+      "rule_id": "LIBTIFF-R01-OPEN-FAILURE",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_OPEN",
+            "allowed_return_class_ids": [
+              "OPEN_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E009"
+      ]
+    },
+    {
+      "rule_id": "LIBTIFF-R02-CLIENTOPEN-SUCCESS",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_CLIENT_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_CLIENT_OPEN",
+            "allowed_return_class_ids": [
+              "CLIENT_OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "ACQUIRE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002"
+      ],
+      "cleanup_responsibility": "A successfully returned TIFF* handle requires TIFFClose."
+    },
+    {
+      "rule_id": "LIBTIFF-R02-CLIENTOPEN-FAILURE",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_CLIENT_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_CLIENT_OPEN",
+            "allowed_return_class_ids": [
+              "CLIENT_OPEN_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "UNACQUIRED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "rule_id": "LIBTIFF-R09-READ-DIRECTORY",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_READ_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "The TIFF* handle remains caller-owned and live after this operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R10-WRITE-DIRECTORY",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "The TIFF* handle remains caller-owned and live after this operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R11-CREATE-DIRECTORY",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_CREATE_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "The TIFF* handle remains caller-owned and live after this operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R12-SET-DIRECTORY",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_SET_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "The TIFF* handle remains caller-owned and live after this operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R13-GET-FIELD",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_GET_FIELD"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "The TIFF* handle remains caller-owned and live after this operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R15-CLOSE",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "TIFF_CLOSE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RELEASE",
+            "transfer_target_resource_binding_id": null
+          }
+        ],
+        "relation_updates": []
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ],
+      "cleanup_responsibility": "TIFFClose terminates the modeled TIFF* handle lifetime."
+    },
+    {
+      "rule_id": "LIBTIFF-CR01-OPEN-READ-ONLY-BINDING",
+      "semantic_container": "libtiff.open_mode",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "TIFF_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_OPEN",
+            "allowed_return_class_ids": [
+              "OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "OPEN_MODE_IS_READ_ONLY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_MODE_READ_ONLY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "access",
+            "to_states": [
+              "READ_ONLY"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E009"
+      ],
+      "cleanup_responsibility": "Successful read-only open binds a read-only access capability."
+    },
+    {
+      "rule_id": "LIBTIFF-CR02-OPEN-READ-WRITE-BINDING",
+      "semantic_container": "libtiff.open_mode",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "TIFF_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_OPEN",
+            "allowed_return_class_ids": [
+              "OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "OPEN_MODE_IS_READ_WRITE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_MODE_READ_WRITE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "access",
+            "to_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E009"
+      ],
+      "cleanup_responsibility": "Successful read-write open binds read-write capability and initial PREWRITE phase."
+    },
+    {
+      "rule_id": "LIBTIFF-CR01-CLIENTOPEN-READ-ONLY-BINDING",
+      "semantic_container": "libtiff.open_mode",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "TIFF_CLIENT_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "context",
+          "resource_type_id": "TIFF_CLIENT_CONTEXT",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "client_rel",
+          "relation_type_id": "TIFF_HANDLE_CLIENT_CONTEXT",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "context"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          },
+          {
+            "resource_binding_id": "context",
+            "allowed_states": [
+              "CALLER_RESPONSIBLE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_CLIENT_OPEN",
+            "allowed_return_class_ids": [
+              "CLIENT_OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "CLIENTOPEN_MODE_IS_READ_ONLY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_MODE_READ_ONLY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "access",
+            "to_states": [
+              "READ_ONLY"
+            ]
+          },
+          {
+            "resource_binding_id": "context",
+            "to_states": [
+              "BOUND_VALID"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "client_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "context",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful read-only open binds a read-only access capability. TIFFClientOpen also binds the caller client context until close."
+    },
+    {
+      "rule_id": "LIBTIFF-CR02-CLIENTOPEN-READ-WRITE-BINDING",
+      "semantic_container": "libtiff.open_mode",
+      "rule_kind": "CROSS_RESOURCE",
+      "trigger_event_ids": [
+        "TIFF_CLIENT_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "context",
+          "resource_type_id": "TIFF_CLIENT_CONTEXT",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        },
+        {
+          "binding_id": "client_rel",
+          "relation_type_id": "TIFF_HANDLE_CLIENT_CONTEXT",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "context"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "UNBOUND"
+            ]
+          },
+          {
+            "resource_binding_id": "context",
+            "allowed_states": [
+              "CALLER_RESPONSIBLE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_CLIENT_OPEN",
+            "allowed_return_class_ids": [
+              "CLIENT_OPEN_NON_NULL"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "CLIENTOPEN_MODE_IS_READ_WRITE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_MODE_READ_WRITE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "access",
+            "to_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "context",
+            "to_states": [
+              "BOUND_VALID"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "client_rel",
+            "operation": "ADD",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "context",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "cleanup_responsibility": "Successful read-write open binds read-write capability and initial PREWRITE phase. TIFFClientOpen also binds the caller client context until close."
+    },
+    {
+      "rule_id": "LIBTIFF-CR03-CLIENTOPEN-FAILURE-CALLER-RESPONSIBLE",
+      "semantic_container": "libtiff.client_context",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_CLIENT_OPEN"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "context",
+          "resource_type_id": "TIFF_CLIENT_CONTEXT",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "context",
+            "allowed_states": [
+              "CALLER_RESPONSIBLE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_CLIENT_OPEN",
+            "allowed_return_class_ids": [
+              "CLIENT_OPEN_NULL"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "context",
+            "to_states": [
+              "CALLER_RESPONSIBLE"
+            ]
+          }
+        ],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "context",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "cleanup_responsibility": "TIFFClientOpen failure does not invoke closeproc; cleanup/lifetime responsibility for clientdata remains with the caller."
+    },
+    {
+      "rule_id": "LIBTIFF-R03-READ-CAPABILITY-LAYOUT-GUARD",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_READ_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R03_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_STRIP_COMPATIBLE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read requires readable access and organization compatible with scanline/strip versus tile operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R03-READ-SUCCESS-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_SCANLINE",
+            "allowed_return_class_ids": [
+              "READ_SCANLINE_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-R03-READ-FAILURE-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_SCANLINE",
+            "allowed_return_class_ids": [
+              "READ_SCANLINE_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-R04-READ-CAPABILITY-LAYOUT-GUARD",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R04_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_STRIP_COMPATIBLE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read requires readable access and organization compatible with scanline/strip versus tile operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R04-READ-SUCCESS-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_ENCODED_STRIP",
+            "allowed_return_class_ids": [
+              "READ_STRIP_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-R04-READ-FAILURE-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_ENCODED_STRIP",
+            "allowed_return_class_ids": [
+              "READ_STRIP_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-R05-READ-CAPABILITY-LAYOUT-GUARD",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R05_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_TILE_COMPATIBLE",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read requires readable access and organization compatible with scanline/strip versus tile operation."
+    },
+    {
+      "rule_id": "LIBTIFF-R05-READ-SUCCESS-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_ENCODED_TILE",
+            "allowed_return_class_ids": [
+              "READ_TILE_SUCCESS"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-R05-READ-FAILURE-PRESERVE",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_READ_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_READ_ENCODED_TILE",
+            "allowed_return_class_ids": [
+              "READ_TILE_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E004"
+      ],
+      "cleanup_responsibility": "Read result does not release or transfer the TIFF handle; failure preserves the live handle and capability."
+    },
+    {
+      "rule_id": "LIBTIFF-CR04-SCANLINE-SIZE-LIVE-QUERY",
+      "semantic_container": "libtiff.read_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_SCANLINE_SIZE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E011"
+      ],
+      "cleanup_responsibility": "TIFFScanlineSize queries a live handle and does not release it."
+    },
+    {
+      "rule_id": "LIBTIFF-R06-WRITE-PROTOCOL-GUARD",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R06_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_STRIP_COMPATIBLE",
+            "polarity": true
+          },
+          {
+            "condition_id": "R06_WRITE_READY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "Write requires read-write capability, matching strip/tile organization, and either an already-started write phase or a successful TIFFWriteCheck configuration check."
+    },
+    {
+      "rule_id": "LIBTIFF-R07-WRITE-PROTOCOL-GUARD",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R07_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_STRIP_COMPATIBLE",
+            "polarity": true
+          },
+          {
+            "condition_id": "R07_WRITE_READY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "Write requires read-write capability, matching strip/tile organization, and either an already-started write phase or a successful TIFFWriteCheck configuration check."
+    },
+    {
+      "rule_id": "LIBTIFF-R08-WRITE-PROTOCOL-GUARD",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_PRECONDITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "R08_LAYOUT_COMPATIBLE",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_LAYOUT_TILE_COMPATIBLE",
+            "polarity": true
+          },
+          {
+            "condition_id": "R08_WRITE_READY",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "Write requires read-write capability, matching strip/tile organization, and either an already-started write phase or a successful TIFFWriteCheck configuration check."
+    },
+    {
+      "rule_id": "LIBTIFF-R14-SET-FIELD-ORDERING-GUARD",
+      "semantic_container": "libtiff.field_protocol",
+      "rule_kind": "ORDERING",
+      "trigger_event_ids": [
+        "TIFF_SET_FIELD"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "SET_FIELD_ALLOWED_BY_WRITE_PHASE_AND_TAG",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_SET_FIELD_ALLOWED",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "After TIFF_BEENWRITING is set, format-affecting tags are rejected unless ImageLength or explicitly changeable."
+    },
+    {
+      "rule_id": "LIBTIFF-R14-SET-FIELD-SUCCESS-PRESERVE",
+      "semantic_container": "libtiff.field_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_SET_FIELD"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_SET_FIELD",
+            "allowed_return_class_ids": [
+              "SET_FIELD_TRUE"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "TIFFSetField success or failure preserves the live TIFF handle."
+    },
+    {
+      "rule_id": "LIBTIFF-R14-SET-FIELD-FAILURE-PRESERVE",
+      "semantic_container": "libtiff.field_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_SET_FIELD"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_SET_FIELD",
+            "allowed_return_class_ids": [
+              "SET_FIELD_FALSE"
+            ]
+          }
+        ],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [],
+        "relation_updates": [],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006"
+      ],
+      "cleanup_responsibility": "TIFFSetField success or failure preserves the live TIFF handle."
+    },
+    {
+      "rule_id": "LIBTIFF-CR05-CLOSE-ACCESS-CAPABILITY",
+      "semantic_container": "libtiff.cleanup",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "TIFF_CLOSE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_ONLY",
+              "READ_WRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "access",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003",
+        "E002"
+      ]
+    },
+    {
+      "rule_id": "LIBTIFF-CR06-CLOSE-WRITE-PHASE",
+      "semantic_container": "libtiff.cleanup",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "TIFF_CLOSE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "RELEASED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003",
+        "E002"
+      ]
+    },
+    {
+      "rule_id": "LIBTIFF-CR07-CLOSE-INVOKES-CLIENT-CALLBACK",
+      "semantic_container": "libtiff.client_context",
+      "rule_kind": "CLEANUP",
+      "trigger_event_ids": [
+        "TIFF_CLOSE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "context",
+          "resource_type_id": "TIFF_CLIENT_CONTEXT",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "client_rel",
+          "relation_type_id": "TIFF_HANDLE_CLIENT_CONTEXT",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "context"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "context",
+            "allowed_states": [
+              "BOUND_VALID"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "client_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": []
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "context",
+            "to_states": [
+              "CLOSE_CALLBACK_INVOKED"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "client_rel",
+            "operation": "REMOVE",
+            "to_states": [
+              "ABSENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "context",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003",
+        "E002"
+      ],
+      "cleanup_responsibility": "TIFFClose invokes the stored close callback on clientdata after cleaning the TIFF structure."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R06-WRITE-READY-ESTABLISHES-WRITING",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R06_WRITE_READY_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "TIFFWriteCheck readiness is the phase transition point. Once TIFF_WRITE_READY is reached, the per-handle phase is WRITING and remains WRITING regardless of whether the later public write operation succeeds or fails."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R06-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_WRITE_SCANLINE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_WRITE_SCANLINE",
+            "allowed_return_class_ids": [
+              "WRITE_SCANLINE_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R06_WRITE_READY_NOT_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "A public write failure that occurs before TIFFWriteCheck readiness is reached does not set TIFF_BEENWRITING; a PREWRITE handle therefore remains PREWRITE. Failures after readiness are covered by the readiness transition rule and remain WRITING."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R07-WRITE-READY-ESTABLISHES-WRITING",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R07_WRITE_READY_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "TIFFWriteCheck readiness is the phase transition point. Once TIFF_WRITE_READY is reached, the per-handle phase is WRITING and remains WRITING regardless of whether the later public write operation succeeds or fails."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R07-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_STRIP"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_WRITE_ENCODED_STRIP",
+            "allowed_return_class_ids": [
+              "WRITE_STRIP_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R07_WRITE_READY_NOT_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "A public write failure that occurs before TIFFWriteCheck readiness is reached does not set TIFF_BEENWRITING; a PREWRITE handle therefore remains PREWRITE. Failures after readiness are covered by the readiness transition rule and remain WRITING."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R08-WRITE-READY-ESTABLISHES-WRITING",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R08_WRITE_READY_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "TIFFWriteCheck readiness is the phase transition point. Once TIFF_WRITE_READY is reached, the per-handle phase is WRITING and remains WRITING regardless of whether the later public write operation succeeds or fails."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R08-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+      "semantic_container": "libtiff.write_protocol",
+      "rule_kind": "RETURN_DEPENDENT",
+      "trigger_event_ids": [
+        "TIFF_WRITE_ENCODED_TILE"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "access",
+          "resource_type_id": "TIFF_ACCESS_CAPABILITY",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "access_rel",
+          "relation_type_id": "TIFF_HANDLE_ACCESS",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "access"
+        },
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "access",
+            "allowed_states": [
+              "READ_WRITE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "access_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [
+          {
+            "event_id": "TIFF_WRITE_ENCODED_TILE",
+            "allowed_return_class_ids": [
+              "WRITE_TILE_FAILURE"
+            ]
+          }
+        ],
+        "path_conditions": [
+          {
+            "condition_id": "V4_R08_WRITE_READY_NOT_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_READY",
+            "polarity": false
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "access_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          },
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "access",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E005"
+      ],
+      "cleanup_responsibility": "A public write failure that occurs before TIFFWriteCheck readiness is reached does not set TIFF_BEENWRITING; a PREWRITE handle therefore remains PREWRITE. Failures after readiness are covered by the readiness transition rule and remain WRITING."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R09-READ-DIRECTORY-PHASE-RESET",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_READ_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "LIBTIFF_V4_R09_READ_DIRECTORY_PHASE_RESET_RESET_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_READ_DIRECTORY_PHASE_RESET_REACHED",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E007"
+      ],
+      "cleanup_responsibility": "When TIFFReadDirectory reaches the source reset point, TIFF_BEENWRITING is cleared and the current-directory phase becomes PREWRITE. Paths that fail before this point do not receive this transition."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R10-WRITE-DIRECTORY-PHASE-RESET",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_WRITE_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "LIBTIFF_V4_R10_WRITE_DIRECTORY_PHASE_RESET_RESET_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_WRITE_DIRECTORY_PHASE_RESET_REACHED",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E008"
+      ],
+      "cleanup_responsibility": "When completed TIFFWriteDirectory processing reaches the source reset point, TIFF_BEENWRITING is cleared before the next directory and the modeled phase becomes PREWRITE. Earlier failures do not receive this transition."
+    },
+    {
+      "rule_id": "LIBTIFF-V4-R12-SET-DIRECTORY-PHASE-RESET",
+      "semantic_container": "libtiff.tiff_handle.lifecycle",
+      "rule_kind": "STATE_TRANSITION",
+      "trigger_event_ids": [
+        "TIFF_SET_DIRECTORY"
+      ],
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        },
+        {
+          "binding_id": "phase",
+          "resource_type_id": "TIFF_WRITE_PHASE",
+          "role": "PEER",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [
+        {
+          "binding_id": "phase_rel",
+          "relation_type_id": "TIFF_HANDLE_WRITE_PHASE",
+          "source_resource_binding_id": "handle",
+          "target_resource_binding_id": "phase"
+        }
+      ],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "allowed_states": [
+              "PREWRITE",
+              "WRITING"
+            ]
+          }
+        ],
+        "relation_state_requirements": [
+          {
+            "relation_binding_id": "phase_rel",
+            "presence": "PRESENT",
+            "allowed_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "LIBTIFF_V4_R12_SET_DIRECTORY_PHASE_RESET_RESET_REACHED",
+            "condition_kind": "BRANCH_TAKEN",
+            "referenced_event_id": "TIFF_SET_DIRECTORY_PHASE_RESET_REACHED",
+            "polarity": true
+          }
+        ]
+      },
+      "effects": {
+        "resource_state_updates": [
+          {
+            "resource_binding_id": "handle",
+            "to_states": [
+              "LIVE"
+            ]
+          },
+          {
+            "resource_binding_id": "phase",
+            "to_states": [
+              "PREWRITE"
+            ]
+          }
+        ],
+        "relation_updates": [
+          {
+            "relation_binding_id": "phase_rel",
+            "operation": "RETAIN",
+            "to_states": [
+              "PRESENT"
+            ]
+          }
+        ],
+        "ownership_updates": [
+          {
+            "resource_binding_id": "handle",
+            "effect": "RETAIN",
+            "transfer_target_resource_binding_id": null
+          },
+          {
+            "resource_binding_id": "phase",
+            "effect": "NONE",
+            "transfer_target_resource_binding_id": null
+          }
+        ]
+      },
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E006",
+        "E007"
+      ],
+      "cleanup_responsibility": "When TIFFSetDirectory reaches its directory-read reset point, TIFF_BEENWRITING is cleared for the selected directory and the modeled phase becomes PREWRITE. Paths that fail before that reset preserve the prior phase."
+    }
+  ],
+  "exit_obligations": [
+    {
+      "exit_obligation_id": "LIBTIFF-X01",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "handle",
+          "resource_type_id": "TIFF_HANDLE",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "handle",
+            "allowed_states": [
+              "LIVE"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "handle",
+          "allowed_states": [
+            "RELEASED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003"
+      ]
+    },
+    {
+      "exit_obligation_id": "LIBTIFF-X02-CLIENT-CONTEXT-CALLBACK",
+      "semantic_container": "driver.function.exit",
+      "resource_bindings": [
+        {
+          "binding_id": "context",
+          "resource_type_id": "TIFF_CLIENT_CONTEXT",
+          "role": "SUBJECT",
+          "same_identity_as": [],
+          "distinct_identity_from": []
+        }
+      ],
+      "relation_bindings": [],
+      "preconditions": {
+        "resource_state_requirements": [
+          {
+            "resource_binding_id": "context",
+            "allowed_states": [
+              "BOUND_VALID"
+            ]
+          }
+        ],
+        "relation_state_requirements": [],
+        "return_conditions": [],
+        "path_conditions": [
+          {
+            "condition_id": "DRIVER_EXIT_REACHED",
+            "condition_kind": "FUNCTION_EXIT_REACHED",
+            "referenced_event_id": "DRIVER_FUNCTION_EXIT",
+            "polarity": true
+          }
+        ]
+      },
+      "required_resource_exit_states": [
+        {
+          "resource_binding_id": "context",
+          "allowed_states": [
+            "CLOSE_CALLBACK_INVOKED"
+          ]
+        }
+      ],
+      "required_relation_exit_states": [],
+      "verdict_if_violated": "VIOLATION-MUST",
+      "source_evidence": [
+        "E001",
+        "E003",
+        "E002"
+      ]
+    }
+  ],
+  "semantic_accounting": {
+    "inventory": {
+      "rule_count": 43,
+      "exit_obligation_count": 2,
+      "semantic_container_count": 10,
+      "representation_policy_field_count": 16,
+      "losslessness_requirement_count": 35
+    },
+    "forward_complete": true,
+    "reverse_complete": true,
+    "forward_accounting": [
+      {
+        "source_unit_id": "RESOURCE:TIFF_HANDLE",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/0"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:TIFF_ACCESS_CAPABILITY",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/1"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:TIFF_WRITE_PHASE",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/2"
+        ]
+      },
+      {
+        "source_unit_id": "RESOURCE:TIFF_CLIENT_CONTEXT",
+        "source_unit_kind": "RESOURCE",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/resource_types/3"
+        ]
+      },
+      {
+        "source_unit_id": "RELATION:TIFF_HANDLE_ACCESS",
+        "source_unit_kind": "RELATION",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/relation_types/0"
+        ]
+      },
+      {
+        "source_unit_id": "RELATION:TIFF_HANDLE_WRITE_PHASE",
+        "source_unit_kind": "RELATION",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/relation_types/1"
+        ]
+      },
+      {
+        "source_unit_id": "RELATION:TIFF_HANDLE_CLIENT_CONTEXT",
+        "source_unit_kind": "RELATION",
+        "source_container": "resource_model",
+        "schema_carriers": [
+          "/resource_model/relation_types/2"
+        ]
+      },
+      {
+        "source_unit_id": "POLICY:CORE",
+        "source_unit_kind": "POLICY",
+        "source_container": "semantic_policy",
+        "schema_carriers": [
+          "/semantic_policy"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R01-OPEN-SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/0"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R01-OPEN-FAILURE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/1"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R02-CLIENTOPEN-SUCCESS",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/2"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R02-CLIENTOPEN-FAILURE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/3"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R09-READ-DIRECTORY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/4"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R10-WRITE-DIRECTORY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/5"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R11-CREATE-DIRECTORY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/6"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R12-SET-DIRECTORY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/7"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R13-GET-FIELD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/8"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R15-CLOSE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/9"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR01-OPEN-READ-ONLY-BINDING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.open_mode",
+        "schema_carriers": [
+          "/semantic_rules/10"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR02-OPEN-READ-WRITE-BINDING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.open_mode",
+        "schema_carriers": [
+          "/semantic_rules/11"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR01-CLIENTOPEN-READ-ONLY-BINDING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.open_mode",
+        "schema_carriers": [
+          "/semantic_rules/12"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR02-CLIENTOPEN-READ-WRITE-BINDING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.open_mode",
+        "schema_carriers": [
+          "/semantic_rules/13"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR03-CLIENTOPEN-FAILURE-CALLER-RESPONSIBLE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.client_context",
+        "schema_carriers": [
+          "/semantic_rules/14"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R03-READ-CAPABILITY-LAYOUT-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/15"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R03-READ-SUCCESS-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/16"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R03-READ-FAILURE-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/17"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R04-READ-CAPABILITY-LAYOUT-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/18"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R04-READ-SUCCESS-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/19"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R04-READ-FAILURE-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/20"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R05-READ-CAPABILITY-LAYOUT-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/21"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R05-READ-SUCCESS-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/22"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R05-READ-FAILURE-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/23"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR04-SCANLINE-SIZE-LIVE-QUERY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.read_protocol",
+        "schema_carriers": [
+          "/semantic_rules/24"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R06-WRITE-PROTOCOL-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/25"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R07-WRITE-PROTOCOL-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/26"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R08-WRITE-PROTOCOL-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/27"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R14-SET-FIELD-ORDERING-GUARD",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.field_protocol",
+        "schema_carriers": [
+          "/semantic_rules/28"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R14-SET-FIELD-SUCCESS-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.field_protocol",
+        "schema_carriers": [
+          "/semantic_rules/29"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-R14-SET-FIELD-FAILURE-PRESERVE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.field_protocol",
+        "schema_carriers": [
+          "/semantic_rules/30"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR05-CLOSE-ACCESS-CAPABILITY",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.cleanup",
+        "schema_carriers": [
+          "/semantic_rules/31"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR06-CLOSE-WRITE-PHASE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.cleanup",
+        "schema_carriers": [
+          "/semantic_rules/32"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-CR07-CLOSE-INVOKES-CLIENT-CALLBACK",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.client_context",
+        "schema_carriers": [
+          "/semantic_rules/33"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R06-WRITE-READY-ESTABLISHES-WRITING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/34"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R06-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/35"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R07-WRITE-READY-ESTABLISHES-WRITING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/36"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R07-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/37"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R08-WRITE-READY-ESTABLISHES-WRITING",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/38"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R08-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.write_protocol",
+        "schema_carriers": [
+          "/semantic_rules/39"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R09-READ-DIRECTORY-PHASE-RESET",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/40"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R10-WRITE-DIRECTORY-PHASE-RESET",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/41"
+        ]
+      },
+      {
+        "source_unit_id": "RULE:LIBTIFF-V4-R12-SET-DIRECTORY-PHASE-RESET",
+        "source_unit_kind": "RULE",
+        "source_container": "libtiff.tiff_handle.lifecycle",
+        "schema_carriers": [
+          "/semantic_rules/42"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:LIBTIFF-X01",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/0"
+        ]
+      },
+      {
+        "source_unit_id": "EXIT:LIBTIFF-X02-CLIENT-CONTEXT-CALLBACK",
+        "source_unit_kind": "EXIT_OBLIGATION",
+        "source_container": "driver.function.exit",
+        "schema_carriers": [
+          "/exit_obligations/1"
+        ]
+      }
+    ],
+    "reverse_accounting": [
+      {
+        "schema_carrier": "/resource_model/resource_types/0",
+        "source_unit_ids": [
+          "RESOURCE:TIFF_HANDLE"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/1",
+        "source_unit_ids": [
+          "RESOURCE:TIFF_ACCESS_CAPABILITY"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/2",
+        "source_unit_ids": [
+          "RESOURCE:TIFF_WRITE_PHASE"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/resource_types/3",
+        "source_unit_ids": [
+          "RESOURCE:TIFF_CLIENT_CONTEXT"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/relation_types/0",
+        "source_unit_ids": [
+          "RELATION:TIFF_HANDLE_ACCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/relation_types/1",
+        "source_unit_ids": [
+          "RELATION:TIFF_HANDLE_WRITE_PHASE"
+        ]
+      },
+      {
+        "schema_carrier": "/resource_model/relation_types/2",
+        "source_unit_ids": [
+          "RELATION:TIFF_HANDLE_CLIENT_CONTEXT"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_policy",
+        "source_unit_ids": [
+          "POLICY:CORE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/0",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R01-OPEN-SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/1",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R01-OPEN-FAILURE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/2",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R02-CLIENTOPEN-SUCCESS"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/3",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R02-CLIENTOPEN-FAILURE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/4",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R09-READ-DIRECTORY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/5",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R10-WRITE-DIRECTORY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/6",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R11-CREATE-DIRECTORY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/7",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R12-SET-DIRECTORY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/8",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R13-GET-FIELD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/9",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R15-CLOSE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/10",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR01-OPEN-READ-ONLY-BINDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/11",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR02-OPEN-READ-WRITE-BINDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/12",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR01-CLIENTOPEN-READ-ONLY-BINDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/13",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR02-CLIENTOPEN-READ-WRITE-BINDING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/14",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR03-CLIENTOPEN-FAILURE-CALLER-RESPONSIBLE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/15",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R03-READ-CAPABILITY-LAYOUT-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/16",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R03-READ-SUCCESS-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/17",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R03-READ-FAILURE-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/18",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R04-READ-CAPABILITY-LAYOUT-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/19",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R04-READ-SUCCESS-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/20",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R04-READ-FAILURE-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/21",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R05-READ-CAPABILITY-LAYOUT-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/22",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R05-READ-SUCCESS-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/23",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R05-READ-FAILURE-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/24",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR04-SCANLINE-SIZE-LIVE-QUERY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/25",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R06-WRITE-PROTOCOL-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/26",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R07-WRITE-PROTOCOL-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/27",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R08-WRITE-PROTOCOL-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/28",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R14-SET-FIELD-ORDERING-GUARD"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/29",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R14-SET-FIELD-SUCCESS-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/30",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-R14-SET-FIELD-FAILURE-PRESERVE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/31",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR05-CLOSE-ACCESS-CAPABILITY"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/32",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR06-CLOSE-WRITE-PHASE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/33",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-CR07-CLOSE-INVOKES-CLIENT-CALLBACK"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/34",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R06-WRITE-READY-ESTABLISHES-WRITING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/35",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R06-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/36",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R07-WRITE-READY-ESTABLISHES-WRITING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/37",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R07-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/38",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R08-WRITE-READY-ESTABLISHES-WRITING"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/39",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R08-WRITE-PREREADINESS-FAILURE-PRESERVES-PREWRITE"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/40",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R09-READ-DIRECTORY-PHASE-RESET"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/41",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R10-WRITE-DIRECTORY-PHASE-RESET"
+        ]
+      },
+      {
+        "schema_carrier": "/semantic_rules/42",
+        "source_unit_ids": [
+          "RULE:LIBTIFF-V4-R12-SET-DIRECTORY-PHASE-RESET"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/0",
+        "source_unit_ids": [
+          "EXIT:LIBTIFF-X01"
+        ]
+      },
+      {
+        "schema_carrier": "/exit_obligations/1",
+        "source_unit_ids": [
+          "EXIT:LIBTIFF-X02-CLIENT-CONTEXT-CALLBACK"
+        ]
+      }
+    ]
+  }
+}

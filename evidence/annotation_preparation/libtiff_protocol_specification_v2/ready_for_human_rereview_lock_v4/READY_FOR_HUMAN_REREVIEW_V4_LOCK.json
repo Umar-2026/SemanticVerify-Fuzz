@@ -1,0 +1,28 @@
+{
+  "stage": "libtiff_corrective_successor_v4_ready_for_human_rereview",
+  "status": "READY_FOR_INDEPENDENT_HUMAN_REREVIEW",
+  "review_target": {
+    "specification_id": "libtiff.handle-lifecycle.v2.corrective2",
+    "candidate_file_sha256": "c78c64a41a1ae4121acbbf7ca3fd91c300003cfbf0e0e354a87c67249e9b6237",
+    "candidate_content_sha256": "42133a0dc712319678df5f1d6b824e8d4924695db4d229213c81bb5d37c9d83d",
+    "review_zip_sha256": "933cc0924011d24957b58d794a72a41f8bb7e72db91527dd0c3b51a98beda8fd",
+    "package_manifest_sha256": "f95dfa2d47c669934f6fb333a5566184e592320a69b62561a8a16369d5468a6f"
+  },
+  "governance_basis": {
+    "v3_candidate_file_sha256": "cee89e9e5a2451b13957286ac4921e987b97e3af7524e50ee4b38ed79f7a078b",
+    "v3_candidate_content_sha256": "6cfe4d13eb724f7b2cd5fc9bb7aadd77f090b50274dc9fb14b2b046885284b54",
+    "v3_human_rereview_lock_sha256": "fbfa26e1d9a0ef84ba6b66b5cc9d6dceed41ff28de76e1829f978e77b5bb6a75",
+    "v4_scope_freeze_sha256": "1f86b6f112d32c1d3153fd257690819c174f557841787cf06af0c5211b3a5077",
+    "exact_structure_preflight_sha256": "b0af4e41fad5712cb69e788dcb3d3d24b4628f05ea5c5a01fdf77a86d8dacfa4"
+  },
+  "open_scope_from_v3": [
+    "LT06",
+    "LT07",
+    "LT10",
+    "LT13"
+  ],
+  "canonical_materialization_authorized": false,
+  "analyzer_execution": false,
+  "power_primary_action": "NONE_BACKGROUND_CONTINUES",
+  "next": "INDEPENDENT_HUMAN_REREVIEW"
+}
